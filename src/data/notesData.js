@@ -1,5 +1,6 @@
-// Comprehensive Course Syllabus & Day-by-Day Lecture Notes (17 August 2026 - 02 October 2026)
+// Comprehensive Course Syllabus & Day-by-Day Lecture Notes (17 August 2026 - 04 December 2026)
 // BITS Pilani WILP - M.Tech Artificial Intelligence & Machine Learning (First Semester 2026-27)
+import { extendedDailyNotes } from './extendedNotesOctDec';
 
 export const courseSyllabus = [
   {
@@ -2792,7 +2793,7 @@ print("Resolvent clause:", resolvent) # {'A', 'C'}`,
   {
     id: 'lec-41',
     date: '02 Oct 2026',
-    day: 'Friday (Today)',
+    day: 'Friday',
     week: 7,
     subjectCode: 'BITS F112',
     subjectName: 'Mathematical Foundations / Stats (Lab & Tutorial)',
@@ -2849,5 +2850,6 @@ print(f"Singular values: {S}")
 print(f"Eigenvalues: {np.linalg.eigvals(A)}")
 print("All systems verified for MST!")`,
     mstReviewQuestion: 'Best of luck for tomorrow’s exams! Ensure all 41 lecture notes and review questions are reviewed.'
-  }
+  },
+  ...extendedDailyNotes
 ];

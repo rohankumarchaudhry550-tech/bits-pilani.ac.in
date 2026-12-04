@@ -171,10 +171,14 @@ export default function Header() {
         </div>
       </nav>
 
-      {/* 4. Orange Scholarship Announcement Bar */}
+      {/* 4. Orange Scholarship & Open Results Announcement Bar */}
       <div className="scholarship_announcement_bar">
-        <div className="container">
+        <div className="container" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '18px', flexWrap: 'wrap' }}>
           <span>NEW SCHOLARSHIPS BITSAT 2026</span>
+          <span style={{ opacity: 0.6 }}>|</span>
+          <Link to="/class-tests" style={{ color: '#ffffff', textDecoration: 'underline', fontWeight: '700' }}>
+            📊 VIEW CLASS TEST RESULTS (/30), ALGEBRA SOLUTIONS &amp; ALL 45 SCRIPTS (OPEN) →
+          </Link>
         </div>
       </div>
 

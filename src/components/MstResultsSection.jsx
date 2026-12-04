@@ -31,7 +31,8 @@ import {
   FaCube,
   FaLayerGroup,
   FaIdCard,
-  FaDownload
+  FaDownload,
+  FaCalculator
 } from 'react-icons/fa';
 import {
   mstSubjectMeta,
@@ -50,6 +51,7 @@ import {
 } from '../data/mstResultsData';
 import HallTicketModal from './HallTicketModal';
 import OfficialGradeCardModal from './OfficialGradeCardModal';
+import ClassTestAndAlgebraSection from './ClassTestAndAlgebraSection';
 import { bitsOfficialStampBase64 } from '../data/bitsStampBase64';
 
 export default function MstResultsSection({ initialSubTab = 'mst2_result' }) {
@@ -496,6 +498,38 @@ export default function MstResultsSection({ initialSubTab = 'mst2_result' }) {
           </span>
         </button>
 
+        {/* 3B. Class Tests (/30) & Complicated Algebra Solutions */}
+        <button
+          onClick={() => setActiveSubTab('class_tests')}
+          style={{
+            padding: '10px 18px',
+            borderRadius: '6px',
+            border: activeSubTab === 'class_tests' ? '2px solid #b91c1c' : '1px solid #cbd5e1',
+            backgroundColor: activeSubTab === 'class_tests' ? '#b91c1c' : '#ffffff',
+            color: activeSubTab === 'class_tests' ? '#ffffff' : '#334155',
+            fontWeight: '800',
+            fontSize: '13.5px',
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            boxShadow: activeSubTab === 'class_tests' ? '0 3px 8px rgba(185, 28, 28, 0.25)' : 'none',
+            transition: 'all 0.2s'
+          }}
+        >
+          <FaCalculator /> 📐 Class Tests (/30) &amp; Algebra
+          <span style={{
+            backgroundColor: activeSubTab === 'class_tests' ? '#ffffff' : '#fef2f2',
+            color: '#b91c1c',
+            padding: '2px 8px',
+            borderRadius: '10px',
+            fontSize: '11px',
+            fontWeight: '900'
+          }}>
+            29/30 • Topper
+          </span>
+        </button>
+
         {/* 4. Cohort Leaderboard */}
         <button
           onClick={() => setActiveSubTab('ranking')}
@@ -601,6 +635,11 @@ export default function MstResultsSection({ initialSubTab = 'mst2_result' }) {
           <FaChartBar /> Batch Analytics & Bell Curve
         </button>
       </div>
+
+      {/* 3B. SUB-TAB CONTENT: Class Tests (/30) & Complicated Algebra Solutions */}
+      {activeSubTab === 'class_tests' && (
+        <ClassTestAndAlgebraSection />
+      )}
 
       {/* 3. SUB-TAB CONTENT: (0) Official Comprehensive Final Examination Datesheet (16 Dec – 26 Dec 2026) */}
       {activeSubTab === 'final_datesheet' && (

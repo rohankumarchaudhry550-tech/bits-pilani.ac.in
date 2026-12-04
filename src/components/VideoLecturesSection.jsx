@@ -31,7 +31,8 @@ export default function VideoLecturesSection({ onOpenNotes }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedSubject, setSelectedSubject] = useState('ALL');
   const [selectedType, setSelectedType] = useState('ALL');
-  const [sortBy, setSortBy] = useState('default'); // 'default' | 'duration' | 'rating' | 'views'
+  const [selectedMonth, setSelectedMonth] = useState('ALL');
+  const [sortBy, setSortBy] = useState('newest'); // 'newest' | 'default' | 'duration' | 'rating' | 'views'
   const [activeVideo, setActiveVideo] = useState(null); // Video object currently in player modal
   const [playerMode, setPlayerMode] = useState('video'); // 'video' | 'whiteboard'
   const [seekSeconds, setSeekSeconds] = useState(0);
@@ -132,12 +133,16 @@ export default function VideoLecturesSection({ onOpenNotes }) {
 
   // Filtered & sorted videos
   const filteredVideos = useMemo(() => {
+    const parseRecDate = (str) => new Date(str).getTime() || 0;
     return topicVideoLectures
       .filter(video => {
         if (selectedSubject !== 'ALL' && video.courseCode !== selectedSubject) {
           return false;
         }
         if (selectedType !== 'ALL' && video.type !== selectedType) {
+          return false;
+        }
+        if (selectedMonth !== 'ALL' && !video.dateRecorded.includes(selectedMonth)) {
           return false;
         }
         if (searchQuery.trim() !== '') {
@@ -147,13 +152,17 @@ export default function VideoLecturesSection({ onOpenNotes }) {
           const matchModule = video.module.toLowerCase().includes(q);
           const matchInstructor = video.instructor.toLowerCase().includes(q);
           const matchCode = video.courseCode.toLowerCase().includes(q);
-          if (!matchTitle && !matchTopic && !matchModule && !matchInstructor && !matchCode) {
+          const matchDate = video.dateRecorded.toLowerCase().includes(q);
+          if (!matchTitle && !matchTopic && !matchModule && !matchInstructor && !matchCode && !matchDate) {
             return false;
           }
         }
         return true;
       })
       .sort((a, b) => {
+        if (sortBy === 'newest') {
+          return parseRecDate(b.dateRecorded) - parseRecDate(a.dateRecorded);
+        }
         if (sortBy === 'duration') {
           return b.durationMinutes - a.durationMinutes;
         }
@@ -165,7 +174,7 @@ export default function VideoLecturesSection({ onOpenNotes }) {
         }
         return 0; // Default sequence
       });
-  }, [selectedSubject, selectedType, searchQuery, sortBy]);
+  }, [selectedSubject, selectedType, selectedMonth, searchQuery, sortBy]);
 
   // Unique video types
   const videoTypes = ['ALL', 'Core Lecture', 'Numerical Tutorial', 'Lab Hands-on Demo', 'Exam Masterclass'];
@@ -378,6 +387,30 @@ export default function VideoLecturesSection({ onOpenNotes }) {
           </select>
         </div>
 
+        {/* Month / Date Filter */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <span style={{ fontSize: '12.5px', color: '#64748b', fontWeight: '600' }}>Month:</span>
+          <select
+            value={selectedMonth}
+            onChange={(e) => setSelectedMonth(e.target.value)}
+            style={{
+              padding: '8px 12px',
+              borderRadius: '6px',
+              border: '1px solid #cbd5e1',
+              fontSize: '12.5px',
+              backgroundColor: '#ffffff',
+              outline: 'none'
+            }}
+          >
+            <option value="ALL">All Dates (Aug – 04 Dec)</option>
+            <option value="Dec 2026">Dec 2026 (Latest • Final & Algebra)</option>
+            <option value="Nov 2026">Nov 2026 (Class Tests & MST-2)</option>
+            <option value="Oct 2026">Oct 2026</option>
+            <option value="Sep 2026">Sep 2026</option>
+            <option value="Aug 2026">Aug 2026</option>
+          </select>
+        </div>
+
         {/* Sort Dropdown */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <span style={{ fontSize: '12.5px', color: '#64748b', fontWeight: '600' }}>Sort by:</span>
@@ -393,6 +426,7 @@ export default function VideoLecturesSection({ onOpenNotes }) {
               outline: 'none'
             }}
           >
+            <option value="newest">Newest First (04 Dec 2026)</option>
             <option value="default">Syllabus Sequence</option>
             <option value="duration">Longest Duration</option>
             <option value="rating">Highest Rated (5.0)</option>

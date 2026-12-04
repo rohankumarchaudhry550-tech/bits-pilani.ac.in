@@ -25,6 +25,7 @@ import {
   FaVideo
 } from 'react-icons/fa';
 import { courseSyllabus, dailyNotes } from '../data/notesData';
+import { videoStatistics } from '../data/videoLecturesData';
 
 export default function NotesSection({ onOpenVideoLectures }) {
   const [viewMode, setViewMode] = useState('reader'); // 'reader' | 'syllabus' | 'cheatsheet'
@@ -186,7 +187,7 @@ export default function NotesSection({ onOpenVideoLectures }) {
             Comprehensive Day-by-Day Course Notes & Study Portal
           </h2>
           <p style={{ fontSize: '13.5px', color: 'var(--text-gray)', margin: 0 }}>
-            Official textbook-grade lecture archives covering <strong>17 August 2026 to 02 October 2026 (41 Total Sessions)</strong> with complete mathematical derivations, worked numerical examples, and high-yield MST model answers.
+            Official textbook-grade lecture archives covering <strong>17 August 2026 to 04 December 2026 ({dailyNotes.length} Total Sessions)</strong> with complete mathematical derivations, worked numerical examples, and high-yield exam model answers.
           </p>
         </div>
 
@@ -209,7 +210,7 @@ export default function NotesSection({ onOpenVideoLectures }) {
               transition: 'all 0.2s'
             }}
           >
-            <FaBookOpen /> Interactive Lecture Reader (41 Days)
+            <FaBookOpen /> Interactive Lecture Reader ({dailyNotes.length} Days)
           </button>
 
           <button
@@ -270,7 +271,7 @@ export default function NotesSection({ onOpenVideoLectures }) {
                 transition: 'all 0.2s'
               }}
             >
-              <FaVideo style={{ color: '#004b93' }} /> Topic Video Lectures (61) →
+              <FaVideo style={{ color: '#004b93' }} /> Topic Video Lectures ({videoStatistics.totalLectures}) →
             </button>
           )}
         </div>
@@ -337,7 +338,7 @@ export default function NotesSection({ onOpenVideoLectures }) {
                   cursor: 'pointer'
                 }}
               >
-                All (41)
+                All ({dailyNotes.length})
               </button>
               {courseSyllabus.map(c => {
                 const isSel = selectedSubject === c.code;
@@ -380,16 +381,51 @@ export default function NotesSection({ onOpenVideoLectures }) {
                   outline: 'none'
                 }}
               >
-                <option value="ALL">All Weeks (1 to 7)</option>
+                <option value="ALL">All Weeks (1 to 16 • 17 Aug – 04 Dec)</option>
                 <option value="1">Week 1 (17 Aug – 22 Aug)</option>
                 <option value="2">Week 2 (24 Aug – 29 Aug)</option>
                 <option value="3">Week 3 (31 Aug – 05 Sep)</option>
                 <option value="4">Week 4 (07 Sep – 12 Sep)</option>
                 <option value="5">Week 5 (14 Sep – 19 Sep)</option>
                 <option value="6">Week 6 (21 Sep – 26 Sep)</option>
-                <option value="7">Week 7 (28 Sep – 02 Oct • MST Prep)</option>
+                <option value="7">Week 7 (28 Sep – 03 Oct • Pre-MST)</option>
+                <option value="8">Week 8 (05 Oct – 10 Oct • MST-1 Results)</option>
+                <option value="9">Week 9 (12 Oct – 17 Oct)</option>
+                <option value="10">Week 10 (19 Oct – 24 Oct)</option>
+                <option value="11">Week 11 (26 Oct – 31 Oct)</option>
+                <option value="12">Week 12 (02 Nov – 07 Nov)</option>
+                <option value="13">Week 13 (09 Nov – 14 Nov • MST-2 Declared)</option>
+                <option value="14">Week 14 (16 Nov – 21 Nov • Offline MSTs)</option>
+                <option value="15">Week 15 (23 Nov – 28 Nov • Class Tests /30)</option>
+                <option value="16">Week 16 (30 Nov – 04 Dec • Today & Final Prep)</option>
               </select>
             </div>
+
+            <button
+              onClick={() => {
+                setSelectedSubject('ALL');
+                setSelectedWeek('ALL');
+                setSearchQuery('');
+                setSelectedNoteId(dailyNotes[dailyNotes.length - 1].id);
+              }}
+              style={{
+                width: '100%',
+                padding: '7px 10px',
+                borderRadius: '6px',
+                border: '1px solid #bfdbfe',
+                backgroundColor: '#eff6ff',
+                color: '#1d4ed8',
+                fontSize: '11.5px',
+                fontWeight: '800',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '6px'
+              }}
+            >
+              <FaCalendarAlt /> Jump to Today’s Session (04 Dec 2026)
+            </button>
 
             {/* Timeline Session List */}
             <div style={{

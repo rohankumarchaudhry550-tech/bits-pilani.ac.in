@@ -10,6 +10,7 @@ import Academics from './pages/Academics';
 import Research from './pages/Research';
 import Login from './pages/Login';
 import StudentDashboard from './pages/StudentDashboard';
+import PublicTestResultsPortal from './pages/PublicTestResultsPortal';
 import PageNotFound from './pages/PageNotFound';
 
 function App() {
@@ -32,6 +33,9 @@ function App() {
         <Route path="/student" element={<Login />} />
         <Route path="/dashboard" element={<StudentDashboard />} />
         <Route path="/studentdashboard" element={<StudentDashboard />} />
+        <Route path="/class-tests" element={<PublicTestResultsPortal />} />
+        <Route path="/algebra-solutions" element={<PublicTestResultsPortal />} />
+        <Route path="/results" element={<PublicTestResultsPortal />} />
         <Route path="*" element={<PageNotFound />} />
       </Routes>
 

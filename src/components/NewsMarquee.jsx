@@ -2,6 +2,8 @@ import React from 'react';
 
 export default function NewsMarquee() {
   const newsItems = [
+    { title: 'Class Test Results (Out of 30) & Complicated Algebra Solutions Declared — Rohan Rank #1 (29/30) • Open Access at /class-tests', date: '04 Dec, 2026', campus: 'Hyderabad Campus' },
+    { title: 'All Lecture Notes & HD Video Archives Updated through 04 December 2026 (95 Sessions & 85 Classes)', date: '04 Dec, 2026', campus: 'WILP AI/ML' },
     { title: 'Faculty Recruitment: Professor of Practice (POP)', date: '15 July, 2026', campus: 'Pilani' },
     { title: 'Convocation 2026, BITS Pilani details announced', date: '22 June, 2026', campus: 'Pilani' },
     { title: 'BITS Pilani ranked #1 in three categories by THE WEEK–Hansa Survey 2026', date: '18 May, 2026', campus: 'National' },

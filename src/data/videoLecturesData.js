@@ -1,9 +1,10 @@
 /**
  * BITS Pilani WILP - Topic-Wise Video Lectures Repository
  * Program: M.Tech in Artificial Intelligence & Machine Learning
- * Semester: First Semester 2026-27
+ * Semester: First Semester 2026-27 (17 Aug 2026 – 04 Dec 2026)
  * Faculty: Dr. A. Sen, Prof. R. Sharma, Dr. K. Patel, Prof. S. Das
  */
+import { extendedVideoEmbedMapping, extendedVideoLectures } from './extendedVideosNovDec';
 
 export const videoEmbedMapping = {
   // BITS F112: Mathematics for Machine Learning
@@ -73,7 +74,8 @@ export const videoEmbedMapping = {
   'vid-ai-12': '4N1rFp_lW90', // CS50 AI - Classical Planning, STRIPS and State Search
   'vid-ai-13': '14BfO5lMiuk', // UC Berkeley CS188 - Markov Decision Processes & Bellman Equations
   'vid-ai-14': 'rP7m-oP5y_M', // UC Berkeley CS188 - Value Iteration and Policy Iteration
-  'vid-ai-15': 'SaBMen_S3cM'  // CS50 AI - Bayesian Networks, D-Separation & Probabilistic Inference
+  'vid-ai-15': 'SaBMen_S3cM',  // CS50 AI - Bayesian Networks, D-Separation & Probabilistic Inference
+  ...extendedVideoEmbedMapping
 };
 
 export const videoSubjectMeta = {
@@ -82,40 +84,40 @@ export const videoSubjectMeta = {
     name: 'Mathematical Foundations for Machine Learning',
     instructor: 'Dr. A. Sen',
     department: 'Department of Mathematics & Data Science',
-    totalHours: '22.5 Hours',
+    totalHours: '30.5 Hours',
     badgeColor: '#1e3a8a',
     accentBg: '#eff6ff',
-    totalLectures: 15
+    totalLectures: 22
   },
   'BITS F111': {
     code: 'BITS F111',
     name: 'Introduction to Statistical Methods',
     instructor: 'Prof. R. Sharma',
     department: 'Department of Statistics & Applied Mathematics',
-    totalHours: '21.0 Hours',
+    totalHours: '26.5 Hours',
     badgeColor: '#047857',
     accentBg: '#ecfdf5',
-    totalLectures: 15
+    totalLectures: 20
   },
   'BITS F113': {
     code: 'BITS F113',
     name: 'Machine Learning',
     instructor: 'Dr. K. Patel',
     department: 'Department of Computer Science & Information Systems',
-    totalHours: '24.0 Hours',
+    totalHours: '32.0 Hours',
     badgeColor: '#b45309',
     accentBg: '#fffbeb',
-    totalLectures: 16
+    totalLectures: 23
   },
   'BITS F114': {
     code: 'BITS F114',
     name: 'Artificial and Computational Intelligence',
     instructor: 'Prof. S. Das',
     department: 'Department of Computer Science & AI Systems',
-    totalHours: '22.0 Hours',
+    totalHours: '27.5 Hours',
     badgeColor: '#6d28d9',
     accentBg: '#f5f3ff',
-    totalLectures: 15
+    totalLectures: 20
   }
 };
 
@@ -2025,19 +2027,22 @@ export const topicVideoLectures = [
       'Variable elimination reduces exponential inference complexity'
     ],
     slidesPdf: 'Lecture15_BayesianNetworks_DSeparation.pdf'
-  }
+  },
+  ...extendedVideoLectures
 ];
 
-// Attach YouTube video ID and embed URL to all 61 lectures
+// Attach YouTube video ID and embed URL to all lectures (85 total through 04 Dec 2026)
 topicVideoLectures.forEach(video => {
   const yId = videoEmbedMapping[video.id] || 'fNk_zzaMoSs';
   video.youtubeId = yId;
   video.embedUrl = `https://www.youtube-nocookie.com/embed/${yId}`;
 });
 
+const totalMinutesSum = topicVideoLectures.reduce((acc, v) => acc + (v.durationMinutes || 55), 0);
+
 export const videoStatistics = {
   totalLectures: topicVideoLectures.length,
-  totalHours: '62.4 Hours',
+  totalHours: `${(totalMinutesSum / 60).toFixed(1)} Hours`,
   totalCompleted: topicVideoLectures.filter(v => v.watched).length,
   percentWatched: Math.round((topicVideoLectures.filter(v => v.watched).length / topicVideoLectures.length) * 100),
   coursesCount: 4

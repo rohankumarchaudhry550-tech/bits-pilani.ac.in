@@ -23,13 +23,17 @@ import {
   FaRocket,
   FaFlask,
   FaIdCard,
-  FaUniversity
+  FaUniversity,
+  FaCalculator
 } from 'react-icons/fa';
 import NotesSection from '../components/NotesSection';
 import MstResultsSection from '../components/MstResultsSection';
 import VideoLecturesSection from '../components/VideoLecturesSection';
 import HallTicketModal from '../components/HallTicketModal';
+import ClassTestAndAlgebraSection from '../components/ClassTestAndAlgebraSection';
 import { mstScheduleData, advancedMlProjectData } from '../data/mstResultsData';
+import { dailyNotes } from '../data/notesData';
+import { videoStatistics } from '../data/videoLecturesData';
 
 export default function StudentDashboard() {
   const navigate = useNavigate();
@@ -250,6 +254,37 @@ export default function StudentDashboard() {
           </button>
 
           <button
+            onClick={() => setActiveTab('classtests')}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '10px',
+              padding: '12px 22px',
+              borderRadius: '6px',
+              border: activeTab === 'classtests' ? '2px solid #b91c1c' : '1px solid #cbd5e1',
+              backgroundColor: activeTab === 'classtests' ? '#b91c1c' : '#ffffff',
+              color: activeTab === 'classtests' ? '#ffffff' : '#334155',
+              fontWeight: '700',
+              fontSize: '14px',
+              cursor: 'pointer',
+              boxShadow: activeTab === 'classtests' ? '0 2px 6px rgba(185, 28, 28, 0.25)' : 'none',
+              transition: 'all 0.2s'
+            }}
+          >
+            <FaCalculator style={{ color: activeTab === 'classtests' ? '#fde047' : '#b91c1c' }} /> Class Tests (/30) &amp; Algebra Solutions
+            <span style={{
+              backgroundColor: activeTab === 'classtests' ? '#fde047' : '#b91c1c',
+              color: activeTab === 'classtests' ? '#0f172a' : '#ffffff',
+              padding: '2px 8px',
+              borderRadius: '12px',
+              fontSize: '11px',
+              fontWeight: '800'
+            }}>
+              29/30 • Rank 1
+            </span>
+          </button>
+
+          <button
             onClick={() => setActiveTab('videos')}
             style={{
               display: 'flex',
@@ -276,7 +311,7 @@ export default function StudentDashboard() {
               fontSize: '11px',
               fontWeight: '800'
             }}>
-              61 Classes
+              {videoStatistics.totalLectures} Classes
             </span>
           </button>
 
@@ -298,7 +333,7 @@ export default function StudentDashboard() {
               transition: 'all 0.2s'
             }}
           >
-            <FaBookOpen /> Day-by-Day Lecture Notes (17 Aug – 02 Oct)
+            <FaBookOpen /> Day-by-Day Lecture Notes (17 Aug – 04 Dec)
             <span style={{
               backgroundColor: activeTab === 'notes' ? '#ffffff' : 'var(--secondary-blue)',
               color: activeTab === 'notes' ? 'var(--secondary-blue)' : '#ffffff',
@@ -307,7 +342,7 @@ export default function StudentDashboard() {
               fontSize: '11px',
               fontWeight: '800'
             }}>
-              41 Sessions
+              {dailyNotes.length} Sessions
             </span>
           </button>
 
@@ -336,6 +371,8 @@ export default function StudentDashboard() {
         {/* Tab Content Display */}
         {activeTab === 'mst' ? (
           <MstResultsSection initialSubTab={mstSubTab} />
+        ) : activeTab === 'classtests' ? (
+          <ClassTestAndAlgebraSection />
         ) : activeTab === 'videos' ? (
           <VideoLecturesSection onOpenNotes={(noteId) => setActiveTab('notes')} />
         ) : activeTab === 'notes' ? (
@@ -364,7 +401,7 @@ export default function StudentDashboard() {
                     📚 Complete Lecture Notes & Syllabus Archive
                   </span>
                   <h4 style={{ fontSize: '16.5px', color: '#1e3a8a', fontWeight: '700', margin: '3px 0 2px' }}>
-                    41 Recorded Sessions (17 Aug 2026 – 02 Oct 2026)
+                    {dailyNotes.length} Recorded Sessions (17 Aug 2026 – 04 Dec 2026)
                   </h4>
                   <p style={{ fontSize: '12.5px', color: '#475569', margin: 0 }}>
                     Detailed notes, formulas, code snippets, and review questions for all 4 courses.
@@ -404,7 +441,7 @@ export default function StudentDashboard() {
                     🎥 Topic-Wise Video Lecture Archives
                   </span>
                   <h4 style={{ fontSize: '16.5px', color: '#14532d', fontWeight: '700', margin: '3px 0 2px' }}>
-                    61 Recorded HD Lectures & Masterclasses (62+ Hours)
+                    {videoStatistics.totalLectures} Recorded HD Lectures &amp; Masterclasses ({videoStatistics.totalHours})
                   </h4>
                   <p style={{ fontSize: '12.5px', color: '#475569', margin: 0 }}>
                     Full HD video player with clickable chapter timestamps, whiteboard derivations, and slides.

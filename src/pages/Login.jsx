@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 
 export default function Login() {
   const navigate = useNavigate();
@@ -133,7 +133,25 @@ export default function Login() {
           </button>
         </form>
 
-        <div style={{ textAlign: 'center', marginTop: '25px', fontSize: '12px', color: 'var(--text-gray)', borderTop: '1px solid #f0f0f0', paddingTop: '20px' }}>
+        <div style={{ textAlign: 'center', marginTop: '20px', fontSize: '12px', color: 'var(--text-gray)', borderTop: '1px solid #f0f0f0', paddingTop: '16px' }}>
+          <Link
+            to="/class-tests"
+            style={{
+              display: 'block',
+              width: '100%',
+              padding: '11px 14px',
+              backgroundColor: '#f0fdf4',
+              border: '1.5px solid #16a34a',
+              color: '#15803d',
+              borderRadius: '6px',
+              fontWeight: '700',
+              fontSize: '12.5px',
+              textDecoration: 'none',
+              marginBottom: '14px'
+            }}
+          >
+            🔓 Open Access (No Login): Class Test Results (/30), Algebra Questions &amp; All 45 Solutions →
+          </Link>
           <p>Please enter your corporate email address to log in.</p>
           <p style={{ marginTop: '5px' }}>Forgot Password? Contact BITS WILP Admin.</p>
         </div>
