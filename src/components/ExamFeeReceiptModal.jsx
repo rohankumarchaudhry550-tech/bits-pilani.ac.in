@@ -1,13 +1,10 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useMemo } from 'react';
 import {
   FaTimes,
   FaDownload,
   FaPrint,
   FaCheckCircle,
-  FaBarcode,
-  FaQrcode,
   FaSpinner,
-  FaRupeeSign,
   FaCalendarAlt,
   FaReceipt
 } from 'react-icons/fa';
@@ -17,8 +14,90 @@ import { bitsLogoBase64 } from '../data/bitsLogoBase64';
 import { bitsOfficialStampBase64 } from '../data/bitsStampBase64';
 import { finalExamScheduleData } from '../data/mstResultsData';
 
+// Deterministic 21x21 Institutional QR-Style Matrix SVG (Vector-sharp at any DPI)
+function InstitutionalQrMatrix({ seedText }) {
+  const modules = useMemo(() => {
+    const size = 21;
+    const grid = Array.from({ length: size }, () => Array(size).fill(false));
+
+    const drawFinder = (r0, c0) => {
+      for (let r = 0; r < 7; r++) {
+        for (let c = 0; c < 7; c++) {
+          const isBorder = r === 0 || r === 6 || c === 0 || c === 6;
+          const isCenter = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+          grid[r0 + r][c0 + c] = isBorder || isCenter;
+        }
+      }
+    };
+
+    drawFinder(0, 0);
+    drawFinder(0, size - 7);
+    drawFinder(size - 7, 0);
+
+    let hash = 2166136261;
+    for (let i = 0; i < seedText.length; i++) {
+      hash ^= seedText.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        const inTopLeft = r < 8 && c < 8;
+        const inTopRight = r < 8 && c >= size - 8;
+        const inBottomLeft = r >= size - 8 && c < 8;
+        if (inTopLeft || inTopRight || inBottomLeft) continue;
+        if (r === 6 || c === 6) {
+          grid[r][c] = (r + c) % 2 === 0;
+          continue;
+        }
+        hash ^= (r * 31 + c * 17);
+        hash = Math.imul(hash, 16777619);
+        grid[r][c] = (hash >>> 0) % 10 > 4;
+      }
+    }
+    return grid;
+  }, [seedText]);
+
+  return (
+    <svg width="62" height="62" viewBox="0 0 21 21" shapeRendering="crispEdges" style={{ display: 'block', margin: '0 auto' }}>
+      <rect width="21" height="21" fill="#ffffff" />
+      {modules.map((row, r) =>
+        row.map((on, c) =>
+          on ? <rect key={`${r}-${c}`} x={c} y={r} width="1" height="1" fill="#0f172a" /> : null
+        )
+      )}
+    </svg>
+  );
+}
+
+// Deterministic Code-128 Style Vector Barcode SVG
+function InstitutionalBarcode({ code }) {
+  const bars = useMemo(() => {
+    const res = [];
+    let x = 2;
+    const widths = [2, 1, 3, 1, 2, 1, 1, 3, 2, 1, 2, 3, 1, 1, 2, 1, 3, 2, 1, 2, 1, 1, 3, 1, 2, 1, 2, 3, 1, 2, 1, 1, 2, 3, 1, 2];
+    for (let i = 0; i < widths.length; i++) {
+      const w = widths[i];
+      if (i % 2 === 0) {
+        res.push({ x, w });
+      }
+      x += w + 1;
+    }
+    return { res, totalWidth: x + 2 };
+  }, [code]);
+
+  return (
+    <svg width="175" height="28" viewBox={`0 0 ${bars.totalWidth} 28`} shapeRendering="crispEdges" style={{ display: 'block' }}>
+      <rect width={bars.totalWidth} height="28" fill="#ffffff" />
+      {bars.res.map((b, i) => (
+        <rect key={i} x={b.x} y="2" width={b.w} height="24" fill="#0f172a" />
+      ))}
+    </svg>
+  );
+}
+
 export default function ExamFeeReceiptModal({ isOpen, onClose, embedded = false }) {
-  const [selectedDateKey, setSelectedDateKey] = useState('04dec'); // '04dec' (yesterday) | '06dec' (tomorrow)
+  const [selectedDateKey, setSelectedDateKey] = useState('04dec'); // '04dec' | '06dec'
   const [isGenerating, setIsGenerating] = useState(false);
   const [downloadSuccess, setDownloadSuccess] = useState(false);
   const receiptRef = useRef(null);
@@ -27,29 +106,41 @@ export default function ExamFeeReceiptModal({ isOpen, onClose, embedded = false 
 
   const isYesterday = selectedDateKey === '04dec';
   const submissionDateStr = isYesterday ? '04 December 2026' : '06 December 2026';
-  const submissionTimeStr = isYesterday ? '04 December 2026 • 04:18 PM IST' : '06 December 2026 • 10:30 AM IST';
-  const txnNumber = isYesterday ? 'TXN20261204BITS5831942' : 'TXN20261206BITS5831942';
+  const submissionShortDate = isYesterday ? '04 DEC 2026' : '06 DEC 2026';
+  const submissionTimestamp = isYesterday
+    ? '04 Dec 2026, 16:18:42 IST'
+    : '06 Dec 2026, 10:30:15 IST';
+  const txnNumber = isYesterday ? 'HDFC63420261204583194' : 'HDFC63420261206583194';
   const receiptRefNo = isYesterday
-    ? 'BITS/HYD/FIN/2026-27/EXM-3500-0412'
-    : 'BITS/HYD/FIN/2026-27/EXM-3500-0612';
+    ? 'BPHC/FIN/2026-27/EXM-3500/0412'
+    : 'BPHC/FIN/2026-27/EXM-3500/0612';
+  const authDigest = isYesterday
+    ? 'SHA256: 7D92E8F1A4C05831...B430'
+    : 'SHA256: 9F14B2C8E7D15831...E812';
 
   const feeLineItems = [
     {
-      sr: '01',
-      particulars: 'Comprehensive Final Examination Registration & Paper Evaluation Fee (4 Courses @ ₹ 750.00 / Course)',
-      subtext: 'Covers BITS F112, BITS F111, BITS F113, and BITS F114',
+      code: 'EXM-REG-01',
+      particulars: 'Comprehensive Final Examination Registration & Evaluation Fee (4 Courses @ ₹ 750.00)',
+      subtext: 'BITS F112 (MFML), BITS F111 (Stats), BITS F113 (ML), BITS F114 (AI)',
+      sac: '999293',
+      tax: 'Exempt (0%)',
       amount: '3,000.00'
     },
     {
-      sr: '02',
-      particulars: 'Offline Examination Hall Allocation, Invigilation & Physical Answer Booklet Charges',
-      subtext: 'Lecture Theatre Complex (LTC-101, 102, 103), BITS Pilani Hyderabad Campus',
+      code: 'EXM-HAL-02',
+      particulars: 'Offline Examination Hall Infrastructure, Invigilation & Physical Answer Script Fee',
+      subtext: 'Lecture Theatre Complex (LTC-101, 102, 103), Desk #42 — Hyderabad Campus',
+      sac: '999293',
+      tax: 'Exempt (0%)',
       amount: '300.00'
     },
     {
-      sr: '03',
-      particulars: 'Official Institutional Grade Sheet, Security Seal & Transcript Authentication Fee',
-      subtext: 'Division of Evaluation & Examinations • Digital + Hardcopy Processing',
+      code: 'EXM-TRN-03',
+      particulars: 'Official Grade Sheet, Digital Cryptographic Seal & Transcript Processing Charges',
+      subtext: 'Division of Evaluation & Examinations • First Semester 2026–27',
+      sac: '999293',
+      tax: 'Exempt (0%)',
       amount: '200.00'
     }
   ];
@@ -58,14 +149,12 @@ export default function ExamFeeReceiptModal({ isOpen, onClose, embedded = false 
     setIsGenerating(true);
     try {
       const element = receiptRef.current;
-      if (!element) {
-        throw new Error('Exam fee receipt container not found');
-      }
+      if (!element) throw new Error('Receipt container not found');
 
       await new Promise((r) => setTimeout(r, 150));
 
       const canvas = await html2canvas(element, {
-        scale: 2,
+        scale: 2.2,
         useCORS: true,
         allowTaint: false,
         logging: false,
@@ -79,7 +168,7 @@ export default function ExamFeeReceiptModal({ isOpen, onClose, embedded = false 
             clonedElement.style.width = '800px';
             clonedElement.style.minWidth = '800px';
             clonedElement.style.maxWidth = '800px';
-            clonedElement.style.padding = '24px 28px';
+            clonedElement.style.padding = '16px';
             clonedElement.style.margin = '0 auto';
             clonedElement.style.boxSizing = 'border-box';
             clonedElement.style.boxShadow = 'none';
@@ -96,7 +185,7 @@ export default function ExamFeeReceiptModal({ isOpen, onClose, embedded = false 
 
       const pageWidth = pdf.internal.pageSize.getWidth(); // 210mm
       const pageHeight = pdf.internal.pageSize.getHeight(); // 297mm
-      const margin = 6;
+      const margin = 7;
       const printableWidth = pageWidth - margin * 2;
       const printableHeight = (canvas.height * printableWidth) / canvas.width;
 
@@ -111,7 +200,7 @@ export default function ExamFeeReceiptModal({ isOpen, onClose, embedded = false 
       }
 
       const fileDateTag = isYesterday ? '04Dec2026' : '06Dec2026';
-      const fileName = `BITS_Pilani_Hyderabad_Exam_Fee_Receipt_3500_2026ML005831_${fileDateTag}.pdf`;
+      const fileName = `BITS_Pilani_Hyderabad_Official_Fee_Receipt_3500_2026ML005831_${fileDateTag}.pdf`;
 
       try {
         const blob = pdf.output('blob');
@@ -143,9 +232,9 @@ export default function ExamFeeReceiptModal({ isOpen, onClose, embedded = false 
     <div
       style={{
         backgroundColor: '#ffffff',
-        borderRadius: embedded ? '10px' : '10px',
+        borderRadius: '10px',
         width: '100%',
-        maxWidth: '880px',
+        maxWidth: '900px',
         maxHeight: embedded ? 'none' : '94vh',
         display: 'flex',
         flexDirection: 'column',
@@ -154,12 +243,12 @@ export default function ExamFeeReceiptModal({ isOpen, onClose, embedded = false 
         margin: embedded ? '0 auto' : undefined
       }}
     >
-      {/* Top Action Toolbar (Not Included in PDF Capture) */}
+      {/* Top Action Toolbar */}
       <div
         style={{
           backgroundColor: '#0f172a',
           color: '#ffffff',
-          padding: '14px 22px',
+          padding: '13px 20px',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -168,21 +257,21 @@ export default function ExamFeeReceiptModal({ isOpen, onClose, embedded = false 
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <FaReceipt style={{ color: '#fcb900', fontSize: '20px' }} />
+          <FaReceipt style={{ color: '#fcb900', fontSize: '18px' }} />
           <div>
-            <h3 style={{ margin: 0, fontSize: '15px', fontWeight: '700' }}>
-              Official Examination Fee Submission Receipt (₹ 3,500.00)
+            <h3 style={{ margin: 0, fontSize: '14.5px', fontWeight: '700' }}>
+              BITS Pilani ERP Finance — Examination Fee Receipt (₹ 3,500.00)
             </h3>
-            <span style={{ fontSize: '11.5px', color: '#94a3b8' }}>
-              Finance &amp; Accounts Cell • BITS Pilani, Hyderabad Campus
+            <span style={{ fontSize: '11px', color: '#94a3b8' }}>
+              Office of Finance &amp; Accounts • Hyderabad Campus
             </span>
           </div>
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-          {/* Submission Date Selector */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', backgroundColor: '#1e293b', borderRadius: '6px', padding: '4px 6px', border: '1px solid #475569' }}>
-            <FaCalendarAlt style={{ color: '#94a3b8', fontSize: '11.5px', marginLeft: '4px' }} />
+          {/* Submission Date Switcher */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '4px', backgroundColor: '#1e293b', borderRadius: '6px', padding: '3px 6px', border: '1px solid #475569' }}>
+            <FaCalendarAlt style={{ color: '#94a3b8', fontSize: '11px', margin: '0 4px' }} />
             <button
               onClick={() => setSelectedDateKey('04dec')}
               style={{
@@ -195,7 +284,6 @@ export default function ExamFeeReceiptModal({ isOpen, onClose, embedded = false 
                 fontWeight: '700',
                 cursor: 'pointer'
               }}
-              title="Set Fee Submission Date to 04 Dec 2026"
             >
               04 Dec 2026
             </button>
@@ -211,7 +299,6 @@ export default function ExamFeeReceiptModal({ isOpen, onClose, embedded = false 
                 fontWeight: '700',
                 cursor: 'pointer'
               }}
-              title="Set Fee Submission Date to 06 Dec 2026"
             >
               06 Dec 2026
             </button>
@@ -236,7 +323,7 @@ export default function ExamFeeReceiptModal({ isOpen, onClose, embedded = false 
             }}
           >
             {isGenerating ? <FaSpinner className="fa-spin" /> : downloadSuccess ? <FaCheckCircle /> : <FaDownload />}
-            {isGenerating ? 'Generating PDF...' : downloadSuccess ? 'Receipt PDF Downloaded!' : 'Download Fee Receipt (PDF)'}
+            {isGenerating ? 'Generating A4 PDF...' : downloadSuccess ? 'PDF Downloaded!' : 'Download Official PDF'}
           </button>
 
           <button
@@ -271,7 +358,7 @@ export default function ExamFeeReceiptModal({ isOpen, onClose, embedded = false 
                 display: 'flex',
                 alignItems: 'center'
               }}
-              title="Close receipt modal"
+              title="Close modal"
             >
               <FaTimes />
             </button>
@@ -279,372 +366,364 @@ export default function ExamFeeReceiptModal({ isOpen, onClose, embedded = false 
         </div>
       </div>
 
-      {/* Scrollable Official Document Area */}
-      <div style={{ overflowY: 'auto', padding: '24px', backgroundColor: '#f1f5f9' }}>
+      {/* Scrollable Workspace */}
+      <div style={{ overflowY: 'auto', padding: '22px', backgroundColor: '#e2e8f0' }}>
+        {/* Double-Framed Formal Institutional Receipt Canvas */}
         <div
           id="bits-exam-fee-receipt"
           ref={receiptRef}
           style={{
             backgroundColor: '#ffffff',
-            maxWidth: '780px',
+            maxWidth: '800px',
             margin: '0 auto',
-            padding: '28px 32px',
-            boxShadow: '0 4px 16px rgba(0,0,0,0.08)',
-            border: '2px solid #004b93',
-            borderRadius: '4px',
-            position: 'relative',
+            padding: '14px',
+            boxShadow: '0 6px 24px rgba(15, 23, 42, 0.12)',
+            border: '1.5px solid #0f172a',
             color: '#0f172a',
-            fontFamily: "'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+            fontFamily: "'Segoe UI', 'Helvetica Neue', Arial, sans-serif",
+            fontVariantNumeric: 'tabular-nums',
+            position: 'relative'
           }}
         >
-          {/* Subtle Diagonal Watermark */}
-          <div
-            style={{
-              position: 'absolute',
-              top: '50%',
-              left: '50%',
-              transform: 'translate(-50%, -50%) rotate(-28deg)',
-              fontSize: '78px',
-              fontWeight: '900',
-              color: 'rgba(22, 163, 74, 0.045)',
-              pointerEvents: 'none',
-              userSelect: 'none',
-              whiteSpace: 'nowrap',
-              letterSpacing: '6px',
-              zIndex: 0
-            }}
-          >
-            FEE PAID • ₹ 3,500
-          </div>
-
-          {/* Top Security Strip */}
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              borderBottom: '1px solid #cbd5e1',
-              paddingBottom: '8px',
-              marginBottom: '16px',
-              fontSize: '10.5px',
-              color: '#64748b',
-              flexWrap: 'wrap',
-              gap: '8px'
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <FaBarcode style={{ fontSize: '14px' }} />
-              <span style={{ fontFamily: 'monospace', letterSpacing: '0.8px' }}>
-                *BITS-HYD-FEE-3500-2026ML005831*
-              </span>
-            </div>
-            <div>
-              <strong>Receipt Ref:</strong> {receiptRefNo}
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#15803d', fontWeight: '800' }}>
-              <FaCheckCircle /> PAYMENT SETTLED &amp; VERIFIED
-            </div>
-          </div>
-
-          {/* Institutional Header */}
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '16px',
-              borderBottom: '3px double #004b93',
-              paddingBottom: '16px',
-              marginBottom: '18px'
-            }}
-          >
-            <img
-              src={bitsLogoBase64}
-              alt="BITS Pilani Crest"
-              style={{ width: '82px', height: '82px', objectFit: 'contain' }}
-            />
-
-            <div style={{ flex: 1, textAlign: 'center' }}>
-              <div style={{ fontSize: '10.5px', fontWeight: '800', letterSpacing: '1.3px', color: '#b91c1c', textTransform: 'uppercase' }}>
-                ज्ञानं परमं बलम् • BIRLA INSTITUTE OF TECHNOLOGY &amp; SCIENCE, PILANI
-              </div>
-              <h1 style={{ fontSize: '19.5px', fontWeight: '900', color: '#004b93', margin: '3px 0 2px', letterSpacing: '0.4px' }}>
-                BITS PILANI, HYDERABAD CAMPUS
-              </h1>
-              <div style={{ fontSize: '11.5px', fontWeight: '700', color: '#334155' }}>
-                FINANCE, ACCOUNTS &amp; EXAMINATION FEE CELL • HYDERABAD - 500078
-              </div>
-              <div
-                style={{
-                  display: 'inline-block',
-                  backgroundColor: '#004b93',
-                  color: '#ffffff',
-                  padding: '4px 14px',
-                  borderRadius: '3px',
-                  fontSize: '11px',
-                  fontWeight: '800',
-                  letterSpacing: '0.7px',
-                  marginTop: '6px',
-                  textTransform: 'uppercase'
-                }}
-              >
-                OFFICIAL EXAMINATION FEE SUBMISSION RECEIPT (COMPREHENSIVE FINAL EXAM)
-              </div>
-            </div>
-
-            {/* QR Authentication Box */}
+          {/* Inner Formal Frame */}
+          <div style={{ border: '2px solid #004b93', padding: '18px 22px', position: 'relative' }}>
+            {/* Subtle Institutional Watermark */}
             <div
               style={{
-                textAlign: 'center',
-                padding: '6px',
-                border: '1px solid #cbd5e1',
-                borderRadius: '4px',
-                backgroundColor: '#f8fafc',
-                width: '82px'
+                position: 'absolute',
+                top: '52%',
+                left: '50%',
+                transform: 'translate(-50%, -50%) rotate(-28deg)',
+                fontSize: '64px',
+                fontWeight: '900',
+                color: 'rgba(0, 75, 147, 0.032)',
+                pointerEvents: 'none',
+                userSelect: 'none',
+                whiteSpace: 'nowrap',
+                letterSpacing: '8px',
+                zIndex: 0
               }}
             >
-              <FaQrcode style={{ fontSize: '40px', color: '#004b93', margin: '0 auto' }} />
-              <span style={{ fontSize: '8.5px', color: '#64748b', display: 'block', marginTop: '2px', fontWeight: '700' }}>
-                Fee Verified
-              </span>
-            </div>
-          </div>
-
-          {/* Candidate & Payment Particulars Grid (Company-Free) */}
-          <div
-            style={{
-              backgroundColor: '#f8fafc',
-              border: '1.5px solid #cbd5e1',
-              borderRadius: '6px',
-              padding: '14px 18px',
-              marginBottom: '18px',
-              display: 'grid',
-              gridTemplateColumns: 'repeat(2, 1fr)',
-              gap: '10px 22px',
-              fontSize: '12px'
-            }}
-          >
-            <div>
-              <span style={{ fontSize: '10px', color: '#64748b', textTransform: 'uppercase', fontWeight: '700', display: 'block' }}>
-                Student / Candidate Name
-              </span>
-              <strong style={{ fontSize: '14px', color: '#0f172a' }}>Rohan Kumar Chaudhry</strong>
+              BITS PILANI • HYDERABAD
             </div>
 
-            <div>
-              <span style={{ fontSize: '10px', color: '#64748b', textTransform: 'uppercase', fontWeight: '700', display: 'block' }}>
-                BITS Student ID / Roll Number
-              </span>
-              <strong style={{ fontSize: '14px', color: '#004b93' }}>2026ML005831</strong>
+            {/* 1. Micro-Print Control Header */}
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                borderBottom: '1px solid #94a3b8',
+                paddingBottom: '6px',
+                marginBottom: '14px',
+                fontSize: '9.5px',
+                color: '#475569',
+                letterSpacing: '0.4px',
+                fontWeight: '700'
+              }}
+            >
+              <span>FORM FIN-EXM/2026-R1 • FY 2026–27</span>
+              <span>RECEIPT NO: {receiptRefNo}</span>
+              <span style={{ color: '#15803d', fontWeight: '800' }}>CANDIDATE / ORIGINAL COPY</span>
             </div>
 
-            <div>
-              <span style={{ fontSize: '10px', color: '#64748b', textTransform: 'uppercase', fontWeight: '700', display: 'block' }}>
-                Programme &amp; Department
-              </span>
-              <strong style={{ color: '#1e293b' }}>M.Tech AI &amp; ML • Dept. of CSIS</strong>
-            </div>
+            {/* 2. Official University Masthead */}
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '16px',
+                borderBottom: '2.5px solid #0f172a',
+                paddingBottom: '14px',
+                marginBottom: '16px',
+                position: 'relative',
+                zIndex: 1
+              }}
+            >
+              <img
+                src={bitsLogoBase64}
+                alt="BITS Pilani Emblem"
+                style={{ width: '76px', height: '76px', objectFit: 'contain', flexShrink: 0 }}
+              />
 
-            <div>
-              <span style={{ fontSize: '10px', color: '#64748b', textTransform: 'uppercase', fontWeight: '700', display: 'block' }}>
-                Academic Session &amp; Exam Term
-              </span>
-              <strong style={{ color: '#1e293b' }}>First Semester 2026–27 (16–26 Dec Final)</strong>
-            </div>
-
-            <div>
-              <span style={{ fontSize: '10px', color: '#64748b', textTransform: 'uppercase', fontWeight: '700', display: 'block' }}>
-                Date &amp; Time of Fee Submission
-              </span>
-              <strong style={{ color: '#b91c1c', fontSize: '13px' }}>{submissionTimeStr}</strong>
-            </div>
-
-            <div>
-              <span style={{ fontSize: '10px', color: '#64748b', textTransform: 'uppercase', fontWeight: '700', display: 'block' }}>
-                Transaction / UTR Reference ID
-              </span>
-              <strong style={{ color: '#0f172a', fontFamily: 'monospace' }}>{txnNumber}</strong>
-            </div>
-
-            <div>
-              <span style={{ fontSize: '10px', color: '#64748b', textTransform: 'uppercase', fontWeight: '700', display: 'block' }}>
-                Payment Mode &amp; Gateway
-              </span>
-              <strong style={{ color: '#1e293b' }}>BITS Institutional Online Gateway (UPI / NetBanking)</strong>
-            </div>
-
-            <div>
-              <span style={{ fontSize: '10px', color: '#64748b', textTransform: 'uppercase', fontWeight: '700', display: 'block' }}>
-                Offline Examination Center
-              </span>
-              <strong style={{ color: '#1e293b' }}>Academic Block / LTC, BITS Pilani Hyderabad Campus</strong>
-            </div>
-          </div>
-
-          {/* Itemized Exam Fee Breakdown Table */}
-          <div style={{ marginBottom: '18px' }}>
-            <div style={{ fontSize: '11.5px', fontWeight: '800', color: '#004b93', textTransform: 'uppercase', marginBottom: '6px', letterSpacing: '0.5px' }}>
-              Itemized Examination Fee Particulars (INR ₹)
-            </div>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', textAlign: 'left', border: '1px solid #cbd5e1' }}>
-              <thead>
-                <tr style={{ backgroundColor: '#004b93', color: '#ffffff' }}>
-                  <th style={{ padding: '9px 10px', width: '48px', textAlign: 'center' }}>Sr.</th>
-                  <th style={{ padding: '9px 12px' }}>Fee Head &amp; Description</th>
-                  <th style={{ padding: '9px 12px', width: '90px', textAlign: 'center' }}>Status</th>
-                  <th style={{ padding: '9px 14px', width: '115px', textAlign: 'right' }}>Amount (₹)</th>
-                </tr>
-              </thead>
-              <tbody>
-                {feeLineItems.map((item, idx) => (
-                  <tr key={item.sr} style={{ backgroundColor: idx % 2 === 0 ? '#ffffff' : '#f8fafc', borderBottom: '1px solid #e2e8f0' }}>
-                    <td style={{ padding: '9px 10px', textAlign: 'center', fontWeight: '700', color: '#64748b' }}>{item.sr}</td>
-                    <td style={{ padding: '9px 12px' }}>
-                      <strong style={{ color: '#0f172a', display: 'block' }}>{item.particulars}</strong>
-                      <span style={{ fontSize: '10.5px', color: '#64748b' }}>{item.subtext}</span>
-                    </td>
-                    <td style={{ padding: '9px 12px', textAlign: 'center' }}>
-                      <span style={{ backgroundColor: '#dcfce7', color: '#15803d', padding: '2px 8px', borderRadius: '10px', fontSize: '10.5px', fontWeight: '800' }}>
-                        PAID
-                      </span>
-                    </td>
-                    <td style={{ padding: '9px 14px', textAlign: 'right', fontWeight: '700', color: '#0f172a' }}>
-                      ₹ {item.amount}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-              <tfoot>
-                <tr style={{ backgroundColor: '#eff6ff', borderTop: '2px solid #004b93', fontWeight: '900' }}>
-                  <td colSpan={2} style={{ padding: '11px 14px', color: '#004b93', fontSize: '13px' }}>
-                    TOTAL EXAMINATION FEES SUBMITTED (INR THREE THOUSAND FIVE HUNDRED ONLY)
-                  </td>
-                  <td style={{ padding: '11px 12px', textAlign: 'center', color: '#15803d', fontSize: '12px' }}>
-                    ✓ SETTLED
-                  </td>
-                  <td style={{ padding: '11px 14px', textAlign: 'right', color: '#15803d', fontSize: '16px' }}>
-                    ₹ 3,500.00
-                  </td>
-                </tr>
-              </tfoot>
-            </table>
-          </div>
-
-          {/* Registered Examination Papers Covered */}
-          <div style={{ marginBottom: '20px' }}>
-            <div style={{ fontSize: '11px', fontWeight: '800', color: '#334155', textTransform: 'uppercase', marginBottom: '6px' }}>
-              Registered Examination Courses Cleared for Admit Card (16 Dec – 26 Dec 2026 • 06:00 PM – 09:00 PM IST)
-            </div>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '11px', border: '1px solid #cbd5e1' }}>
-              <thead>
-                <tr style={{ backgroundColor: '#f1f5f9', color: '#334155' }}>
-                  <th style={{ padding: '6px 10px', textAlign: 'left', borderBottom: '1px solid #cbd5e1' }}>Course Code</th>
-                  <th style={{ padding: '6px 10px', textAlign: 'left', borderBottom: '1px solid #cbd5e1' }}>Subject Title</th>
-                  <th style={{ padding: '6px 10px', textAlign: 'center', borderBottom: '1px solid #cbd5e1' }}>Exam Date</th>
-                  <th style={{ padding: '6px 10px', textAlign: 'left', borderBottom: '1px solid #cbd5e1' }}>Offline Hall</th>
-                </tr>
-              </thead>
-              <tbody>
-                {finalExamScheduleData.map((ex, i) => (
-                  <tr key={ex.code} style={{ backgroundColor: i % 2 === 0 ? '#ffffff' : '#f8fafc', borderBottom: '1px solid #e2e8f0' }}>
-                    <td style={{ padding: '6px 10px', fontWeight: '800', color: '#004b93' }}>{ex.code}</td>
-                    <td style={{ padding: '6px 10px', color: '#0f172a', fontWeight: '600' }}>{ex.subject}</td>
-                    <td style={{ padding: '6px 10px', textAlign: 'center', color: '#475569' }}>{ex.date}</td>
-                    <td style={{ padding: '6px 10px', color: '#15803d', fontWeight: '700' }}>
-                      {ex.room.split('(')[0].trim()} (Cleared)
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          {/* Certification, Stamp, Paid Seal & Signatures Footer */}
-          <div
-            style={{
-              borderTop: '2px solid #004b93',
-              paddingTop: '16px',
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              flexWrap: 'wrap',
-              gap: '16px',
-              fontSize: '11px'
-            }}
-          >
-            <div>
-              <div style={{ color: '#334155', marginBottom: '3px' }}>
-                <strong>Submission Date:</strong> {submissionDateStr}
+              <div style={{ flex: 1, textAlign: 'center' }}>
+                <div style={{ fontSize: '9.5px', fontWeight: '800', letterSpacing: '1.2px', color: '#b91c1c', textTransform: 'uppercase' }}>
+                  ज्ञानं परमं बलम् • INSTITUTION OF EMINENCE (UGC ACT SEC. 3)
+                </div>
+                <div style={{ fontSize: '15.5px', fontWeight: '900', color: '#0f172a', margin: '2px 0', letterSpacing: '0.3px', textTransform: 'uppercase' }}>
+                  BIRLA INSTITUTE OF TECHNOLOGY AND SCIENCE, PILANI
+                </div>
+                <div style={{ fontSize: '13.5px', fontWeight: '800', color: '#004b93', letterSpacing: '0.5px' }}>
+                  HYDERABAD CAMPUS — OFFICE OF FINANCE &amp; ACCOUNTS
+                </div>
+                <div style={{ fontSize: '9.5px', color: '#475569', marginTop: '2px' }}>
+                  Jawahar Nagar, Kapra Mandal, Medchal-Malkajgiri, Hyderabad – 500078, Telangana, India
+                </div>
+                <div
+                  style={{
+                    display: 'inline-block',
+                    marginTop: '7px',
+                    backgroundColor: '#0f172a',
+                    color: '#ffffff',
+                    padding: '3px 14px',
+                    fontSize: '10.5px',
+                    fontWeight: '800',
+                    letterSpacing: '1px',
+                    textTransform: 'uppercase'
+                  }}
+                >
+                  ELECTRONIC EXAMINATION FEE RECEIPT &amp; CLEARANCE CHALLAN
+                </div>
               </div>
-              <div style={{ color: '#334155', marginBottom: '3px' }}>
-                <strong>Balance Dues:</strong> ₹ 0.00 (No Dues Pending)
-              </div>
-              <div style={{ color: '#475569', marginBottom: '3px' }}>
-                <strong>Campus:</strong> BITS Pilani, Hyderabad Campus
-              </div>
+
               <div
                 style={{
-                  display: 'inline-block',
-                  marginTop: '6px',
-                  border: '2px solid #15803d',
-                  color: '#15803d',
-                  padding: '4px 12px',
-                  borderRadius: '4px',
-                  fontWeight: '900',
-                  fontSize: '11.5px',
-                  letterSpacing: '0.8px',
-                  transform: 'rotate(-2deg)',
-                  backgroundColor: 'rgba(22, 163, 74, 0.06)'
+                  border: '1px solid #94a3b8',
+                  padding: '4px 6px',
+                  textAlign: 'center',
+                  backgroundColor: '#ffffff',
+                  flexShrink: 0
                 }}
               >
-                ★ FEE PAID IN FULL • ₹ 3,500 ★
+                <InstitutionalQrMatrix seedText={`${receiptRefNo}-${txnNumber}`} />
+                <span style={{ fontSize: '7.5px', fontWeight: '800', color: '#334155', display: 'block', marginTop: '3px', letterSpacing: '0.3px' }}>
+                  VERIFIED E-RECEIPT
+                </span>
               </div>
             </div>
 
-            {/* BITS Pilani Cogwheel Seal */}
-            <div style={{ textAlign: 'center' }}>
-              <img
-                src={bitsOfficialStampBase64}
-                alt="BITS Pilani Seal"
-                style={{
-                  width: '88px',
-                  height: '88px',
-                  objectFit: 'contain',
-                  transform: 'rotate(-3deg)',
-                  filter: 'drop-shadow(0 1px 3px rgba(0, 75, 147, 0.25))'
-                }}
-              />
+            {/* 3. Candidate & Transaction ERP Ledger Grid */}
+            <div style={{ marginBottom: '14px', position: 'relative', zIndex: 1 }}>
+              <div style={{ fontSize: '10px', fontWeight: '800', color: '#004b93', textTransform: 'uppercase', letterSpacing: '0.6px', marginBottom: '4px' }}>
+                Section A — Candidate &amp; Payment Settlement Ledger
+              </div>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '11px', border: '1px solid #64748b' }}>
+                <tbody>
+                  <tr>
+                    <td style={{ width: '18%', padding: '6px 8px', backgroundColor: '#f8fafc', border: '1px solid #cbd5e1', color: '#475569', fontWeight: '700' }}>Candidate Name</td>
+                    <td style={{ width: '32%', padding: '6px 8px', border: '1px solid #cbd5e1', fontWeight: '800', color: '#0f172a', fontSize: '12px' }}>ROHAN KUMAR CHAUDHRY</td>
+                    <td style={{ width: '19%', padding: '6px 8px', backgroundColor: '#f8fafc', border: '1px solid #cbd5e1', color: '#475569', fontWeight: '700' }}>BITS ID / Roll No.</td>
+                    <td style={{ width: '31%', padding: '6px 8px', border: '1px solid #cbd5e1', fontWeight: '800', color: '#004b93', fontSize: '12px' }}>2026ML005831</td>
+                  </tr>
+                  <tr>
+                    <td style={{ padding: '6px 8px', backgroundColor: '#f8fafc', border: '1px solid #cbd5e1', color: '#475569', fontWeight: '700' }}>Programme</td>
+                    <td style={{ padding: '6px 8px', border: '1px solid #cbd5e1', fontWeight: '600', color: '#1e293b' }}>M.Tech (AI &amp; Machine Learning)</td>
+                    <td style={{ padding: '6px 8px', backgroundColor: '#f8fafc', border: '1px solid #cbd5e1', color: '#475569', fontWeight: '700' }}>Department</td>
+                    <td style={{ padding: '6px 8px', border: '1px solid #cbd5e1', fontWeight: '600', color: '#1e293b' }}>Computer Science &amp; Info. Systems (CSIS)</td>
+                  </tr>
+                  <tr>
+                    <td style={{ padding: '6px 8px', backgroundColor: '#f8fafc', border: '1px solid #cbd5e1', color: '#475569', fontWeight: '700' }}>Academic Term</td>
+                    <td style={{ padding: '6px 8px', border: '1px solid #cbd5e1', fontWeight: '600', color: '#1e293b' }}>First Semester 2026–27</td>
+                    <td style={{ padding: '6px 8px', backgroundColor: '#f8fafc', border: '1px solid #cbd5e1', color: '#475569', fontWeight: '700' }}>Examination Cycle</td>
+                    <td style={{ padding: '6px 8px', border: '1px solid #cbd5e1', fontWeight: '700', color: '#1e293b' }}>Comprehensive Final (16–26 Dec 2026)</td>
+                  </tr>
+                  <tr>
+                    <td style={{ padding: '6px 8px', backgroundColor: '#f8fafc', border: '1px solid #cbd5e1', color: '#475569', fontWeight: '700' }}>Submission Date</td>
+                    <td style={{ padding: '6px 8px', border: '1px solid #cbd5e1', fontWeight: '800', color: '#b91c1c' }}>{submissionTimestamp}</td>
+                    <td style={{ padding: '6px 8px', backgroundColor: '#f8fafc', border: '1px solid #cbd5e1', color: '#475569', fontWeight: '700' }}>Bank / UTR Ref.</td>
+                    <td style={{ padding: '6px 8px', border: '1px solid #cbd5e1', fontWeight: '700', fontFamily: 'monospace', color: '#0f172a' }}>{txnNumber}</td>
+                  </tr>
+                  <tr>
+                    <td style={{ padding: '6px 8px', backgroundColor: '#f8fafc', border: '1px solid #cbd5e1', color: '#475569', fontWeight: '700' }}>Payment Channel</td>
+                    <td style={{ padding: '6px 8px', border: '1px solid #cbd5e1', fontWeight: '600', color: '#1e293b' }}>BITS ERP Gateway (Online UPI / NetBanking)</td>
+                    <td style={{ padding: '6px 8px', backgroundColor: '#f8fafc', border: '1px solid #cbd5e1', color: '#475569', fontWeight: '700' }}>Settlement Status</td>
+                    <td style={{ padding: '6px 8px', border: '1px solid #cbd5e1', fontWeight: '800', color: '#15803d', backgroundColor: '#f0fdf4' }}>SUCCESSFUL — ZERO BALANCE DUE</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
 
-            {/* Controller / Accounts Officer Signatures */}
-            <div style={{ textAlign: 'center', minWidth: '205px' }}>
-              <div style={{ fontFamily: "'Brush Script MT', cursive, sans-serif", fontSize: '21px', color: '#004b93', lineHeight: '1' }}>
-                M. S. Radhakrishnan
+            {/* 4. Itemized Accounting Fee Schedule */}
+            <div style={{ marginBottom: '14px', position: 'relative', zIndex: 1 }}>
+              <div style={{ fontSize: '10px', fontWeight: '800', color: '#004b93', textTransform: 'uppercase', letterSpacing: '0.6px', marginBottom: '4px' }}>
+                Section B — Official Accounting Schedule of Examination Fees
               </div>
-              <div style={{ borderTop: '1px solid #475569', marginTop: '4px', paddingTop: '4px', fontWeight: '700', color: '#0f172a' }}>
-                Dr. M. S. Radhakrishnan
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '11px', border: '1px solid #64748b' }}>
+                <thead>
+                  <tr style={{ backgroundColor: '#004b93', color: '#ffffff' }}>
+                    <th style={{ padding: '7px 8px', width: '92px', textAlign: 'left', borderRight: '1px solid rgba(255,255,255,0.2)' }}>Acc. Code</th>
+                    <th style={{ padding: '7px 10px', textAlign: 'left', borderRight: '1px solid rgba(255,255,255,0.2)' }}>Particulars / Fee Head Description</th>
+                    <th style={{ padding: '7px 8px', width: '68px', textAlign: 'center', borderRight: '1px solid rgba(255,255,255,0.2)' }}>SAC</th>
+                    <th style={{ padding: '7px 8px', width: '82px', textAlign: 'center', borderRight: '1px solid rgba(255,255,255,0.2)' }}>GST Tax</th>
+                    <th style={{ padding: '7px 10px', width: '105px', textAlign: 'right' }}>Amount (INR)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {feeLineItems.map((item, idx) => (
+                    <tr key={item.code} style={{ backgroundColor: idx % 2 === 0 ? '#ffffff' : '#f8fafc', borderBottom: '1px solid #cbd5e1' }}>
+                      <td style={{ padding: '7px 8px', fontFamily: 'monospace', fontWeight: '700', color: '#334155', borderRight: '1px solid #e2e8f0' }}>{item.code}</td>
+                      <td style={{ padding: '7px 10px', borderRight: '1px solid #e2e8f0' }}>
+                        <strong style={{ color: '#0f172a', display: 'block' }}>{item.particulars}</strong>
+                        <span style={{ fontSize: '9.5px', color: '#64748b' }}>{item.subtext}</span>
+                      </td>
+                      <td style={{ padding: '7px 8px', textAlign: 'center', color: '#475569', borderRight: '1px solid #e2e8f0' }}>{item.sac}</td>
+                      <td style={{ padding: '7px 8px', textAlign: 'center', color: '#64748b', fontSize: '10px', borderRight: '1px solid #e2e8f0' }}>{item.tax}</td>
+                      <td style={{ padding: '7px 10px', textAlign: 'right', fontWeight: '700', color: '#0f172a' }}>₹ {item.amount}</td>
+                    </tr>
+                  ))}
+                </tbody>
+                <tfoot>
+                  <tr style={{ backgroundColor: '#f1f5f9', borderTop: '1.5px solid #0f172a' }}>
+                    <td colSpan={4} style={{ padding: '8px 10px', fontSize: '11px', color: '#0f172a', borderRight: '1px solid #cbd5e1' }}>
+                      <strong>Amount in Words:</strong> Rupees Three Thousand Five Hundred Only (Tax Exempt u/s 12/2017 Educational Services)
+                    </td>
+                    <td style={{ padding: '8px 10px', textAlign: 'right', backgroundColor: '#eff6ff', color: '#004b93', fontWeight: '900', fontSize: '14.5px' }}>
+                      ₹ 3,500.00
+                    </td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+
+            {/* 5. Registered Examination Schedule Clearance Table */}
+            <div style={{ marginBottom: '16px', position: 'relative', zIndex: 1 }}>
+              <div style={{ fontSize: '10px', fontWeight: '800', color: '#004b93', textTransform: 'uppercase', letterSpacing: '0.6px', marginBottom: '4px' }}>
+                Section C — Registered Offline Examination Courses Cleared (18:00 – 21:00 IST Daily)
               </div>
-              <div style={{ fontSize: '9.5px', color: '#475569', fontWeight: '600' }}>
-                Controller of Examinations &amp; Finance Cell
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '10.5px', border: '1px solid #64748b' }}>
+                <thead>
+                  <tr style={{ backgroundColor: '#f1f5f9', color: '#0f172a', borderBottom: '1.5px solid #64748b' }}>
+                    <th style={{ padding: '5px 8px', textAlign: 'left', width: '85px' }}>Course</th>
+                    <th style={{ padding: '5px 8px', textAlign: 'left' }}>Subject Title</th>
+                    <th style={{ padding: '5px 8px', textAlign: 'center', width: '115px' }}>Exam Date</th>
+                    <th style={{ padding: '5px 8px', textAlign: 'left', width: '155px' }}>Allocated Center &amp; Hall</th>
+                    <th style={{ padding: '5px 8px', textAlign: 'center', width: '90px' }}>Clearance</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {finalExamScheduleData.map((ex, i) => (
+                    <tr key={ex.code} style={{ backgroundColor: i % 2 === 0 ? '#ffffff' : '#f8fafc', borderBottom: '1px solid #cbd5e1' }}>
+                      <td style={{ padding: '5px 8px', fontWeight: '800', color: '#004b93' }}>{ex.code}</td>
+                      <td style={{ padding: '5px 8px', color: '#0f172a', fontWeight: '600' }}>{ex.subject}</td>
+                      <td style={{ padding: '5px 8px', textAlign: 'center', color: '#334155' }}>{ex.date}</td>
+                      <td style={{ padding: '5px 8px', color: '#334155' }}>{ex.room.split('(')[0].replace('Offline Exam Hall ', '')} • Desk #42</td>
+                      <td style={{ padding: '5px 8px', textAlign: 'center', color: '#15803d', fontWeight: '800' }}>ELIGIBLE</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            {/* 6. Institutional Authentication, Ink Stamp & Vector Signatures */}
+            <div
+              style={{
+                borderTop: '2px solid #0f172a',
+                paddingTop: '12px',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                flexWrap: 'wrap',
+                gap: '12px',
+                position: 'relative',
+                zIndex: 1
+              }}
+            >
+              {/* Left: Barcode & Digital Verification Hash */}
+              <div style={{ minWidth: '200px' }}>
+                <InstitutionalBarcode code={receiptRefNo} />
+                <div style={{ fontSize: '8.5px', fontFamily: 'monospace', color: '#334155', marginTop: '3px', fontWeight: '700' }}>
+                  *2026ML005831-EXM-FEE-3500*
+                </div>
+                <div style={{ fontSize: '8px', color: '#64748b', marginTop: '2px' }}>
+                  {authDigest}
+                </div>
+                <div style={{ fontSize: '9px', color: '#0f172a', marginTop: '3px', fontWeight: '700' }}>
+                  Submitted: {submissionDateStr} • Balance Due: ₹ 0.00
+                </div>
               </div>
-              <div style={{ fontSize: '9px', color: '#b91c1c', fontWeight: '700' }}>
-                BITS Pilani, Hyderabad Campus
+
+              {/* Center: Authentic BITS Cogwheel Seal + Finance PAID Impression Stamp */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <img
+                  src={bitsOfficialStampBase64}
+                  alt="BITS Pilani Seal"
+                  style={{
+                    width: '82px',
+                    height: '82px',
+                    objectFit: 'contain',
+                    transform: 'rotate(-4deg)',
+                    opacity: 0.92
+                  }}
+                />
+                <div
+                  style={{
+                    border: '2px solid #15803d',
+                    outline: '1px solid #15803d',
+                    outlineOffset: '2px',
+                    padding: '4px 9px',
+                    textAlign: 'center',
+                    transform: 'rotate(-5deg)',
+                    color: '#15803d',
+                    backgroundColor: 'rgba(22, 163, 74, 0.03)'
+                  }}
+                >
+                  <div style={{ fontSize: '10px', fontWeight: '900', letterSpacing: '1px', lineHeight: '1.1' }}>
+                    FEE PAID • ₹ 3,500
+                  </div>
+                  <div style={{ fontSize: '7.5px', fontWeight: '800', borderTop: '1px solid #15803d', marginTop: '2px', paddingTop: '2px' }}>
+                    {submissionShortDate} • BPHC FIN
+                  </div>
+                </div>
+              </div>
+
+              {/* Right: Dual Vector Calligraphic Signatures */}
+              <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-end' }}>
+                {/* Finance Officer Signature */}
+                <div style={{ textAlign: 'center', minWidth: '125px' }}>
+                  <svg width="110" height="30" viewBox="0 0 120 36" style={{ display: 'block', margin: '0 auto' }}>
+                    <path
+                      d="M 8 28 C 14 10, 26 6, 28 22 C 29 29, 20 31, 18 24 C 24 22, 34 15, 42 20 C 46 23, 50 14, 56 20 C 62 25, 68 12, 76 19 C 82 24, 92 17, 108 16"
+                      fill="none"
+                      stroke="#1e3a8a"
+                      strokeWidth="1.9"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  <div style={{ borderTop: '1px solid #475569', paddingTop: '3px', fontSize: '9.5px', fontWeight: '800', color: '#0f172a' }}>
+                    CA R. Venkateshwar Rao
+                  </div>
+                  <div style={{ fontSize: '8px', color: '#475569', fontWeight: '600' }}>
+                    Accounts Officer (Finance Cell)
+                  </div>
+                </div>
+
+                {/* Controller of Examinations Signature */}
+                <div style={{ textAlign: 'center', minWidth: '135px' }}>
+                  <svg width="120" height="30" viewBox="0 0 130 36" style={{ display: 'block', margin: '0 auto' }}>
+                    <path
+                      d="M 6 27 C 10 8, 22 7, 22 25 C 22 14, 34 9, 36 24 C 42 18, 48 16, 54 22 C 62 27, 68 8, 76 18 C 82 25, 88 15, 96 20 C 103 23, 112 18, 122 17"
+                      fill="none"
+                      stroke="#004b93"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  <div style={{ borderTop: '1px solid #475569', paddingTop: '3px', fontSize: '9.5px', fontWeight: '800', color: '#0f172a' }}>
+                    Dr. M. S. Radhakrishnan
+                  </div>
+                  <div style={{ fontSize: '8px', color: '#475569', fontWeight: '600' }}>
+                    Controller of Examinations
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* Security Footnote */}
-          <div
-            style={{
-              marginTop: '14px',
-              borderTop: '1px solid #e2e8f0',
-              paddingTop: '8px',
-              fontSize: '9px',
-              color: '#94a3b8',
-              textAlign: 'center',
-              lineHeight: '1.4'
-            }}
-          >
-            This computer-generated Examination Fee Submission Receipt bears the verified digital seal of Birla Institute of Technology &amp; Science (BITS), Pilani — Hyderabad Campus and requires no physical counter-signature for examination hall entry. Ref: {receiptRefNo}
+            {/* 7. Bottom Compliance Micro-Footer */}
+            <div
+              style={{
+                marginTop: '10px',
+                borderTop: '1px solid #cbd5e1',
+                paddingTop: '6px',
+                fontSize: '8px',
+                color: '#64748b',
+                textAlign: 'center',
+                lineHeight: '1.35'
+              }}
+            >
+              This electronic Examination Fee Receipt is issued from the BITS Pilani ERP Finance &amp; Accounts Cell (Hyderabad Campus) against successful realization of ₹ 3,500.00. No physical counter-signature is required. Verify online at https://bits-pilani.ac.in/exam-fees • Helpline: +91-40-6630-3999.
+            </div>
           </div>
         </div>
       </div>
@@ -661,7 +740,7 @@ export default function ExamFeeReceiptModal({ isOpen, onClose, embedded = false 
         left: 0,
         right: 0,
         bottom: 0,
-        backgroundColor: 'rgba(15, 23, 42, 0.82)',
+        backgroundColor: 'rgba(15, 23, 42, 0.84)',
         backdropFilter: 'blur(5px)',
         zIndex: 9999,
         display: 'flex',
