@@ -97,26 +97,18 @@ function InstitutionalBarcode({ code }) {
 }
 
 export default function ExamFeeReceiptModal({ isOpen, onClose, embedded = false }) {
-  const [selectedDateKey, setSelectedDateKey] = useState('04dec'); // '04dec' | '06dec'
   const [isGenerating, setIsGenerating] = useState(false);
   const [downloadSuccess, setDownloadSuccess] = useState(false);
   const receiptRef = useRef(null);
 
   if (!isOpen && !embedded) return null;
 
-  const isYesterday = selectedDateKey === '04dec';
-  const submissionDateStr = isYesterday ? '04 December 2026' : '06 December 2026';
-  const submissionShortDate = isYesterday ? '04 DEC 2026' : '06 DEC 2026';
-  const submissionTimestamp = isYesterday
-    ? '04 Dec 2026, 16:18:42 IST'
-    : '06 Dec 2026, 10:30:15 IST';
-  const txnNumber = isYesterday ? 'HDFC63420261204583194' : 'HDFC63420261206583194';
-  const receiptRefNo = isYesterday
-    ? 'BPHC/FIN/2026-27/EXM-3500/0412'
-    : 'BPHC/FIN/2026-27/EXM-3500/0612';
-  const authDigest = isYesterday
-    ? 'SHA256: 7D92E8F1A4C05831...B430'
-    : 'SHA256: 9F14B2C8E7D15831...E812';
+  const submissionDateStr = '04 December 2026';
+  const submissionShortDate = '04 DEC 2026';
+  const submissionTimestamp = '04 Dec 2026, 16:18:42 IST';
+  const txnNumber = 'HDFC63420261204583194';
+  const receiptRefNo = 'BPHC/FIN/2026-27/EXM-3500/0412';
+  const authDigest = 'SHA256: 7D92E8F1A4C05831...B430';
 
   const feeLineItems = [
     {
@@ -199,8 +191,7 @@ export default function ExamFeeReceiptModal({ isOpen, onClose, embedded = false 
         pdf.addImage(imgData, 'PNG', xOffset, margin, scaledWidth, scaledHeight);
       }
 
-      const fileDateTag = isYesterday ? '04Dec2026' : '06Dec2026';
-      const fileName = `BITS_Pilani_Hyderabad_Official_Fee_Receipt_3500_2026ML005831_${fileDateTag}.pdf`;
+      const fileName = `BITS_Pilani_Hyderabad_Official_Fee_Receipt_3500_2026ML005831_04Dec2026.pdf`;
 
       try {
         const blob = pdf.output('blob');
@@ -269,40 +260,22 @@ export default function ExamFeeReceiptModal({ isOpen, onClose, embedded = false 
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-          {/* Submission Date Switcher */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '4px', backgroundColor: '#1e293b', borderRadius: '6px', padding: '3px 6px', border: '1px solid #475569' }}>
-            <FaCalendarAlt style={{ color: '#94a3b8', fontSize: '11px', margin: '0 4px' }} />
-            <button
-              onClick={() => setSelectedDateKey('04dec')}
-              style={{
-                padding: '4px 10px',
-                borderRadius: '4px',
-                border: 'none',
-                backgroundColor: isYesterday ? '#004b93' : 'transparent',
-                color: isYesterday ? '#ffffff' : '#cbd5e1',
-                fontSize: '11px',
-                fontWeight: '700',
-                cursor: 'pointer'
-              }}
-            >
-              04 Dec 2026
-            </button>
-            <button
-              onClick={() => setSelectedDateKey('06dec')}
-              style={{
-                padding: '4px 10px',
-                borderRadius: '4px',
-                border: 'none',
-                backgroundColor: !isYesterday ? '#004b93' : 'transparent',
-                color: !isYesterday ? '#ffffff' : '#cbd5e1',
-                fontSize: '11px',
-                fontWeight: '700',
-                cursor: 'pointer'
-              }}
-            >
-              06 Dec 2026
-            </button>
-          </div>
+          <span
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              backgroundColor: '#1e293b',
+              borderRadius: '6px',
+              padding: '6px 12px',
+              border: '1px solid #475569',
+              fontSize: '11.5px',
+              fontWeight: '700',
+              color: '#e2e8f0'
+            }}
+          >
+            <FaCalendarAlt style={{ color: '#fcb900', fontSize: '11px' }} /> Paid: 04 Dec 2026
+          </span>
 
           <button
             onClick={handleDownloadPdf}
