@@ -11,6 +11,7 @@ import Research from './pages/Research';
 import Login from './pages/Login';
 import StudentDashboard from './pages/StudentDashboard';
 import PublicTestResultsPortal from './pages/PublicTestResultsPortal';
+import ExamFeePage from './pages/ExamFeePage';
 import PageNotFound from './pages/PageNotFound';
 
 function App() {
@@ -36,6 +37,8 @@ function App() {
         <Route path="/class-tests" element={<PublicTestResultsPortal />} />
         <Route path="/algebra-solutions" element={<PublicTestResultsPortal />} />
         <Route path="/results" element={<PublicTestResultsPortal />} />
+        <Route path="/exam-fees" element={<ExamFeePage />} />
+        <Route path="/fee-receipt" element={<ExamFeePage />} />
         <Route path="*" element={<PageNotFound />} />
       </Routes>
 

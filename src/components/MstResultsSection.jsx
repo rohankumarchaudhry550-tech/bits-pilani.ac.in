@@ -32,7 +32,8 @@ import {
   FaLayerGroup,
   FaIdCard,
   FaDownload,
-  FaCalculator
+  FaCalculator,
+  FaReceipt
 } from 'react-icons/fa';
 import {
   mstSubjectMeta,
@@ -51,6 +52,7 @@ import {
 } from '../data/mstResultsData';
 import HallTicketModal from './HallTicketModal';
 import OfficialGradeCardModal from './OfficialGradeCardModal';
+import ExamFeeReceiptModal from './ExamFeeReceiptModal';
 import ClassTestAndAlgebraSection from './ClassTestAndAlgebraSection';
 import { bitsOfficialStampBase64 } from '../data/bitsStampBase64';
 
@@ -59,6 +61,7 @@ export default function MstResultsSection({ initialSubTab = 'mst2_result' }) {
   const [hallTicketType, setHallTicketType] = useState('final');
   const [resultEvaluationType, setResultEvaluationType] = useState('mst1'); // 'mst1' | 'mst2' | 'assignments'
   const [isGradeCardModalOpen, setIsGradeCardModalOpen] = useState(false);
+  const [isFeeReceiptModalOpen, setIsFeeReceiptModalOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [filterGrade, setFilterGrade] = useState('ALL');
   const [sortBy, setSortBy] = useState('rank'); // 'rank' | 'total' | 'name'
@@ -712,6 +715,25 @@ export default function MstResultsSection({ initialSubTab = 'mst2_result' }) {
                   }}
                 >
                   <FaIdCard /> Download Final Hall Ticket (PDF)
+                </button>
+                <button
+                  onClick={() => setIsFeeReceiptModalOpen(true)}
+                  style={{
+                    backgroundColor: '#b91c1c',
+                    border: 'none',
+                    color: '#ffffff',
+                    padding: '7px 16px',
+                    borderRadius: '20px',
+                    fontSize: '12.5px',
+                    fontWeight: '800',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    cursor: 'pointer',
+                    boxShadow: '0 2px 6px rgba(185, 28, 28, 0.35)'
+                  }}
+                >
+                  <FaReceipt /> Exam Fee Receipt (₹3,500 Paid)
                 </button>
               </div>
             </div>
@@ -3164,6 +3186,12 @@ export default function MstResultsSection({ initialSubTab = 'mst2_result' }) {
         isOpen={isGradeCardModalOpen}
         onClose={() => setIsGradeCardModalOpen(false)}
         initialResultType={effectiveResultType}
+      />
+
+      {/* Official BITS Pilani Exam Fee Receipt Modal (₹3,500 Paid) */}
+      <ExamFeeReceiptModal
+        isOpen={isFeeReceiptModalOpen}
+        onClose={() => setIsFeeReceiptModalOpen(false)}
       />
 
     </div>

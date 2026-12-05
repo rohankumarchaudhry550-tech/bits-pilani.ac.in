@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FaCalculator, FaBookOpen, FaVideo, FaLockOpen, FaArrowLeft } from 'react-icons/fa';
+import { FaCalculator, FaBookOpen, FaVideo, FaLockOpen, FaArrowLeft, FaReceipt } from 'react-icons/fa';
 import ClassTestAndAlgebraSection from '../components/ClassTestAndAlgebraSection';
 import NotesSection from '../components/NotesSection';
 import VideoLecturesSection from '../components/VideoLecturesSection';
+import ExamFeeReceiptModal from '../components/ExamFeeReceiptModal';
 import { dailyNotes } from '../data/notesData';
 import { videoStatistics } from '../data/videoLecturesData';
 
@@ -149,14 +150,35 @@ export default function PublicTestResultsPortal() {
           >
             <FaVideo /> Video Lectures ({videoStatistics.totalLectures} HD Sessions)
           </button>
+
+          <button
+            onClick={() => setPublicTab('fees')}
+            style={{
+              padding: '11px 18px',
+              borderRadius: '6px',
+              border: publicTab === 'fees' ? '2px solid #b45309' : '1px solid #cbd5e1',
+              backgroundColor: publicTab === 'fees' ? '#b45309' : '#ffffff',
+              color: publicTab === 'fees' ? '#ffffff' : '#334155',
+              fontWeight: '800',
+              fontSize: '13.5px',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px'
+            }}
+          >
+            <FaReceipt /> Exam Fee Receipt (₹3,500 Paid • PDF)
+          </button>
         </div>
 
         {publicTab === 'classtests' ? (
           <ClassTestAndAlgebraSection />
         ) : publicTab === 'notes' ? (
           <NotesSection onOpenVideoLectures={() => setPublicTab('videos')} />
-        ) : (
+        ) : publicTab === 'videos' ? (
           <VideoLecturesSection onOpenNotes={() => setPublicTab('notes')} />
+        ) : (
+          <ExamFeeReceiptModal embedded={true} isOpen={true} />
         )}
       </div>
     </div>

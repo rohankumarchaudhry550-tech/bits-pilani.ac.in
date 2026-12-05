@@ -24,12 +24,14 @@ import {
   FaFlask,
   FaIdCard,
   FaUniversity,
-  FaCalculator
+  FaCalculator,
+  FaReceipt
 } from 'react-icons/fa';
 import NotesSection from '../components/NotesSection';
 import MstResultsSection from '../components/MstResultsSection';
 import VideoLecturesSection from '../components/VideoLecturesSection';
 import HallTicketModal from '../components/HallTicketModal';
+import ExamFeeReceiptModal from '../components/ExamFeeReceiptModal';
 import ClassTestAndAlgebraSection from '../components/ClassTestAndAlgebraSection';
 import { mstScheduleData, advancedMlProjectData } from '../data/mstResultsData';
 import { dailyNotes } from '../data/notesData';
@@ -40,6 +42,7 @@ export default function StudentDashboard() {
   const [activeTab, setActiveTab] = useState('mst'); // Default to newly declared MST results
   const [expandedSyllabus, setExpandedSyllabus] = useState(null);
   const [isHallTicketOpen, setIsHallTicketOpen] = useState(false);
+  const [isFeeReceiptOpen, setIsFeeReceiptOpen] = useState(false);
   const [hallTicketType, setHallTicketType] = useState('final');
   const [mstSubTab, setMstSubTab] = useState('mst2_result');
 
@@ -186,6 +189,25 @@ export default function StudentDashboard() {
                 }}
               >
                 <FaIdCard /> Download Final Admit Card (PDF)
+              </button>
+              <button
+                onClick={() => setIsFeeReceiptOpen(true)}
+                style={{
+                  backgroundColor: '#b91c1c',
+                  color: '#ffffff',
+                  border: 'none',
+                  padding: '7px 16px',
+                  borderRadius: '4px',
+                  fontWeight: '700',
+                  fontSize: '12.5px',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  boxShadow: '0 2px 5px rgba(185, 28, 28, 0.3)'
+                }}
+              >
+                <FaReceipt /> Exam Fee Receipt (₹3,500 Paid • PDF)
               </button>
               <button
                 onClick={() => {
@@ -1295,6 +1317,12 @@ export default function StudentDashboard() {
         onClose={() => setIsHallTicketOpen(false)}
         defaultExamType={hallTicketType}
         studentData={{ name: studentName, roll: studentRoll }}
+      />
+
+      {/* Official BITS Pilani Exam Fee Receipt Modal (₹3,500 Paid) */}
+      <ExamFeeReceiptModal
+        isOpen={isFeeReceiptOpen}
+        onClose={() => setIsFeeReceiptOpen(false)}
       />
     </div>
   );
