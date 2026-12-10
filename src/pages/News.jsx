@@ -92,8 +92,11 @@ export default function News() {
       <div className="top-banner">
         <div className="top_banner_bg">
           <img
-            src="https://www.bits-pilani.ac.in/wp-content/uploads/news-2.jpg"
+            src="/news/news-banner.jpg"
             alt="BITS Pilani News"
+            onError={(e) => {
+              e.currentTarget.style.display = 'none';
+            }}
           />
         </div>
         <div className="top-banner_hdg">
@@ -251,9 +254,9 @@ export default function News() {
                           }}
                         >
                           <img
-                            src="https://www.bits-pilani.ac.in/wp-content/uploads/bits-pillani-white-2.webp"
+                            src="/bits-logo.webp"
                             alt="BITS Pilani"
-                            style={{ height: '38px', width: 'auto', opacity: 0.92 }}
+                            style={{ height: '42px', width: 'auto', objectFit: 'contain', opacity: 0.95 }}
                           />
                         </div>
                       )}

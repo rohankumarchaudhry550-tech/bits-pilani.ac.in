@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 export default function NewsMarquee() {
   const newsItems = [
-    { title: 'Hyderabad Campus Update: Offline & Online Comprehensive Exams for M.Tech (Civil, Mechanical, CS & AI/ML) — 16–26 Dec 2026 (06:00–09:00 PM IST)', date: '10 Dec, 2026', campus: 'Hyderabad Campus', path: '/news' },
+    { title: 'Hyderabad Campus Update: Both Offline & Online Exams for M.Tech (Civil, Mechanical, CS & AI/ML) Will Be Conducted Online — 16–26 Dec 2026 (06:00–09:00 PM IST)', date: '10 Dec, 2026', campus: 'Hyderabad Campus', path: '/news' },
     { title: 'Last 5-Year Combined & Important Question Papers (2021–2025) Published for All 4 Subjects (/question-papers)', date: '10 Dec, 2026', campus: 'All Campuses', path: '/question-papers' },
     { title: 'Class Test Results (Out of 30) & Complicated Algebra Solutions Declared — Rohan Rank #1 (29/30) • Open Access at /class-tests', date: '04 Dec, 2026', campus: 'Hyderabad Campus', path: '/class-tests' },
     { title: 'All Lecture Notes (Handwritten Mode) & HD Video Archives Updated through 04 December 2026 (95 Sessions)', date: '04 Dec, 2026', campus: 'WILP AI/ML', path: '/studentdashboard' },

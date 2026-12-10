@@ -34,17 +34,17 @@ export const bitsNewsItems = [
     campus: 'Hyderabad',
     department: 'M.Tech Civil, Mechanical, CS & AI/ML',
     category: 'Examinations',
-    image: 'https://www.bits-pilani.ac.in/wp-content/uploads/News-in-BITS-Hyderabad-4.png',
+    image: '/news/hyd-campus-news.png',
     title:
-      'Hyderabad Campus Update: Offline and Online Examinations to be Conducted for M.Tech (Civil, Mechanical, Computer Science & Artificial Intelligence & Machine Learning)',
+      'Hyderabad Campus Update: Both Offline and Online Exams for M.Tech (Civil, Mechanical, Computer Science & Artificial Intelligence & Machine Learning) Will Be Conducted Online',
     excerpt:
-      'BITS Pilani, Hyderabad Campus notifies that the First Semester Comprehensive Examinations for M.Tech Civil, Mechanical, Computer Science, and Artificial Intelligence & Machine Learning programmes will be conducted in both Offline and Online modes from 16 December to 26 December 2026.',
+      'BITS Pilani, Hyderabad Campus notifies that examinations for BOTH Offline and Online modes across M.Tech Civil, Mechanical, Computer Science, and Artificial Intelligence & Machine Learning will be conducted in ONLINE mode on 16 December – 26 December 2026 (06:00 PM – 09:00 PM IST).',
     circularNo: 'BITS/HYD/ACAD/2026-27/118',
     fullBody: [
-      'BITS Pilani, Hyderabad Campus has issued an academic update announcing the conduct of First Semester 2026–27 Comprehensive Examinations for M.Tech programmes in Civil Engineering, Mechanical Engineering, Computer Science & Engineering, and Artificial Intelligence & Machine Learning.',
-      'As per the schedule notified by the Hyderabad Campus Academic Division, the comprehensive examinations will be held from 16 December 2026 to 26 December 2026 (with scheduled papers on 16 Dec, 19 Dec, 22 Dec, and 26 Dec 2026) during the 06:00 PM – 09:00 PM IST slot.',
-      'To accommodate all registered postgraduate cohorts, examinations for these four M.Tech disciplines will be conducted across both Offline and Online examination modes under standard institutional guidelines of BITS Pilani, Hyderabad Campus.',
-      'Department heads and programme coordinators across Civil Engineering, Mechanical Engineering, Computer Science, and AI & Machine Learning have circulated discipline-specific instructions and seating details to enrolled students.'
+      'BITS Pilani, Hyderabad Campus has issued an official examination update for postgraduate M.Tech students enrolled in Civil Engineering, Mechanical Engineering, Computer Science & Engineering, and Artificial Intelligence & Machine Learning.',
+      'As notified by the Academic Division at Hyderabad Campus, BOTH Offline and Online category examinations for M.Tech Civil, M.Tech Mechanical, M.Tech Computer Science, and M.Tech Artificial Intelligence & Machine Learning will now be conducted strictly in ONLINE mode.',
+      'All examinations will follow the confirmed datesheet from 16 December 2026 to 26 December 2026 (examination dates: 16 Dec, 19 Dec, 22 Dec, and 26 Dec 2026) during the scheduled evening window from 06:00 PM to 09:00 PM IST.',
+      'Students who had opted for either Offline campus mode or Online mode will write their comprehensive papers online under standardized proctored examination guidelines issued by BITS Pilani, Hyderabad Campus.'
     ]
   },
   {
@@ -53,7 +53,7 @@ export const bitsNewsItems = [
     campus: 'Hyderabad',
     department: 'Mechanical Engineering',
     category: 'Research',
-    image: 'https://www.bits-pilani.ac.in/wp-content/uploads/News-in-BITS-Hyderabad-4.png',
+    image: '/news/hyd-engineering-labs.svg',
     title: 'Smart Automation (3 Day Hands-on Workshop)',
     excerpt:
       'Department of Mechanical Engineering at BITS Pilani, Hyderabad Campus conducted a 3-day hands-on workshop on industrial automation, robotics integration, and cyber-physical manufacturing.',
@@ -69,7 +69,7 @@ export const bitsNewsItems = [
     campus: 'Pilani',
     department: 'Civil Engineering',
     category: 'Admissions',
-    image: 'https://www.bits-pilani.ac.in/wp-content/uploads/crop-architect-opening-blueprint.jpg',
+    image: '/news/civil-blueprint.jpg',
     title: 'Exciting Fully Funded Ph.D. Opportunity & Call for Papers (GSIA 2027)',
     excerpt:
       'Department of Civil Engineering invites doctoral fellowship applications and research papers focusing on sustainable civil infrastructure and structural resilience.',
@@ -84,7 +84,7 @@ export const bitsNewsItems = [
     campus: 'Pilani',
     department: 'Chemistry',
     category: 'Research',
-    image: '',
+    image: '/news/research-chem.svg',
     title:
       'Department of Chemistry Faculty Member – Prof. Pritam Kumar Jana Undertakes Research on Lithium-Ion Intercalation in Silicon-Based Anodes for Enhanced Energy Storage',
     excerpt:
@@ -99,7 +99,7 @@ export const bitsNewsItems = [
     campus: 'Pilani',
     department: 'Chemistry',
     category: 'Research',
-    image: '',
+    image: '/news/research-chem.svg',
     title:
       'Department of Chemistry Faculty Member – Prof. Pritam Kumar Jana Undertakes Research on ALD/PVD Nanolaminate Thin Films for Atomic Oxygen-Resistant, Low-Drag Coatings',
     excerpt:
@@ -114,7 +114,7 @@ export const bitsNewsItems = [
     campus: 'Pilani',
     department: 'Chemistry',
     category: 'Faculty',
-    image: '',
+    image: '/news/research-chem.svg',
     title:
       'Department of Chemistry Faculty Member – Prof. Rajeev Sakhuja Undertakes Research on Novel Anticancer Agents Based on Modified Bile Acids',
     excerpt:
@@ -129,7 +129,7 @@ export const bitsNewsItems = [
     campus: 'Pilani',
     department: 'Chemistry',
     category: 'Faculty',
-    image: '',
+    image: '/news/research-chem.svg',
     title:
       'Department of Chemistry Faculty Member – Prof. Rajeev Sakhuja Undertakes Research on Transition Metal-Catalyzed Synthesis of Unnatural Amino Acids',
     excerpt:
@@ -144,7 +144,7 @@ export const bitsNewsItems = [
     campus: 'K K Birla Goa',
     department: 'Computer Science',
     category: 'Research',
-    image: '',
+    image: '/news/cs-ai-cluster.svg',
     title: 'K K Birla Goa Campus Launches Distributed Edge-AI & Cloud Systems Research Cluster',
     excerpt:
       'New high-performance compute testbed strengthens postgraduate and doctoral research across Computer Science and AI systems.',
@@ -158,7 +158,7 @@ export const bitsNewsItems = [
     campus: 'Hyderabad',
     department: 'Civil Engineering',
     category: 'Campus',
-    image: '',
+    image: '/news/hyd-engineering-labs.svg',
     title: 'Hyderabad Campus Computational Mechanics & Structural Engineering Labs Modernized',
     excerpt:
       'Upgraded finite-element simulation suites and digital structural testing rigs deployed for M.Tech Civil and Mechanical researchers.',
@@ -172,7 +172,7 @@ export const bitsNewsItems = [
     campus: 'Dubai',
     department: 'Electrical & Electronics',
     category: 'Campus',
-    image: '',
+    image: '/news/bits-banner-main.png',
     title: 'BITS Pilani Dubai Campus Concludes International Symposium on Autonomous Microgrids & Smart Sensing',
     excerpt:
       'Industry engineers and academic delegates presented 42 peer-reviewed technical papers across energy systems and intelligent control.',
@@ -186,7 +186,7 @@ export const bitsNewsItems = [
     campus: 'Hyderabad',
     department: 'Artificial Intelligence & Machine Learning',
     category: 'Students',
-    image: '',
+    image: '/news/cs-ai-cluster.svg',
     title: 'Hyderabad Campus Hosts Autumn Colloquium on Applied AI, Optimization & Industrial Reliability',
     excerpt:
       'Postgraduate M.Tech and Ph.D. scholars exchanged research methods in physics-informed models, statistical reliability, and scalable ML.',
@@ -200,7 +200,7 @@ export const bitsNewsItems = [
     campus: 'Pilani',
     department: 'Computer Science',
     category: 'Alumni',
-    image: '',
+    image: '/news/convocation-banner.png',
     title: 'BITS Pilani Ranked #1 in Key Academic Surveys Across Engineering Disciplines',
     excerpt:
       'Institute recognized nationwide for academic innovation, research output, and alumni leadership across technology and core engineering sectors.',

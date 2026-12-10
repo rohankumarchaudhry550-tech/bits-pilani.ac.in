@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#13162f"/>
+      <stop offset="65%" stop-color="#211d70"/>
+      <stop offset="100%" stop-color="#b91c1c"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg3)"/>
+  <circle cx="690" cy="90" r="130" fill="#fac92e" opacity="0.16"/>
+  <circle cx="110" cy="370" r="150" fill="#ed1c24" opacity="0.15"/>
+  <rect x="48" y="48" width="90" height="6" rx="3" fill="#ed1c24"/>
+  <text x="48" y="96" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#fac92e" letter-spacing="2">HYDERABAD CAMPUS • ACADEMIC BLOCK</text>
+  <text x="48" y="165" font-family="Arial, sans-serif" font-size="38" font-weight="800" fill="#ffffff">Engineering &amp; AI Labs</text>
+  <text x="48" y="212" font-family="Arial, sans-serif" font-size="24" font-weight="600" fill="#cbd5e1">Civil • Mechanical • CS • AI &amp; ML</text>
+  <rect x="48" y="340" width="240" height="42" rx="21" fill="#ffffff" opacity="0.14"/>
+  <text x="168" y="367" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff">HYDERABAD CAMPUS</text>
+</svg>

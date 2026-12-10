@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#13162f"/>
+      <stop offset="60%" stop-color="#211d70"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="710" cy="80" r="140" fill="#ed1c24" opacity="0.16"/>
+  <circle cx="90" cy="390" r="170" fill="#76c2e5" opacity="0.12"/>
+  <rect x="48" y="48" width="90" height="6" rx="3" fill="#fac92e"/>
+  <text x="48" y="96" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#fac92e" letter-spacing="2">BITS PILANI • DEPARTMENT OF CHEMISTRY</text>
+  <text x="48" y="165" font-family="Arial, sans-serif" font-size="38" font-weight="800" fill="#ffffff">Research &amp; Innovation</text>
+  <text x="48" y="212" font-family="Arial, sans-serif" font-size="24" font-weight="600" fill="#cbd5e1">Faculty Scientific Breakthroughs</text>
+  <rect x="48" y="340" width="240" height="42" rx="21" fill="#ffffff" opacity="0.12"/>
+  <text x="168" y="367" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#76c2e5">PILANI CAMPUS ARCHIVE</text>
+</svg>

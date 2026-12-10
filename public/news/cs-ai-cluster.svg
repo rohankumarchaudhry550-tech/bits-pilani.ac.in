@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1a30"/>
+      <stop offset="55%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg2)"/>
+  <circle cx="680" cy="340" r="160" fill="#76c2e5" opacity="0.16"/>
+  <circle cx="140" cy="70" r="110" fill="#fac92e" opacity="0.14"/>
+  <rect x="48" y="48" width="90" height="6" rx="3" fill="#76c2e5"/>
+  <text x="48" y="96" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#76c2e5" letter-spacing="2">COMPUTING &amp; EDGE AI SYSTEMS</text>
+  <text x="48" y="165" font-family="Arial, sans-serif" font-size="38" font-weight="800" fill="#ffffff">CS &amp; AI/ML Research Cluster</text>
+  <text x="48" y="212" font-family="Arial, sans-serif" font-size="24" font-weight="600" fill="#e2e8f0">Postgraduate Compute Infrastructure</text>
+  <rect x="48" y="340" width="250" height="42" rx="21" fill="#ffffff" opacity="0.14"/>
+  <text x="173" y="367" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#fac92e">BITS PILANI UNIVERSITY</text>
+</svg>
