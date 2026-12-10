@@ -181,7 +181,14 @@ export default function Header() {
       {/* 4. Orange Scholarship Announcement Bar */}
       <div className="scholarship_announcement_bar">
         <div className="container">
-          <span>NEW SCHOLARSHIPS BITSAT 2026</span>
+          <a
+            href="https://admissions.bits-pilani.ac.in/FD/scholarship.html?02122025"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: '#ffffff', textDecoration: 'none', fontWeight: '700' }}
+          >
+            New Scholarships BITSAT 2027
+          </a>
         </div>
       </div>
 
