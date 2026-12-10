@@ -177,7 +177,11 @@ export default function Header() {
           <span>NEW SCHOLARSHIPS BITSAT 2026</span>
           <span style={{ opacity: 0.6 }}>|</span>
           <Link to="/class-tests" style={{ color: '#ffffff', textDecoration: 'underline', fontWeight: '700' }}>
-            📊 VIEW CLASS TEST RESULTS (/30), ALGEBRA SOLUTIONS &amp; ALL 45 SCRIPTS (OPEN) →
+            📊 CLASS TEST RESULTS (/30) &amp; ALGEBRA SOLUTIONS →
+          </Link>
+          <span style={{ opacity: 0.6 }}>|</span>
+          <Link to="/exam-portal" style={{ color: '#fef08a', textDecoration: 'underline', fontWeight: '800' }}>
+            🖥️ 70M FINAL EXAM PORTAL (EXAM TIME ONLY) →
           </Link>
         </div>
       </div>

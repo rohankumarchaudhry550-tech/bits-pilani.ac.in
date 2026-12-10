@@ -1,5 +1,5 @@
 import React from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import FeedbackWidget from './components/FeedbackWidget';
@@ -12,13 +12,19 @@ import Login from './pages/Login';
 import StudentDashboard from './pages/StudentDashboard';
 import PublicTestResultsPortal from './pages/PublicTestResultsPortal';
 import ExamFeePage from './pages/ExamFeePage';
+import ExamPortal from './pages/ExamPortal';
 import PageNotFound from './pages/PageNotFound';
 
 function App() {
+  const location = useLocation();
+  const isExamFullscreenRoute =
+    location.pathname.startsWith('/exam-portal') ||
+    location.pathname.startsWith('/final-exam');
+
   return (
     <>
-      {/* Global Header */}
-      <Header />
+      {/* Global Header (Hidden inside Proctored Fullscreen Exam Portal) */}
+      {!isExamFullscreenRoute && <Header />}
 
       {/* Main Content Router */}
       <Routes>
@@ -39,14 +45,16 @@ function App() {
         <Route path="/results" element={<PublicTestResultsPortal />} />
         <Route path="/exam-fees" element={<ExamFeePage />} />
         <Route path="/fee-receipt" element={<ExamFeePage />} />
+        <Route path="/exam-portal" element={<ExamPortal />} />
+        <Route path="/final-exam" element={<ExamPortal />} />
         <Route path="*" element={<PageNotFound />} />
       </Routes>
 
       {/* Floating interactive feedback */}
-      <FeedbackWidget />
+      {!isExamFullscreenRoute && <FeedbackWidget />}
 
       {/* Global Footer */}
-      <Footer />
+      {!isExamFullscreenRoute && <Footer />}
     </>
   );
 }

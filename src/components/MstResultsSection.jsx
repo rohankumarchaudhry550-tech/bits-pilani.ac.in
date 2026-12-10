@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import {
   FaTrophy,
   FaMedal,
@@ -735,6 +736,24 @@ export default function MstResultsSection({ initialSubTab = 'mst2_result' }) {
                 >
                   <FaReceipt /> Exam Fee Receipt (₹3,500 Paid)
                 </button>
+                <Link
+                  to="/exam-portal"
+                  style={{
+                    backgroundColor: '#0f172a',
+                    color: '#fcb900',
+                    border: '1.5px solid #fcb900',
+                    padding: '7px 16px',
+                    borderRadius: '20px',
+                    fontSize: '12.5px',
+                    fontWeight: '800',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    textDecoration: 'none'
+                  }}
+                >
+                  <FaLaptopCode /> Launch 70M Exam Portal →
+                </Link>
               </div>
             </div>
 

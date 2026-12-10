@@ -1827,6 +1827,13 @@ footer {
   animation: spin 1s linear infinite;
 }
 
+@media (max-width: 900px) {
+  .exam_split_grid {
+    grid-template-columns: 1fr !important;
+    overflow-y: auto !important;
+  }
+}
+
 @media print {
   body {
     background: #ffffff !important;

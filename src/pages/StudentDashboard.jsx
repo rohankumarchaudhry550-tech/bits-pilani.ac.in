@@ -210,6 +210,25 @@ export default function StudentDashboard() {
                 <FaReceipt /> Exam Fee Receipt (₹3,500 Paid • PDF)
               </button>
               <button
+                onClick={() => navigate('/exam-portal')}
+                style={{
+                  backgroundColor: '#0f172a',
+                  color: '#fcb900',
+                  border: '1.5px solid #fcb900',
+                  padding: '7px 16px',
+                  borderRadius: '4px',
+                  fontWeight: '800',
+                  fontSize: '12.5px',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  boxShadow: '0 2px 5px rgba(15, 23, 42, 0.25)'
+                }}
+              >
+                <FaLaptopCode /> Proctored Exam Portal (70M • Cam/Mic) →
+              </button>
+              <button
                 onClick={() => {
                   setMstSubTab('scorecard');
                   setActiveTab('mst');
