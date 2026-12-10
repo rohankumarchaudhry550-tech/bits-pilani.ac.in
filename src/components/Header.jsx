@@ -178,24 +178,10 @@ export default function Header() {
         </div>
       </nav>
 
-      {/* 4. Orange Scholarship & Open Results Announcement Bar */}
+      {/* 4. Orange Scholarship Announcement Bar */}
       <div className="scholarship_announcement_bar">
-        <div className="container" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
-          <Link to="/news" style={{ color: '#ffffff', textDecoration: 'underline', fontWeight: '700' }}>
-            📰 HYDERABAD M.TECH EXAM NOTICE (16–26 DEC) →
-          </Link>
-          <span style={{ opacity: 0.6 }}>|</span>
-          <Link to="/question-papers" style={{ color: '#ffffff', textDecoration: 'underline', fontWeight: '700' }}>
-            📑 5-YR PYQ PAPERS (70M) →
-          </Link>
-          <span style={{ opacity: 0.6 }}>|</span>
-          <Link to="/class-tests" style={{ color: '#ffffff', textDecoration: 'underline', fontWeight: '700' }}>
-            📊 CLASS TEST RESULTS (/30) →
-          </Link>
-          <span style={{ opacity: 0.6 }}>|</span>
-          <Link to="/exam-portal" style={{ color: '#fef08a', textDecoration: 'underline', fontWeight: '800' }}>
-            🖥️ 70M FINAL EXAM PORTAL (EXAM TIME ONLY) →
-          </Link>
+        <div className="container">
+          <span>NEW SCHOLARSHIPS BITSAT 2026</span>
         </div>
       </div>
 
@@ -231,8 +217,6 @@ export default function Header() {
                   <div className="innav_l"><a href="https://www.bits-pilani.ac.in/student-arena/" target="_blank" rel="noopener noreferrer">Student Arena</a></div>
                   <div className="innav_l"><a href="https://www.bits-pilani.ac.in/careers/" target="_blank" rel="noopener noreferrer">Career</a></div>
                   <div className="innav_l"><Link to="/news" onClick={() => setExploreOpen(false)}>News</Link></div>
-                  <div className="innav_l"><Link to="/question-papers" onClick={() => setExploreOpen(false)}>5-Year PYQ Papers</Link></div>
-                  <div className="innav_l"><Link to="/exam-portal" onClick={() => setExploreOpen(false)}>70M Exam Portal</Link></div>
                   <div className="innav_l"><a href="https://www.bits-pilani.ac.in/alumni/" target="_blank" rel="noopener noreferrer">Alumni</a></div>
                   <div className="innav_l"><a href="https://www.bits-pilani.ac.in/ipcd-overview/" target="_blank" rel="noopener noreferrer">Internationalization</a></div>
                   <div className="innav_l"><a href="https://www.bits-pilani.ac.in/events/" target="_blank" rel="noopener noreferrer">Events</a></div>
