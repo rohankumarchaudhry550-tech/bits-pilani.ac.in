@@ -119,7 +119,208 @@ export default function NotesSection({ onOpenVideoLectures }) {
     }
   };
 
-  // Helper to parse detailed notes markdown into clean structured or Handwritten Notebook sections
+  // Clean converter turning raw LaTeX ($...$, \sum, \frac, \mathbb, \alpha) into crisp readable math
+  const formatMathString = (raw) => {
+    if (!raw || typeof raw !== 'string') return '';
+    let s = raw;
+    // Strip inline $ delimiters
+    s = s.replace(/\$\$/g, '').replace(/\$/g, '');
+    // Fractions \frac{a}{b} -> (a) / (b)
+    for (let i = 0; i < 3; i++) {
+      s = s.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '($1) / ($2)');
+    }
+    // Sqrt \sqrt{x} -> √(x)
+    s = s.replace(/\\sqrt\{([^{}]+)\}/g, '√($1)').replace(/\\sqrt\b/g, '√');
+    // Unwrap \text{}, \mathbf{}, \operatorname{}, \mathcal{}
+    s = s.replace(/\\(?:text|mathbf|boldsymbol|mathrm|operatorname|hat|tilde|bar|vec)\{([^{}]+)\}/g, '$1');
+    s = s.replace(/\\hat\{([^{}]+)\}/g, '$1̂');
+    s = s.replace(/\\mathbb\{R\}/g, 'ℝ')
+      .replace(/\\mathbb\{N\}/g, 'ℕ')
+      .replace(/\\mathbb\{Z\}/g, 'ℤ')
+      .replace(/\\mathbb\{E\}/g, '𝔼')
+      .replace(/\\mathbb\{P\}/g, 'ℙ')
+      .replace(/\\mathbb\{([A-Z])\}/g, '$1');
+    // Symbols & Greek letters
+    const map = {
+      '\\implies': '⇒',
+      '\\Rightarrow': '⇒',
+      '\\Leftarrow': '⇐',
+      '\\iff': '⇔',
+      '\\rightarrow': '→',
+      '\\leftarrow': '←',
+      '\\to': '→',
+      '\\forall': '∀',
+      '\\exists': '∃',
+      '\\in': '∈',
+      '\\notin': '∉',
+      '\\subseteq': '⊆',
+      '\\subset': '⊂',
+      '\\cup': '∪',
+      '\\cap': '∩',
+      '\\emptyset': '∅',
+      '\\sum': '∑',
+      '\\prod': '∏',
+      '\\int': '∫',
+      '\\partial': '∂',
+      '\\nabla': '∇',
+      '\\infty': '∞',
+      '\\leq': '≤',
+      '\\le': '≤',
+      '\\geq': '≥',
+      '\\ge': '≥',
+      '\\neq': '≠',
+      '\\approx': '≈',
+      '\\equiv': '≡',
+      '\\sim': '~',
+      '\\times': '×',
+      '\\cdot': '·',
+      '\\pm': '±',
+      '\\circ': '∘',
+      '\\perp': '⊥',
+      '\\|': '‖',
+      '\\langle': '⟨',
+      '\\rangle': '⟩',
+      '\\dots': '…',
+      '\\cdots': '⋯',
+      '\\ldots': '…',
+      '\\alpha': 'α',
+      '\\beta': 'β',
+      '\\gamma': 'γ',
+      '\\delta': 'δ',
+      '\\epsilon': 'ε',
+      '\\varepsilon': 'ε',
+      '\\zeta': 'ζ',
+      '\\eta': 'η',
+      '\\theta': 'θ',
+      '\\kappa': 'κ',
+      '\\lambda': 'λ',
+      '\\mu': 'μ',
+      '\\nu': 'ν',
+      '\\xi': 'ξ',
+      '\\pi': 'π',
+      '\\rho': 'ρ',
+      '\\sigma': 'σ',
+      '\\tau': 'τ',
+      '\\phi': 'φ',
+      '\\varphi': 'φ',
+      '\\chi': 'χ',
+      '\\psi': 'ψ',
+      '\\omega': 'ω',
+      '\\Gamma': 'Γ',
+      '\\Delta': 'Δ',
+      '\\Theta': 'Θ',
+      '\\Lambda': 'Λ',
+      '\\Sigma': 'Σ',
+      '\\Phi': 'Φ',
+      '\\Psi': 'Ψ',
+      '\\Omega': 'Ω',
+      '\\ell': 'ℓ',
+      '\\propto': '∝',
+      '\\mid': ' | ',
+      '\\exp': 'exp',
+      '\\log': 'log',
+      '\\ln': 'ln',
+      '\\det': 'det',
+      '\\max': 'max',
+      '\\min': 'min',
+      '\\arg': 'arg',
+      '\\sin': 'sin',
+      '\\cos': 'cos',
+      '\\tanh': 'tanh',
+      '\\left': '',
+      '\\right': '',
+      '\\mathcal': '',
+      '\\quad': '  ',
+      '\\qquad': '   ',
+      '\\;': ' ',
+      '\\,': ' ',
+      '\\:': ' ',
+      '\\{': '{',
+      '\\}': '}'
+    };
+    for (const [k, v] of Object.entries(map)) {
+      s = s.split(k).join(v);
+    }
+    // Strip leftover braces around simple sub/superscripts e.g. _{i=1} -> _i=1, ^{T} -> ^T
+    s = s.replace(/\^\{([^{}]+)\}/g, '^($1)').replace(/_\{([^{}]+)\}/g, '_$1');
+    s = s.replace(/\^\((T)\)/g, 'ᵀ').replace(/\^\((2)\)/g, '²').replace(/\^\((3)\)/g, '³');
+    s = s.replace(/\^T\b/g, 'ᵀ');
+    return s;
+  };
+
+  // Render inline **bold** highlights inside handwritten/typed lines without showing raw **
+  const renderRichInline = (line) => {
+    const clean = formatMathString(line);
+    const segments = clean.split(/(\*\*[^*]+\*\*)/g);
+    return segments.map((seg, i) => {
+      if (seg.startsWith('**') && seg.endsWith('**')) {
+        const inner = seg.slice(2, -2);
+        return (
+          <strong
+            key={i}
+            style={{
+              color: isHandwritten ? '#991b1b' : '#0f172a',
+              backgroundColor: isHandwritten ? 'rgba(253, 224, 71, 0.42)' : 'transparent',
+              padding: isHandwritten ? '0 4px' : 0,
+              borderRadius: '3px',
+              fontWeight: '700'
+            }}
+          >
+            {inner}
+          </strong>
+        );
+      }
+      return <React.Fragment key={i}>{seg}</React.Fragment>;
+    });
+  };
+
+  const scrollToSection = (id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const handlePrintCurrentNote = () => {
+    const win = window.open('', '_blank', 'width=900,height=750');
+    if (!win) {
+      window.print();
+      return;
+    }
+    const formulasHtml = (currentNote.keyFormulas || [])
+      .map((f, idx) => `<div style="padding:8px 12px;border:1px dashed #1e3a8a;border-radius:6px;margin-bottom:8px;background:#fefce8;"><strong>Formula ${idx + 1}:</strong> ${formatMathString(f)}</div>`)
+      .join('');
+    win.document.write(`
+      <!doctype html>
+      <html>
+        <head>
+          <title>${currentNote.subjectCode} - ${currentNote.title}</title>
+          <style>
+            body { font-family: 'Segoe UI', Arial, sans-serif; padding: 28px; color: #1e293b; line-height: 1.65; }
+            h1 { color: #1e3a8a; margin-bottom: 6px; font-size: 22px; }
+            h2 { color: #991b1b; border-bottom: 1.5px solid #cbd5e1; padding-bottom: 4px; margin-top: 20px; font-size: 16px; }
+            pre { background: #0f172a; color: #f8fafc; padding: 12px; border-radius: 6px; overflow-x: auto; font-size: 12px; }
+          </style>
+        </head>
+        <body>
+          <div style="font-size:12px;color:#475569;font-weight:700;">BITS PILANI WILP • ${currentNote.subjectCode} (${currentNote.subjectName}) • ${currentNote.date}</div>
+          <h1>${currentNote.title}</h1>
+          <p><strong>Instructor:</strong> ${currentNote.instructor} | <strong>Module:</strong> ${currentNote.module}</p>
+          <h2>1. Summary</h2>
+          <p>${formatMathString(currentNote.summary)}</p>
+          <h2>2. Lecture Notes</h2>
+          <div style="white-space:pre-wrap;">${formatMathString(currentNote.detailedNotes).replace(/\*\*/g, '')}</div>
+          ${formulasHtml ? `<h2>3. Key Formulas</h2>${formulasHtml}` : ''}
+          ${currentNote.workedExample ? `<h2>4. Worked Example</h2><p><strong>Q:</strong> ${formatMathString(currentNote.workedExample.problem)}</p><p>${(currentNote.workedExample.steps || []).map(st => formatMathString(st)).join('<br/>')}</p><p><strong>Ans:</strong> ${formatMathString(currentNote.workedExample.finalAnswer)}</p>` : ''}
+        </body>
+      </html>
+    `);
+    win.document.close();
+    win.focus();
+    setTimeout(() => win.print(), 350);
+  };
+
+  // Helper to parse detailed notes markdown + LaTeX into clean structured or Handwritten Notebook sections
   const renderFormattedNotes = (text) => {
     if (!text) return null;
     const parts = text.split(/(###\s+[^\n]+)/g);
@@ -127,7 +328,7 @@ export default function NotesSection({ onOpenVideoLectures }) {
       <div style={{ display: 'flex', flexDirection: 'column', gap: isHandwritten ? '14px' : '18px' }}>
         {parts.map((part, idx) => {
           if (part.startsWith('###')) {
-            const heading = part.replace(/^###\s+/, '');
+            const heading = formatMathString(part.replace(/^###\s+/, ''));
             return (
               <h4
                 key={idx}
@@ -154,27 +355,42 @@ export default function NotesSection({ onOpenVideoLectures }) {
               </h4>
             );
           } else if (part.trim()) {
+            const lines = part.trim().split('\n');
             return (
               <div
                 key={idx}
                 className={isHandwritten ? 'handwritten_body' : ''}
                 style={
                   isHandwritten
-                    ? { whiteSpace: 'pre-wrap', wordBreak: 'break-word' }
+                    ? { wordBreak: 'break-word', display: 'flex', flexDirection: 'column', gap: '4px' }
                     : {
                         fontSize: '14.5px',
                         color: '#334155',
                         lineHeight: '1.75',
-                        whiteSpace: 'pre-wrap',
                         wordBreak: 'break-word',
                         backgroundColor: '#f8fafc',
                         padding: '16px 20px',
                         borderRadius: '6px',
-                        border: '1px solid #f1f5f9'
+                        border: '1px solid #f1f5f9',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '6px'
                       }
                 }
               >
-                {part.trim()}
+                {lines.map((line, lIdx) => {
+                  const trimmed = line.trim();
+                  if (!trimmed) return <div key={lIdx} style={{ height: '6px' }} />;
+                  if (trimmed.startsWith('- ')) {
+                    return (
+                      <div key={lIdx} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', paddingLeft: '6px' }}>
+                        <span style={{ color: isHandwritten ? '#b91c1c' : '#2563eb', fontWeight: '800' }}>•</span>
+                        <span style={{ flex: 1 }}>{renderRichInline(trimmed.slice(2))}</span>
+                      </div>
+                    );
+                  }
+                  return <div key={lIdx}>{renderRichInline(trimmed)}</div>;
+                })}
               </div>
             );
           }
@@ -630,7 +846,7 @@ export default function NotesSection({ onOpenVideoLectures }) {
                 </button>
 
                 <button
-                  onClick={() => window.print()}
+                  onClick={handlePrintCurrentNote}
                   style={{
                     display: 'flex',
                     alignItems: 'center',
@@ -722,17 +938,37 @@ export default function NotesSection({ onOpenVideoLectures }) {
               </div>
             </div>
 
-            {/* Quick Section Anchor Jumper */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', padding: '10px 14px', backgroundColor: '#f1f5f9', borderRadius: '6px' }}>
+            {/* Quick Section Anchor Jumper (Smooth JS scroll without breaking hash) */}
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', padding: '10px 14px', backgroundColor: isHandwritten ? 'rgba(241, 245, 249, 0.85)' : '#f1f5f9', borderRadius: '6px' }}>
               <span style={{ fontSize: '11px', fontWeight: '700', color: '#64748b', textTransform: 'uppercase', marginRight: '6px', alignSelf: 'center' }}>
                 Jump to:
               </span>
-              <a href="#section-overview" style={{ textDecoration: 'none', color: '#1e293b', fontSize: '11.5px', fontWeight: '600', backgroundColor: '#ffffff', padding: '3px 8px', borderRadius: '3px', border: '1px solid #cbd5e1' }}>1. Overview</a>
-              <a href="#section-theory" style={{ textDecoration: 'none', color: '#1e293b', fontSize: '11.5px', fontWeight: '600', backgroundColor: '#ffffff', padding: '3px 8px', borderRadius: '3px', border: '1px solid #cbd5e1' }}>2. Theory & Concepts</a>
-              <a href="#section-formulas" style={{ textDecoration: 'none', color: '#1e293b', fontSize: '11.5px', fontWeight: '600', backgroundColor: '#ffffff', padding: '3px 8px', borderRadius: '3px', border: '1px solid #cbd5e1' }}>3. Key Formulas</a>
-              <a href="#section-worked" style={{ textDecoration: 'none', color: '#1e293b', fontSize: '11.5px', fontWeight: '600', backgroundColor: '#ffffff', padding: '3px 8px', borderRadius: '3px', border: '1px solid #cbd5e1' }}>4. Worked Numerical</a>
-              <a href="#section-code" style={{ textDecoration: 'none', color: '#1e293b', fontSize: '11.5px', fontWeight: '600', backgroundColor: '#ffffff', padding: '3px 8px', borderRadius: '3px', border: '1px solid #cbd5e1' }}>5. Python Code</a>
-              <a href="#section-mst" style={{ textDecoration: 'none', color: '#b91c1c', fontSize: '11.5px', fontWeight: '700', backgroundColor: '#fef2f2', padding: '3px 8px', borderRadius: '3px', border: '1px solid #fecaca' }}>6. MST Exam Solution</a>
+              {[
+                { id: 'section-overview', label: '1. Overview' },
+                { id: 'section-theory', label: '2. Theory & Concepts' },
+                { id: 'section-formulas', label: '3. Key Formulas' },
+                { id: 'section-worked', label: '4. Worked Numerical' },
+                { id: 'section-code', label: '5. Python Code' },
+                { id: 'section-mst', label: '6. MST Exam Solution', red: true }
+              ].map((sec) => (
+                <button
+                  key={sec.id}
+                  type="button"
+                  onClick={() => scrollToSection(sec.id)}
+                  style={{
+                    color: sec.red ? '#b91c1c' : '#1e293b',
+                    fontSize: '11.5px',
+                    fontWeight: sec.red ? '700' : '600',
+                    backgroundColor: sec.red ? '#fef2f2' : '#ffffff',
+                    padding: '4px 9px',
+                    borderRadius: '4px',
+                    border: sec.red ? '1px solid #fecaca' : '1px solid #cbd5e1',
+                    cursor: 'pointer'
+                  }}
+                >
+                  {sec.label}
+                </button>
+              ))}
             </div>
 
             {/* SECTION 1: Overview & Learning Goals */}
@@ -806,7 +1042,7 @@ export default function NotesSection({ onOpenVideoLectures }) {
                           borderRadius: '3px'
                         }}
                       >
-                        {formula}
+                        {formatMathString(formula)}
                       </code>
                     </div>
                   ))}
@@ -835,27 +1071,27 @@ export default function NotesSection({ onOpenVideoLectures }) {
                 </h4>
 
                 <div style={{ backgroundColor: 'rgba(255,255,255,0.85)', border: '1px solid #fde68a', padding: '12px 16px', borderRadius: '6px', marginBottom: '12px', fontSize: isHandwritten ? '16px' : '13.5px', color: '#1f2937', fontWeight: '600', lineHeight: '1.55', wordBreak: 'break-word' }}>
-                  <strong>Q:</strong> {currentNote.workedExample.problem}
+                  <strong>Q:</strong> {formatMathString(currentNote.workedExample.problem)}
                 </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '14px' }}>
                   {currentNote.workedExample.steps.map((step, sIdx) => (
                     <div key={sIdx} style={{ backgroundColor: isHandwritten ? 'rgba(255,255,255,0.7)' : '#ffffff', border: '1px solid #f1f5f9', borderLeft: isHandwritten ? '3px solid #1e3a8a' : '1px solid #f1f5f9', padding: '10px 14px', borderRadius: '4px', fontSize: isHandwritten ? '15.5px' : '13px', color: isHandwritten ? '#1e3a8a' : '#334155', lineHeight: '1.55', wordBreak: 'break-word' }}>
-                      {step}
+                      {renderRichInline(step)}
                     </div>
                   ))}
                 </div>
 
                 <div style={{ backgroundColor: '#f0fdf4', border: '1.5px solid #86efac', padding: '12px 16px', borderRadius: '6px', fontSize: isHandwritten ? '16px' : '13.5px', color: '#15803d', fontWeight: '700', wordBreak: 'break-word' }}>
-                  ✓ Final Ans: {currentNote.workedExample.finalAnswer}
+                  ✓ Final Ans: {formatMathString(currentNote.workedExample.finalAnswer)}
                 </div>
               </div>
             )}
 
             {/* SECTION 5: Practical Computational Implementation */}
             {currentNote.codeSnippet && (
-              <div id="section-code">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid #e2e8f0', paddingBottom: '6px', marginBottom: '12px' }}>
+              <div id="section-code" style={{ minWidth: 0, maxWidth: '100%' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid #e2e8f0', paddingBottom: '6px', marginBottom: '12px', flexWrap: 'wrap', gap: '8px' }}>
                   <h3 style={{ fontSize: '17px', color: 'var(--primary-dark)', fontWeight: '700', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <FaCode style={{ color: '#059669' }} /> 5. Practical Python / Computational Implementation
                   </h3>
@@ -882,12 +1118,13 @@ export default function NotesSection({ onOpenVideoLectures }) {
                 <pre style={{
                   backgroundColor: '#0f172a',
                   color: '#f8fafc',
-                  padding: '18px 22px',
+                  padding: '14px 16px',
                   borderRadius: '6px',
-                  fontSize: '13px',
+                  fontSize: '12.5px',
                   lineHeight: '1.55',
                   overflowX: 'auto',
-                  fontFamily: 'Consolas, Monaco, "Courier New", monospace',
+                  maxWidth: '100%',
+                  fontFamily: "'JetBrains Mono', Consolas, Monaco, monospace",
                   boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.5)'
                 }}>
                   <code>{currentNote.codeSnippet}</code>
@@ -897,7 +1134,7 @@ export default function NotesSection({ onOpenVideoLectures }) {
 
             {/* SECTION 6: High-Yield MST Exam Question & Model Solution */}
             {currentNote.mstReviewQuestion && (
-              <div id="section-mst" style={{ backgroundColor: '#fef2f2', border: '1.5px solid #fecaca', borderRadius: '8px', padding: '24px 28px' }}>
+              <div id="section-mst" style={{ backgroundColor: '#fef2f2', border: '1.5px solid #fecaca', borderRadius: '8px', padding: '18px 18px', minWidth: 0, maxWidth: '100%' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid #fecaca', paddingBottom: '8px', marginBottom: '14px', flexWrap: 'wrap', gap: '10px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <span style={{ backgroundColor: '#b91c1c', color: '#ffffff', padding: '3px 10px', borderRadius: '12px', fontSize: '11px', fontWeight: '800' }}>
@@ -925,18 +1162,18 @@ export default function NotesSection({ onOpenVideoLectures }) {
                   </button>
                 </div>
 
-                <div style={{ backgroundColor: '#ffffff', border: '1px solid #fecaca', padding: '16px 20px', borderRadius: '6px', marginBottom: '14px', fontSize: '14px', color: '#7f1d1d', fontWeight: '700', lineHeight: '1.55' }}>
-                  ❓ <strong>Exam Question [{currentNote.mstSolution?.marks || '10 Marks'}]:</strong> {currentNote.mstReviewQuestion}
+                <div style={{ backgroundColor: '#ffffff', border: '1px solid #fecaca', padding: '14px 16px', borderRadius: '6px', marginBottom: '14px', fontSize: isHandwritten ? '16px' : '14px', color: '#7f1d1d', fontWeight: '700', lineHeight: '1.55', wordBreak: 'break-word' }}>
+                  ❓ <strong>Exam Question [{currentNote.mstSolution?.marks || '10 Marks'}]:</strong> {formatMathString(currentNote.mstReviewQuestion)}
                 </div>
 
                 {showMstSolution && currentNote.mstSolution && (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                    <div style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', padding: '16px 20px', borderRadius: '6px' }}>
+                    <div style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', padding: '14px 16px', borderRadius: '6px' }}>
                       <span style={{ fontSize: '11px', fontWeight: '800', color: '#15803d', textTransform: 'uppercase', display: 'block', marginBottom: '6px' }}>
                         ✓ Official BITS Model Answer:
                       </span>
-                      <p style={{ fontSize: '13.5px', color: '#1e293b', lineHeight: '1.7', margin: 0, whiteSpace: 'pre-wrap' }}>
-                        {currentNote.mstSolution.modelAnswer}
+                      <p style={{ fontSize: isHandwritten ? '15.5px' : '13.5px', color: '#1e293b', lineHeight: '1.7', margin: 0, whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
+                        {formatMathString(currentNote.mstSolution.modelAnswer)}
                       </p>
                     </div>
 

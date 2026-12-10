@@ -366,7 +366,7 @@ export const pyqCombinedPapers = {
         question:
           '2-layer ReLU MLP with MSE L = (1/2)(y − ŷ)², input x = [1, -1]^T, W⁽¹⁾ = [[1, 2], [-1, 1]], b⁽¹⁾ = [0, 1]^T, w⁽²⁾ = [2, -1]^T, b⁽²⁾ = 0, target y = 3:\n(a) Compute exact forward values z⁽¹⁾, h⁽¹⁾ = ReLU(z⁽¹⁾), ŷ, and L. [5 Marks]\n(b) Compute backward gradients ∂L/∂w⁽²⁾, ∂L/∂b⁽²⁾, ∂L/∂z⁽¹⁾, ∂L/∂W⁽¹⁾ explicitly. [6 Marks]\n(c) Write Batch Normalization equations and explain train vs inference behavior. [4 Marks]',
         solutionOutline:
-          'z⁽¹⁾ = [1−2+0, −1−1+1] = [-1, -1]^T? Wait verify carefully: W⁽¹⁾x+b⁽¹⁾ = [1(1)+2(-1)+0, -1(1)+1(-1)+1] = [-1, -1] => if negative, both ReLU zeros! Note in exam variations when W⁽¹⁾=[[2,1],[-1,1]] gives positive activations; if z=[-1,-1], ReLU stops gradient (Dead ReLU!), proving why LeakyReLU / He init + BatchNorm matter!'
+          'z⁽¹⁾ = W⁽¹⁾x + b⁽¹⁾ = [1(1)+2(−1)+0, −1(1)+1(−1)+1]^T = [−1, −1]^T. Passing through ReLU(z) yields h⁽¹⁾ = [0, 0]^T (both neurons inactive/dead at this step!), so ŷ = w⁽²⁾ᵀh⁽¹⁾ + b⁽²⁾ = 0, and Loss L = (1/2)(3 − 0)² = 4.5. Backward: ∂L/∂b⁽²⁾ = (ŷ − y) = −3, ∂L/∂w⁽²⁾ = (−3)h⁽¹⁾ = [0, 0]^T, and ∂L/∂z⁽¹⁾ = [0, 0]^T because ReLU\'(−1) = 0 — directly illustrating the Dying ReLU problem and how BatchNorm centering + He initialization restore non-zero gradients.'
       },
       {
         id: 'PYQ-F113-10', number: 10, section: 'Part B • Open Book', marks: 15,
@@ -469,7 +469,7 @@ export const pyqCombinedPapers = {
         question:
           '(a) Prove consistent heuristic implies admissibility and monotonic f-values along paths. [6 Marks]\n(b) Trace A* Graph Search on edges S→A(2), S→B(3), A→C(4), B→C(1), A→G(7), C→G(2) with h = {S:6, A:4, B:4, C:2, G:0}. [4 Marks]\n(c) Execute Alpha-Beta Pruning left-to-right on 3-ply MAX-MIN-MAX binary tree with leaves [4, 7, 2, 9, 1, 8, 5, 3], marking all pruned leaves. [5 Marks]',
         solutionOutline:
-          'A* pops: S(f=6) -> A(f=6) -> B(f=7, relaxes C via B with g=4, f=6!) -> C(f=6) -> G(g=4+2=6, f=6!). Optimal path S→B→C→G cost 6. In Alpha-Beta tree, root MAX gets v=4 from left subtree (MIN chooses min(4, 2)Wait: MAX(4,7)=7, MAX(2,9)=9 => MIN=7). Right subtree MIN finds MAX(1,8)=8 > α=7? Wait check exact MIN children carefully: left MIN(max(4,7)=7, max(2,9)=9)=7, so α=7 at root; right MIN gets MAX(1,8)=8 (>7, no prune yet) then right child MAX(5,3)=5 -> right MIN=5 (<7 => root MAX returns 7!).'
+          'A* pops: S(g=0, f=6) -> A(g=2, f=6) -> B(g=3, f=7) -> updates C via B (g=3+1=4 < 6, f=4+2=6) -> C(g=4, f=6) -> G(g=4+2=6, f=6). Optimal path: S → B → C → G (total cost = 6). Alpha-Beta left-to-right on MAX-MIN-MAX leaves [4, 7, 2, 9, 1, 8, 5, 3]: Left MAX nodes give max(4,7)=7 and max(2,9)=9, so Left MIN = min(7,9) = 7 => Root α = 7. Right subtree: first MAX evaluates max(1,8) = 8 (> α = 7), so Right MIN sets β = 8 and continues to its second MAX child max(5,3) = 5 (< 8), making Right MIN = min(8,5) = 5 < α = 7; Root MAX retains optimal value 7 via the left subtree.'
       },
       {
         id: 'PYQ-F114-10', number: 10, section: 'Part B • Open Book', marks: 15,

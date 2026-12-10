@@ -1,5 +1,5 @@
-import React, { useState, useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState, useMemo, useEffect } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   FaArrowRight,
   FaCalendarAlt,
@@ -22,10 +22,19 @@ import {
 const PAGE_SIZE = 9;
 
 export default function News() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const initialQuery = searchParams.get('q') || '';
   // Pending dropdown values + Applied values on GO button (exact match to bits-pilani.ac.in/news/)
   const [draftCampus, setDraftCampus] = useState('');
   const [draftDept, setDraftDept] = useState('');
   const [draftCategory, setDraftCategory] = useState('');
+  const [textQuery, setTextQuery] = useState(initialQuery);
+  const [brokenImages, setBrokenImages] = useState({});
+
+  useEffect(() => {
+    const q = searchParams.get('q') || '';
+    if (q !== textQuery) setTextQuery(q);
+  }, [searchParams]);
 
   const [appliedFilters, setAppliedFilters] = useState({
     campus: '',
@@ -48,6 +57,8 @@ export default function News() {
     setDraftCampus('');
     setDraftDept('');
     setDraftCategory('');
+    setTextQuery('');
+    if (searchParams.get('q')) setSearchParams({});
     setAppliedFilters({ campus: '', department: '', category: '' });
     setCurrentPage(1);
   };
@@ -68,9 +79,14 @@ export default function News() {
       if (appliedFilters.category && item.category !== appliedFilters.category) {
         return false;
       }
+      if (textQuery.trim()) {
+        const q = textQuery.trim().toLowerCase();
+        const hay = `${item.title} ${item.excerpt} ${item.campus} ${item.department} ${item.category}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
       return true;
     });
-  }, [appliedFilters]);
+  }, [appliedFilters, textQuery]);
 
   const totalPages = Math.max(1, Math.ceil(filteredItems.length / PAGE_SIZE));
   const paginatedItems = useMemo(() => {
@@ -155,7 +171,7 @@ export default function News() {
               >
                 GO <FaArrowRight />
               </button>
-              {(appliedFilters.campus || appliedFilters.department || appliedFilters.category) && (
+              {(appliedFilters.campus || appliedFilters.department || appliedFilters.category || textQuery) && (
                 <button
                   type="button"
                   onClick={handleResetFilters}
@@ -266,8 +282,12 @@ export default function News() {
                     }}
                   >
                     <div className="news-box-thumb">
-                      {item.image ? (
-                        <img src={item.image} alt={item.title} />
+                      {item.image && !brokenImages[item.id] ? (
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          onError={() => setBrokenImages((prev) => ({ ...prev, [item.id]: true }))}
+                        />
                       ) : (
                         <div
                           style={{

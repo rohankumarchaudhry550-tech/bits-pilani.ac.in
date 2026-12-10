@@ -110,12 +110,19 @@ export default function Header() {
             <div className="search_pill_container">
               <input 
                 type="text" 
-                placeholder="Enter your search" 
+                placeholder="Search news, PYQs, courses..." 
                 value={searchVal}
                 onChange={(e) => setSearchVal(e.target.value)}
-                onKeyDown={(e) => e.key === 'Enter' && alert(`Searching for: ${searchVal}`)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && searchVal.trim()) {
+                    navigate(`/news?q=${encodeURIComponent(searchVal.trim())}`);
+                  }
+                }}
               />
-              <FaSearch className="search_icon_btn" onClick={() => alert(`Searching for: ${searchVal}`)} />
+              <FaSearch
+                className="search_icon_btn"
+                onClick={() => navigate(searchVal.trim() ? `/news?q=${encodeURIComponent(searchVal.trim())}` : '/news')}
+              />
             </div>
 
             {/* Hamburger Explore Menu (Toggles open/close state exactly like BITS) */}
