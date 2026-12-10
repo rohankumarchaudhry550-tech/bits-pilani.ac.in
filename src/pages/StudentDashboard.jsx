@@ -33,6 +33,7 @@ import VideoLecturesSection from '../components/VideoLecturesSection';
 import HallTicketModal from '../components/HallTicketModal';
 import ExamFeeReceiptModal from '../components/ExamFeeReceiptModal';
 import ClassTestAndAlgebraSection from '../components/ClassTestAndAlgebraSection';
+import PyqPapersSection from '../components/PyqPapersSection';
 import { mstScheduleData, advancedMlProjectData } from '../data/mstResultsData';
 import { dailyNotes } from '../data/notesData';
 import { videoStatistics } from '../data/videoLecturesData';
@@ -229,6 +230,25 @@ export default function StudentDashboard() {
                 <FaLaptopCode /> Proctored Exam Portal (70M • Cam/Mic) →
               </button>
               <button
+                onClick={() => setActiveTab('pyqs')}
+                style={{
+                  backgroundColor: '#7c3aed',
+                  color: '#ffffff',
+                  border: 'none',
+                  padding: '7px 16px',
+                  borderRadius: '4px',
+                  fontWeight: '700',
+                  fontSize: '12.5px',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  boxShadow: '0 2px 5px rgba(124, 58, 237, 0.3)'
+                }}
+              >
+                📑 5-Year PYQ Papers (70M)
+              </button>
+              <button
                 onClick={() => {
                   setMstSubTab('scorecard');
                   setActiveTab('mst');
@@ -374,7 +394,7 @@ export default function StudentDashboard() {
               transition: 'all 0.2s'
             }}
           >
-            <FaBookOpen /> Day-by-Day Lecture Notes (17 Aug – 04 Dec)
+            <FaBookOpen /> Handwritten Notes (17 Aug – 04 Dec)
             <span style={{
               backgroundColor: activeTab === 'notes' ? '#ffffff' : 'var(--secondary-blue)',
               color: activeTab === 'notes' ? 'var(--secondary-blue)' : '#ffffff',
@@ -384,6 +404,37 @@ export default function StudentDashboard() {
               fontWeight: '800'
             }}>
               {dailyNotes.length} Sessions
+            </span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab('pyqs')}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '10px',
+              padding: '12px 22px',
+              borderRadius: '6px',
+              border: activeTab === 'pyqs' ? '2px solid #7c3aed' : '1px solid #cbd5e1',
+              backgroundColor: activeTab === 'pyqs' ? '#7c3aed' : '#ffffff',
+              color: activeTab === 'pyqs' ? '#ffffff' : '#334155',
+              fontWeight: '700',
+              fontSize: '14px',
+              cursor: 'pointer',
+              boxShadow: activeTab === 'pyqs' ? '0 2px 6px rgba(124, 58, 237, 0.25)' : 'none',
+              transition: 'all 0.2s'
+            }}
+          >
+            <FaClipboardList /> Last 5-Year PYQ Papers (70M)
+            <span style={{
+              backgroundColor: activeTab === 'pyqs' ? '#fef08a' : '#7c3aed',
+              color: activeTab === 'pyqs' ? '#0f172a' : '#ffffff',
+              padding: '2px 8px',
+              borderRadius: '12px',
+              fontSize: '11px',
+              fontWeight: '800'
+            }}>
+              2021–2025
             </span>
           </button>
 
@@ -418,6 +469,8 @@ export default function StudentDashboard() {
           <VideoLecturesSection onOpenNotes={(noteId) => setActiveTab('notes')} />
         ) : activeTab === 'notes' ? (
           <NotesSection onOpenVideoLectures={() => setActiveTab('videos')} />
+        ) : activeTab === 'pyqs' ? (
+          <PyqPapersSection compactHeader />
         ) : (
           /* Main Grid: Left = Schedule & Syllabus, Right = Profile details */
           <div style={{ display: 'grid', gridTemplateColumns: '3fr 1.3fr', gap: '30px' }} className="dashboard_grid">
@@ -1187,7 +1240,7 @@ export default function StudentDashboard() {
 
           {/* Right Column: Profile Widgets */}
           <div>
-            <div style={{ backgroundColor: '#ffffff', borderRadius: '6px', boxShadow: 'var(--shadow-sm)', padding: '25px', position: 'sticky', top: '90px' }}>
+            <div className="dash_profile_sticky" style={{ backgroundColor: '#ffffff', borderRadius: '6px', boxShadow: 'var(--shadow-sm)', padding: '25px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '20px', borderBottom: '1px solid var(--border-light)', paddingBottom: '12px' }}>
                 <FaUser style={{ color: 'var(--secondary-blue)' }} />
                 <h4 style={{ fontSize: '16px', color: 'var(--primary-dark)', fontWeight: '600' }}>My Profile Details</h4>

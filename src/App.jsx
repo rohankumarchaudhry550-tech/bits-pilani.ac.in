@@ -13,6 +13,8 @@ import StudentDashboard from './pages/StudentDashboard';
 import PublicTestResultsPortal from './pages/PublicTestResultsPortal';
 import ExamFeePage from './pages/ExamFeePage';
 import ExamPortal from './pages/ExamPortal';
+import News from './pages/News';
+import PyqPapersPage from './pages/PyqPapersPage';
 import PageNotFound from './pages/PageNotFound';
 
 function App() {
@@ -47,6 +49,9 @@ function App() {
         <Route path="/fee-receipt" element={<ExamFeePage />} />
         <Route path="/exam-portal" element={<ExamPortal />} />
         <Route path="/final-exam" element={<ExamPortal />} />
+        <Route path="/news" element={<News />} />
+        <Route path="/question-papers" element={<PyqPapersPage />} />
+        <Route path="/pyq-papers" element={<PyqPapersPage />} />
         <Route path="*" element={<PageNotFound />} />
       </Routes>
 

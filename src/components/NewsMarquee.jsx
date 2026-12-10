@@ -1,16 +1,16 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 export default function NewsMarquee() {
   const newsItems = [
-    { title: 'Class Test Results (Out of 30) & Complicated Algebra Solutions Declared — Rohan Rank #1 (29/30) • Open Access at /class-tests', date: '04 Dec, 2026', campus: 'Hyderabad Campus' },
-    { title: 'All Lecture Notes & HD Video Archives Updated through 04 December 2026 (95 Sessions & 85 Classes)', date: '04 Dec, 2026', campus: 'WILP AI/ML' },
-    { title: 'Faculty Recruitment: Professor of Practice (POP)', date: '15 July, 2026', campus: 'Pilani' },
-    { title: 'Convocation 2026, BITS Pilani details announced', date: '22 June, 2026', campus: 'Pilani' },
-    { title: 'BITS Pilani ranked #1 in three categories by THE WEEK–Hansa Survey 2026', date: '18 May, 2026', campus: 'National' },
-    { title: 'PhD Position Announcement (Dual Degree Program – India & USA)', date: '12 April, 2026', campus: 'University' },
-    { title: 'Visiting Summer Research Internship (ViSRI) registrations open', date: '05 March, 2026', campus: 'All Campuses' },
-    { title: 'Join BITS Pilani as a Professor of Practice in key disciplines', date: '20 February, 2026', campus: 'Pilani/Goa/Hyd' },
-    { title: 'Springer Nature and BITS Pilani signed a Memorandum of Understanding', date: '15 January, 2026', campus: 'University' }
+    { title: 'Hyderabad Campus Update: Offline & Online Comprehensive Exams for M.Tech (Civil, Mechanical, CS & AI/ML) — 16–26 Dec 2026 (06:00–09:00 PM IST)', date: '10 Dec, 2026', campus: 'Hyderabad Campus', path: '/news' },
+    { title: 'Last 5-Year Combined & Important Question Papers (2021–2025) Published for All 4 Subjects (/question-papers)', date: '10 Dec, 2026', campus: 'All Campuses', path: '/question-papers' },
+    { title: 'Class Test Results (Out of 30) & Complicated Algebra Solutions Declared — Rohan Rank #1 (29/30) • Open Access at /class-tests', date: '04 Dec, 2026', campus: 'Hyderabad Campus', path: '/class-tests' },
+    { title: 'All Lecture Notes (Handwritten Mode) & HD Video Archives Updated through 04 December 2026 (95 Sessions)', date: '04 Dec, 2026', campus: 'WILP AI/ML', path: '/studentdashboard' },
+    { title: 'Faculty Recruitment: Professor of Practice (POP)', date: '15 July, 2026', campus: 'Pilani', path: '/news' },
+    { title: 'Convocation 2026, BITS Pilani details announced', date: '22 June, 2026', campus: 'Pilani', path: '/news' },
+    { title: 'BITS Pilani ranked #1 in three categories by THE WEEK–Hansa Survey 2026', date: '18 May, 2026', campus: 'National', path: '/news' },
+    { title: 'PhD Position Announcement (Dual Degree Program – India & USA)', date: '12 April, 2026', campus: 'University', path: '/news' }
   ];
 
   // Double the list to make seamless scrolling marquee
@@ -18,14 +18,16 @@ export default function NewsMarquee() {
 
   return (
     <div className="marquee_container">
-      <div className="marquee_title">LATEST UPDATES</div>
+      <Link to="/news" className="marquee_title" style={{ textDecoration: 'none' }}>
+        LATEST UPDATES
+      </Link>
       <div className="marquee_track">
         {trackItems.map((item, idx) => (
-          <div key={idx} className="marquee_item">
+          <Link key={idx} to={item.path || '/news'} className="marquee_item" style={{ textDecoration: 'none' }}>
             <h4>{item.title}</h4>
             <p>{item.date} | {item.campus}</p>
             <span style={{ color: 'var(--accent-gold)', fontWeight: 'bold', marginLeft: '20px' }}>•</span>
-          </div>
+          </Link>
         ))}
       </div>
     </div>

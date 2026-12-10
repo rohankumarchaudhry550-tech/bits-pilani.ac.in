@@ -461,6 +461,44 @@ export default function ExamPortal() {
               </div>
 
               <button
+                onClick={() => navigate('/question-papers')}
+                style={{
+                  backgroundColor: '#fcb900',
+                  color: '#0f172a',
+                  border: 'none',
+                  padding: '10px 14px',
+                  borderRadius: '6px',
+                  fontWeight: '800',
+                  fontSize: '12.5px',
+                  cursor: 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '7px'
+                }}
+              >
+                <FaFileAlt /> 5-Year PYQ Papers
+              </button>
+
+              <button
+                onClick={() => navigate('/news')}
+                style={{
+                  backgroundColor: 'rgba(255,255,255,0.12)',
+                  color: '#ffffff',
+                  border: '1px solid rgba(255,255,255,0.25)',
+                  padding: '10px 14px',
+                  borderRadius: '6px',
+                  fontWeight: '700',
+                  fontSize: '12.5px',
+                  cursor: 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '7px'
+                }}
+              >
+                Hyderabad Notice
+              </button>
+
+              <button
                 onClick={() => navigate('/dashboard')}
                 style={{
                   backgroundColor: 'rgba(255,255,255,0.12)',

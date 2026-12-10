@@ -1834,6 +1834,580 @@ footer {
   }
 }
 
+/* ==========================================================================
+   BITS Pilani Official News Page (/news) Styles - Exact Replica
+   ========================================================================== */
+:root {
+  --r_c: #ed1c24;
+  --d_b: #211d70;
+  --bl_c: #211d70;
+  --sb_c: #76c2e5;
+  --y_c: #fac92e;
+}
+
+.top-banner {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  margin: 0;
+  background-color: #13162f;
+}
+
+.top_banner_bg {
+  height: 320px;
+  overflow: hidden;
+  position: relative;
+}
+
+.top_banner_bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(19, 22, 47, 0.42) 0%, rgba(19, 22, 47, 0.62) 100%);
+}
+
+.top_banner_bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.top-banner_hdg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.top-banner_hdg_col {
+  text-align: center;
+  font-weight: 600;
+  color: #ffffff;
+  text-transform: uppercase;
+  padding: 0 15px;
+}
+
+.top-banner_hdg_col .hdg_f {
+  color: #ffffff;
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.45);
+  margin: 0;
+}
+
+.fliter_09 {
+  background-color: #f6f8f9;
+  padding: 22px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.filter-row-nw {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.filter-row-nw .filter-col4 {
+  flex: 1;
+  min-width: 0;
+}
+
+.filter-field {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  padding: 12px 14px;
+  border-radius: 2px;
+  font-size: 14px;
+  color: #111827;
+  font-family: var(--font-sans);
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.06);
+  outline: none;
+  cursor: pointer;
+}
+
+.filter-field:focus {
+  border-color: #211d70;
+}
+
+.filter-col-right {
+  flex-shrink: 0;
+}
+
+.filter-btn-red {
+  color: #ffffff !important;
+  background: #ed1c24 !important;
+  border: 1px solid #ed1c24 !important;
+  padding: 12px 26px;
+  border-radius: 2px !important;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: 0.25s ease;
+}
+
+.filter-btn-red:hover {
+  background: #211d70 !important;
+  border-color: #211d70 !important;
+}
+
+.filter-results-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 26px 0 8px;
+}
+
+.filter-results {
+  font-size: 13.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #0e0e0e;
+}
+
+.news-row {
+  padding: 16px 0 20px;
+}
+
+.news-inner-col3 {
+  display: grid;
+  grid-gap: 32px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+}
+
+.news-box {
+  background: #ffffff;
+  border: 1px solid #eceef2;
+  transition: 250ms ease-in;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.news-box:hover,
+.news-box:active {
+  box-shadow: 10px 10px 0 0 var(--d_b);
+  transform: translate(-2px, -2px);
+}
+
+.news-box-thumb {
+  width: 100%;
+  height: 210px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #13162f 0%, #211d70 100%);
+  position: relative;
+}
+
+.news-box-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.news-txt {
+  padding: 22px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.date-news {
+  font-size: 12.5px;
+  color: #6b7280;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.faculty-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 14px;
+}
+
+.faculty-tags span.blue-tag span,
+.faculty-tags span.blue-tag a {
+  background: rgba(118, 194, 229, 0.42);
+  color: #0f172a;
+  padding: 4px 13px;
+  border-radius: 100px;
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  display: inline-block;
+}
+
+.faculty-tags span.yellow-tag span,
+.faculty-tags span.yellow-tag a {
+  background: rgba(250, 201, 46, 0.45);
+  color: #0f172a;
+  padding: 4px 13px;
+  border-radius: 100px;
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  display: inline-block;
+}
+
+.news-txt h5 {
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  margin: 0 0 10px;
+  color: #0e0e0e;
+}
+
+.news-box:hover .news-txt h5 {
+  color: #211d70;
+}
+
+.news-txt p {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #4b5563;
+  margin: 0;
+  flex: 1;
+}
+
+.pagination-nav {
+  padding: 36px 0 46px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pagination-nav .page-numbers {
+  padding: 6px 12px;
+  font-weight: 700;
+  font-size: 16px;
+  color: #111827;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+}
+
+.pagination-nav .page-numbers.current {
+  color: var(--r_c);
+  border-bottom: 2px solid var(--r_c);
+}
+
+.navfooter {
+  display: flex;
+  width: 100%;
+  min-height: 110px;
+}
+
+.navfooter_link {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.navfooter_link.b_bl { background: #211d70; color: #ffffff; }
+.navfooter_link.b_sb { background: #76c2e5; color: #ffffff; }
+.navfooter_link.b_r { background: #ed1c24; color: #ffffff; }
+.navfooter_link.b_y { background: #fac92e; color: #ffffff; }
+
+.navfooter_link h1,
+.navfooter_link a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  padding: 24px 14px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.navfooter_link a:hover {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+/* ==========================================================================
+   Handwritten Notes Notebook & Mobile Scroll Fix
+   ========================================================================== */
+.notes_workspace_grid {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+  width: 100%;
+}
+
+.notes_workspace_grid > * {
+  min-width: 0;
+}
+
+.notes_sidebar {
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+  padding: 18px;
+  position: sticky;
+  top: 20px;
+  max-height: calc(100vh - 40px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid #e2e8f0;
+  z-index: 2;
+}
+
+.notes_sidebar_list {
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 4px;
+  overscroll-behavior: contain;
+}
+
+.notes_reader_card {
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+  padding: 28px 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+/* Realistic Handwritten Student Notebook Styling */
+.handwritten_paper {
+  background-color: #fffef6 !important;
+  background-image:
+    linear-gradient(90deg, transparent 54px, rgba(220, 38, 38, 0.35) 54px, rgba(220, 38, 38, 0.35) 55.5px, transparent 55.5px, transparent 59px, rgba(220, 38, 38, 0.2) 59px, rgba(220, 38, 38, 0.2) 60.5px, transparent 60.5px),
+    repeating-linear-gradient(transparent, transparent 31px, rgba(59, 130, 246, 0.14) 31px, rgba(59, 130, 246, 0.14) 32px) !important;
+  border: 1.5px solid #e7dec8 !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08), inset 0 0 40px rgba(251, 243, 219, 0.45) !important;
+  padding-left: 78px !important;
+  position: relative;
+}
+
+.handwritten_binder_holes {
+  position: absolute;
+  left: 16px;
+  top: 28px;
+  bottom: 28px;
+  width: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.handwritten_hole {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #cbd5e1 0%, #e2e8f0 60%, #94a3b8 100%);
+  box-shadow: inset 1px 2px 3px rgba(0, 0, 0, 0.25);
+  border: 1px solid #cbd5e1;
+}
+
+.handwritten_font {
+  font-family: 'Kalam', 'Caveat', cursive !important;
+  color: #1e3a8a !important;
+}
+
+.handwritten_heading {
+  font-family: 'Kalam', 'Caveat', cursive !important;
+  color: #991b1b !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.2px;
+  border-bottom: 2px dashed rgba(153, 27, 27, 0.35) !important;
+}
+
+.handwritten_body {
+  font-family: 'Kalam', 'Caveat', cursive !important;
+  font-size: 16.5px !important;
+  line-height: 32px !important;
+  color: #1e3a8a !important;
+  background-color: transparent !important;
+  border: none !important;
+  padding: 4px 6px !important;
+}
+
+.handwritten_callout {
+  font-family: 'Kalam', 'Caveat', cursive !important;
+  font-size: 16px !important;
+  line-height: 1.7 !important;
+  color: #1e3a8a !important;
+  background-color: rgba(254, 249, 195, 0.55) !important;
+  border: 1.5px dashed #ca8a04 !important;
+  border-radius: 6px !important;
+}
+
+.handwritten_formula_card {
+  font-family: 'Kalam', 'Caveat', cursive !important;
+  background-color: rgba(239, 246, 255, 0.72) !important;
+  border: 1.5px solid rgba(30, 58, 138, 0.3) !important;
+  box-shadow: 3px 3px 0 rgba(30, 58, 138, 0.12);
+}
+
+.notes_mobile_selector_btn {
+  display: none;
+}
+
+.dash_profile_sticky {
+  position: sticky;
+  top: 20px;
+}
+
+@media (max-width: 1024px) {
+  .news-inner-col3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-gap: 24px;
+  }
+  .dashboard_grid {
+    grid-template-columns: 1fr !important;
+  }
+  .dash_profile_sticky {
+    position: static !important;
+    top: auto !important;
+  }
+}
+
+@media (max-width: 960px) {
+  .notes_workspace_grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+  .notes_sidebar {
+    position: static !important;
+    top: auto !important;
+    max-height: none !important;
+    width: 100% !important;
+    padding: 14px !important;
+  }
+  .notes_sidebar.mobile_collapsed {
+    display: none !important;
+  }
+  .notes_sidebar_list {
+    max-height: 290px !important;
+  }
+  .notes_mobile_selector_btn {
+    display: flex !important;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background-color: #1e3a8a;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(30, 58, 138, 0.2);
+  }
+}
+
+@media (max-width: 768px) {
+  .top_banner_bg {
+    height: 190px;
+  }
+  .top-banner_hdg_col .hdg_f {
+    font-size: 30px;
+  }
+  .filter-row-nw {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .filter-col-right .filter-btn-red {
+    width: 100%;
+    justify-content: center;
+  }
+  .news-inner-col3 {
+    grid-template-columns: 1fr;
+    grid-gap: 20px;
+  }
+  .navfooter {
+    flex-wrap: wrap;
+  }
+  .navfooter_link {
+    min-width: 50%;
+  }
+  .navfooter_link h1,
+  .navfooter_link a {
+    font-size: 13px;
+    letter-spacing: 1px;
+    padding: 18px 10px;
+  }
+  .notes_header_card {
+    padding: 16px !important;
+  }
+  .notes_reader_card {
+    padding: 16px 14px !important;
+    gap: 18px !important;
+  }
+  .handwritten_paper {
+    background-image:
+      linear-gradient(90deg, transparent 22px, rgba(220, 38, 38, 0.28) 22px, rgba(220, 38, 38, 0.28) 23.5px, transparent 23.5px),
+      repeating-linear-gradient(transparent, transparent 29px, rgba(59, 130, 246, 0.14) 29px, rgba(59, 130, 246, 0.14) 30px) !important;
+    padding-left: 32px !important;
+    padding-right: 14px !important;
+  }
+  .handwritten_binder_holes {
+    display: none !important;
+  }
+  .handwritten_body {
+    font-size: 15px !important;
+    line-height: 30px !important;
+  }
+  .notes_formula_grid {
+    grid-template-columns: 1fr !important;
+  }
+  .notes_toolbar_actions {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px !important;
+  }
+  .notes_toolbar_actions button {
+    flex: 1 1 auto;
+    justify-content: center;
+    font-size: 11.5px !important;
+    padding: 7px 10px !important;
+  }
+}
+
 @media print {
   body {
     background: #ffffff !important;

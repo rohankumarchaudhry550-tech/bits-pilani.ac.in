@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef } from 'react';
 import { 
   FaBookOpen, 
   FaSearch, 
@@ -22,22 +22,36 @@ import {
   FaListUl,
   FaLayerGroup,
   FaFileAlt,
-  FaVideo
+  FaVideo,
+  FaPenFancy,
+  FaChevronDown,
+  FaChevronUp
 } from 'react-icons/fa';
 import { courseSyllabus, dailyNotes } from '../data/notesData';
 import { videoStatistics } from '../data/videoLecturesData';
 
 export default function NotesSection({ onOpenVideoLectures }) {
   const [viewMode, setViewMode] = useState('reader'); // 'reader' | 'syllabus' | 'cheatsheet'
+  const [isHandwritten, setIsHandwritten] = useState(true); // Authentic Handwritten Notebook Mode by default
+  const [showMobileSidebar, setShowMobileSidebar] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedSubject, setSelectedSubject] = useState('ALL');
   const [selectedWeek, setSelectedWeek] = useState('ALL');
-  const [selectedNoteId, setSelectedNoteId] = useState(dailyNotes[0].id); // default to first lecture (17 Aug 2026)
+  const [selectedNoteId, setSelectedNoteId] = useState(dailyNotes[dailyNotes.length - 1]?.id || dailyNotes[0].id);
   const [selectedSyllabusCourse, setSelectedSyllabusCourse] = useState(courseSyllabus[0].code);
   const [showMstSolution, setShowMstSolution] = useState(true);
   const [copiedCodeId, setCopiedCodeId] = useState(null);
   const [copiedNoteId, setCopiedNoteId] = useState(null);
   const [bookmarkedIds, setBookmarkedIds] = useState([]);
+  const readerTopRef = useRef(null);
+
+  const selectNoteAndScroll = (noteId) => {
+    setSelectedNoteId(noteId);
+    setShowMobileSidebar(false);
+    setTimeout(() => {
+      readerTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  };
 
   // Filter notes for the left sidebar
   const filteredNotes = useMemo(() => {
@@ -105,48 +119,60 @@ export default function NotesSection({ onOpenVideoLectures }) {
     }
   };
 
-  // Helper to parse detailed notes markdown into clean structured sections
+  // Helper to parse detailed notes markdown into clean structured or Handwritten Notebook sections
   const renderFormattedNotes = (text) => {
     if (!text) return null;
     const parts = text.split(/(###\s+[^\n]+)/g);
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: isHandwritten ? '14px' : '18px' }}>
         {parts.map((part, idx) => {
           if (part.startsWith('###')) {
             const heading = part.replace(/^###\s+/, '');
             return (
-              <h4 
-                key={idx} 
-                style={{ 
-                  fontSize: '17px', 
-                  color: 'var(--primary-dark)', 
-                  fontWeight: '700', 
-                  margin: '18px 0 6px',
-                  paddingBottom: '8px',
+              <h4
+                key={idx}
+                className={isHandwritten ? 'handwritten_heading' : ''}
+                style={{
+                  fontSize: isHandwritten ? '21px' : '17px',
+                  color: isHandwritten ? '#991b1b' : 'var(--primary-dark)',
+                  fontWeight: '700',
+                  margin: isHandwritten ? '14px 0 4px' : '18px 0 6px',
+                  paddingBottom: '6px',
                   borderBottom: '2px solid #e2e8f0',
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '8px'
+                  gap: '8px',
+                  flexWrap: 'wrap'
                 }}
               >
-                <FaBookOpen style={{ color: 'var(--secondary-blue)', fontSize: '15px' }} />
-                {heading}
+                {isHandwritten ? (
+                  <FaPenFancy style={{ color: '#b91c1c', fontSize: '15px', flexShrink: 0 }} />
+                ) : (
+                  <FaBookOpen style={{ color: 'var(--secondary-blue)', fontSize: '15px', flexShrink: 0 }} />
+                )}
+                <span>{heading}</span>
               </h4>
             );
           } else if (part.trim()) {
             return (
-              <div 
-                key={idx} 
-                style={{ 
-                  fontSize: '14.5px', 
-                  color: '#334155', 
-                  lineHeight: '1.75', 
-                  whiteSpace: 'pre-wrap',
-                  backgroundColor: '#f8fafc',
-                  padding: '16px 20px',
-                  borderRadius: '6px',
-                  border: '1px solid #f1f5f9'
-                }}
+              <div
+                key={idx}
+                className={isHandwritten ? 'handwritten_body' : ''}
+                style={
+                  isHandwritten
+                    ? { whiteSpace: 'pre-wrap', wordBreak: 'break-word' }
+                    : {
+                        fontSize: '14.5px',
+                        color: '#334155',
+                        lineHeight: '1.75',
+                        whiteSpace: 'pre-wrap',
+                        wordBreak: 'break-word',
+                        backgroundColor: '#f8fafc',
+                        padding: '16px 20px',
+                        borderRadius: '6px',
+                        border: '1px solid #f1f5f9'
+                      }
+                }
               >
                 {part.trim()}
               </div>
@@ -159,21 +185,24 @@ export default function NotesSection({ onOpenVideoLectures }) {
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', minWidth: 0 }}>
       
       {/* Top Academic Header & View Mode Switcher */}
-      <div style={{
-        backgroundColor: '#ffffff',
-        borderRadius: '8px',
-        padding: '24px 30px',
-        boxShadow: 'var(--shadow-sm)',
-        borderLeft: '5px solid var(--secondary-blue)',
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        flexWrap: 'wrap',
-        gap: '20px'
-      }}>
+      <div
+        className="notes_header_card"
+        style={{
+          backgroundColor: '#ffffff',
+          borderRadius: '8px',
+          padding: '24px 30px',
+          boxShadow: 'var(--shadow-sm)',
+          borderLeft: '5px solid var(--secondary-blue)',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: '20px'
+        }}
+      >
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
             <span style={{ backgroundColor: '#eff6ff', color: 'var(--secondary-blue)', padding: '3px 10px', borderRadius: '12px', fontSize: '11.5px', fontWeight: '700', textTransform: 'uppercase' }}>
@@ -210,7 +239,27 @@ export default function NotesSection({ onOpenVideoLectures }) {
               transition: 'all 0.2s'
             }}
           >
-            <FaBookOpen /> Interactive Lecture Reader ({dailyNotes.length} Days)
+            <FaBookOpen /> Handwritten Notes ({dailyNotes.length} Days)
+          </button>
+
+          <button
+            onClick={() => setIsHandwritten((h) => !h)}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '10px 16px',
+              borderRadius: '6px',
+              border: isHandwritten ? '2px solid #991b1b' : '1px solid #cbd5e1',
+              backgroundColor: isHandwritten ? '#fef2f2' : '#ffffff',
+              color: isHandwritten ? '#991b1b' : '#334155',
+              fontWeight: '700',
+              fontSize: '13px',
+              cursor: 'pointer',
+              transition: 'all 0.2s'
+            }}
+          >
+            <FaPenFancy /> {isHandwritten ? '✍️ Handwritten Mode: ON' : '📄 Switch to Handwritten Copy'}
           </button>
 
           <button
@@ -279,21 +328,21 @@ export default function NotesSection({ onOpenVideoLectures }) {
 
       {/* ===================== VIEW 1: INTERACTIVE LECTURE WORKSPACE ===================== */}
       {viewMode === 'reader' && (
-        <div style={{ display: 'grid', gridTemplateColumns: '350px 1fr', gap: '25px', alignItems: 'start' }} className="notes_workspace_grid">
+        <div className="notes_workspace_grid">
+          {/* Mobile Session Selector Accordion Button (Only visible below 960px) */}
+          <button
+            type="button"
+            className="notes_mobile_selector_btn"
+            onClick={() => setShowMobileSidebar((s) => !s)}
+          >
+            <span>
+              📚 Session Index ({filteredNotes.length} Days) • Current: {currentNote.subjectCode} ({currentNote.date.split(' ').slice(0, 2).join(' ')})
+            </span>
+            {showMobileSidebar ? <FaChevronUp /> : <FaChevronDown />}
+          </button>
           
-          {/* LEFT SIDEBAR: Lecture Navigator & Timeline */}
-          <div style={{
-            backgroundColor: '#ffffff',
-            borderRadius: '8px',
-            boxShadow: 'var(--shadow-sm)',
-            padding: '20px',
-            position: 'sticky',
-            top: '80px',
-            maxHeight: 'calc(100vh - 100px)',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '15px'
-          }}>
+          {/* LEFT SIDEBAR: Lecture Navigator & Timeline (Static on mobile so notes never scroll behind it) */}
+          <div className={`notes_sidebar ${showMobileSidebar ? '' : 'mobile_collapsed'}`}>
             {/* Search Input */}
             <div style={{ position: 'relative' }}>
               <FaSearch style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', color: '#94a3b8', fontSize: '13px' }} />
@@ -406,7 +455,7 @@ export default function NotesSection({ onOpenVideoLectures }) {
                 setSelectedSubject('ALL');
                 setSelectedWeek('ALL');
                 setSearchQuery('');
-                setSelectedNoteId(dailyNotes[dailyNotes.length - 1].id);
+                selectNoteAndScroll(dailyNotes[dailyNotes.length - 1].id);
               }}
               style={{
                 width: '100%',
@@ -424,18 +473,11 @@ export default function NotesSection({ onOpenVideoLectures }) {
                 gap: '6px'
               }}
             >
-              <FaCalendarAlt /> Jump to Today’s Session (04 Dec 2026)
+              <FaCalendarAlt /> Jump to Latest Session (04 Dec 2026)
             </button>
 
             {/* Timeline Session List */}
-            <div style={{
-              overflowY: 'auto',
-              flex: 1,
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '8px',
-              paddingRight: '4px'
-            }}>
+            <div className="notes_sidebar_list">
               {filteredNotes.map((note) => {
                 const isActive = note.id === currentNote.id;
                 const subjColor = getSubjectColor(note.subjectCode);
@@ -444,7 +486,7 @@ export default function NotesSection({ onOpenVideoLectures }) {
                 return (
                   <div
                     key={note.id}
-                    onClick={() => setSelectedNoteId(note.id)}
+                    onClick={() => selectNoteAndScroll(note.id)}
                     style={{
                       padding: '12px 14px',
                       borderRadius: '6px',
@@ -490,27 +532,31 @@ export default function NotesSection({ onOpenVideoLectures }) {
             </div>
           </div>
 
-          {/* RIGHT CANVAS: In-Depth Textbook Lecture Document */}
-          <div style={{
-            backgroundColor: '#ffffff',
-            borderRadius: '8px',
-            boxShadow: 'var(--shadow-sm)',
-            padding: '35px 42px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '30px'
-          }}>
+          {/* RIGHT CANVAS: Handwritten Notebook / Textbook Lecture Document */}
+          <div
+            ref={readerTopRef}
+            className={`notes_reader_card ${isHandwritten ? 'handwritten_paper' : ''}`}
+          >
+            {isHandwritten && (
+              <div className="handwritten_binder_holes" aria-hidden="true">
+                {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((h) => (
+                  <span key={h} className="handwritten_hole" />
+                ))}
+              </div>
+            )}
             
             {/* Top Toolbar */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #e2e8f0', paddingBottom: '14px', flexWrap: 'wrap', gap: '12px' }}>
-              <div style={{ fontSize: '12px', color: '#64748b' }}>
-                <span style={{ fontWeight: '700', color: 'var(--secondary-blue)' }}>BITS Pilani WILP</span> &gt; {currentNote.subjectCode} &gt; {currentNote.date}
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: isHandwritten ? '2px dashed rgba(30, 58, 138, 0.25)' : '1px solid #e2e8f0', paddingBottom: '14px', flexWrap: 'wrap', gap: '12px' }}>
+              <div style={{ fontSize: '12px', color: isHandwritten ? '#991b1b' : '#64748b', fontWeight: isHandwritten ? '700' : '400' }}>
+                <span style={{ fontWeight: '700', color: isHandwritten ? '#1e3a8a' : 'var(--secondary-blue)' }}>
+                  {isHandwritten ? '✍️ Rohan Handwritten Notebook' : 'BITS Pilani WILP'}
+                </span> &gt; {currentNote.subjectCode} &gt; {currentNote.date}
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <div className="notes_toolbar_actions" style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                 <button
                   disabled={currentIndex === 0}
-                  onClick={() => setSelectedNoteId(dailyNotes[currentIndex - 1].id)}
+                  onClick={() => selectNoteAndScroll(dailyNotes[currentIndex - 1].id)}
                   style={{
                     display: 'flex',
                     alignItems: 'center',
@@ -530,7 +576,7 @@ export default function NotesSection({ onOpenVideoLectures }) {
 
                 <button
                   disabled={currentIndex === dailyNotes.length - 1}
-                  onClick={() => setSelectedNoteId(dailyNotes[currentIndex + 1].id)}
+                  onClick={() => selectNoteAndScroll(dailyNotes[currentIndex + 1].id)}
                   style={{
                     display: 'flex',
                     alignItems: 'center',
@@ -642,11 +688,33 @@ export default function NotesSection({ onOpenVideoLectures }) {
                 </span>
               </div>
 
-              <h1 style={{ fontSize: '26px', color: 'var(--primary-dark)', fontWeight: '800', margin: '8px 0 10px', lineHeight: '1.3' }}>
+              <h1
+                className={isHandwritten ? 'handwritten_font' : ''}
+                style={{
+                  fontSize: isHandwritten ? '31px' : '26px',
+                  color: isHandwritten ? '#1e3a8a' : 'var(--primary-dark)',
+                  fontWeight: '800',
+                  margin: '8px 0 10px',
+                  lineHeight: '1.25'
+                }}
+              >
                 {currentNote.title}
               </h1>
 
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px', fontSize: '13px', color: '#475569', backgroundColor: '#f8fafc', padding: '12px 18px', borderRadius: '6px', border: '1px solid #e2e8f0' }}>
+              <div
+                className={isHandwritten ? 'handwritten_font' : ''}
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  gap: '14px',
+                  fontSize: isHandwritten ? '15.5px' : '13px',
+                  color: isHandwritten ? '#1e3a8a' : '#475569',
+                  backgroundColor: isHandwritten ? 'rgba(255,255,255,0.68)' : '#f8fafc',
+                  padding: '12px 16px',
+                  borderRadius: '6px',
+                  border: isHandwritten ? '1.5px dashed rgba(30, 58, 138, 0.3)' : '1px solid #e2e8f0'
+                }}
+              >
                 <span>📅 <strong>Date:</strong> {currentNote.date} ({currentNote.day})</span>
                 <span>⏰ <strong>Timing:</strong> {currentNote.timing}</span>
                 <span>👨‍🏫 <strong>Faculty:</strong> {currentNote.instructor}</span>
@@ -669,18 +737,29 @@ export default function NotesSection({ onOpenVideoLectures }) {
 
             {/* SECTION 1: Overview & Learning Goals */}
             <div id="section-overview">
-              <h3 style={{ fontSize: '17px', color: 'var(--primary-dark)', fontWeight: '700', borderBottom: '2px solid #e2e8f0', paddingBottom: '6px', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <h3 className={isHandwritten ? 'handwritten_heading' : ''} style={{ fontSize: isHandwritten ? '21px' : '17px', color: 'var(--primary-dark)', fontWeight: '700', borderBottom: '2px solid #e2e8f0', paddingBottom: '6px', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <FaCheckCircle style={{ color: '#16a34a' }} /> 1. Executive Summary & Learning Objectives
               </h3>
-              <p style={{ fontSize: '14.5px', color: '#334155', lineHeight: '1.7', backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0', padding: '16px 20px', borderRadius: '6px', margin: '0 0 14px' }}>
+              <p
+                className={isHandwritten ? 'handwritten_callout' : ''}
+                style={{ fontSize: isHandwritten ? '16.5px' : '14.5px', color: '#334155', lineHeight: '1.7', backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0', padding: '14px 18px', borderRadius: '6px', margin: '0 0 14px' }}
+              >
                 {currentNote.summary}
               </p>
               {currentNote.objectives && (
-                <div style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '6px', padding: '14px 18px' }}>
-                  <span style={{ fontSize: '11px', fontWeight: '700', color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '8px' }}>
-                    Key Learning Outcomes:
+                <div
+                  className={isHandwritten ? 'handwritten_font' : ''}
+                  style={{
+                    backgroundColor: isHandwritten ? 'rgba(255,255,255,0.65)' : '#ffffff',
+                    border: isHandwritten ? '1px dashed rgba(30,58,138,0.28)' : '1px solid #e2e8f0',
+                    borderRadius: '6px',
+                    padding: '14px 18px'
+                  }}
+                >
+                  <span style={{ fontSize: '12px', fontWeight: '700', color: isHandwritten ? '#991b1b' : '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '8px' }}>
+                    ★ Key Learning Outcomes:
                   </span>
-                  <ul style={{ margin: 0, paddingLeft: '20px', fontSize: '13.5px', color: '#334155', lineHeight: '1.6' }}>
+                  <ul style={{ margin: 0, paddingLeft: '20px', fontSize: isHandwritten ? '16px' : '13.5px', color: isHandwritten ? '#1e3a8a' : '#334155', lineHeight: '1.65', listStyleType: 'disc' }}>
                     {currentNote.objectives.map((obj, oIdx) => (
                       <li key={oIdx}>{obj}</li>
                     ))}
@@ -691,8 +770,8 @@ export default function NotesSection({ onOpenVideoLectures }) {
 
             {/* SECTION 2: Comprehensive Theoretical Notes & Proofs */}
             <div id="section-theory">
-              <h3 style={{ fontSize: '17px', color: 'var(--primary-dark)', fontWeight: '700', borderBottom: '2px solid #e2e8f0', paddingBottom: '6px', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <FaBookOpen style={{ color: 'var(--secondary-blue)' }} /> 2. Comprehensive Theoretical Foundations & Concept Notes
+              <h3 className={isHandwritten ? 'handwritten_heading' : ''} style={{ fontSize: isHandwritten ? '21px' : '17px', color: 'var(--primary-dark)', fontWeight: '700', borderBottom: '2px solid #e2e8f0', paddingBottom: '6px', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <FaBookOpen style={{ color: 'var(--secondary-blue)' }} /> 2. Lecture Class Notes &amp; Derivations
               </h3>
               {renderFormattedNotes(currentNote.detailedNotes)}
             </div>
@@ -700,16 +779,33 @@ export default function NotesSection({ onOpenVideoLectures }) {
             {/* SECTION 3: Mathematical Formulations */}
             {currentNote.keyFormulas && currentNote.keyFormulas.length > 0 && (
               <div id="section-formulas">
-                <h3 style={{ fontSize: '17px', color: 'var(--primary-dark)', fontWeight: '700', borderBottom: '2px solid #e2e8f0', paddingBottom: '6px', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <FaLightbulb style={{ color: '#eab308' }} /> 3. Governing Mathematical Formulas & Definitions
+                <h3 className={isHandwritten ? 'handwritten_heading' : ''} style={{ fontSize: isHandwritten ? '21px' : '17px', color: 'var(--primary-dark)', fontWeight: '700', borderBottom: '2px solid #e2e8f0', paddingBottom: '6px', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <FaLightbulb style={{ color: '#eab308' }} /> 3. Key Boxed Formulas (Must Memorize)
                 </h3>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px' }}>
+                <div className="notes_formula_grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '12px' }}>
                   {currentNote.keyFormulas.map((formula, fIdx) => (
-                    <div key={fIdx} style={{ backgroundColor: '#f8fafc', border: '1.5px solid #cbd5e1', borderRadius: '6px', padding: '14px 16px' }}>
-                      <span style={{ fontSize: '10.5px', color: '#64748b', fontWeight: '700', textTransform: 'uppercase', display: 'block', marginBottom: '6px' }}>
-                        Equation {fIdx + 1}:
+                    <div
+                      key={fIdx}
+                      className={isHandwritten ? 'handwritten_formula_card' : ''}
+                      style={{ backgroundColor: '#f8fafc', border: '1.5px solid #cbd5e1', borderRadius: '6px', padding: '14px 16px' }}
+                    >
+                      <span style={{ fontSize: '11px', color: isHandwritten ? '#991b1b' : '#64748b', fontWeight: '700', textTransform: 'uppercase', display: 'block', marginBottom: '6px' }}>
+                        Formula #{fIdx + 1}:
                       </span>
-                      <code style={{ fontSize: '13.5px', color: '#0f172a', fontFamily: 'monospace', whiteSpace: 'pre-wrap', wordBreak: 'break-word', fontWeight: '600' }}>
+                      <code
+                        className={isHandwritten ? 'handwritten_font' : ''}
+                        style={{
+                          fontSize: isHandwritten ? '16.5px' : '13.5px',
+                          color: isHandwritten ? '#1e3a8a' : '#0f172a',
+                          fontFamily: isHandwritten ? "'Kalam', cursive" : 'monospace',
+                          whiteSpace: 'pre-wrap',
+                          wordBreak: 'break-word',
+                          fontWeight: '700',
+                          backgroundColor: isHandwritten ? 'rgba(253, 224, 71, 0.35)' : 'transparent',
+                          padding: isHandwritten ? '2px 4px' : 0,
+                          borderRadius: '3px'
+                        }}
+                      >
                         {formula}
                       </code>
                     </div>
@@ -720,29 +816,38 @@ export default function NotesSection({ onOpenVideoLectures }) {
 
             {/* SECTION 4: Step-by-Step Worked Numerical Problem */}
             {currentNote.workedExample && (
-              <div id="section-worked" style={{ backgroundColor: '#fffdf5', border: '1.5px solid #fde68a', borderRadius: '8px', padding: '22px 26px' }}>
-                <h3 style={{ fontSize: '17px', color: '#92400e', fontWeight: '700', borderBottom: '2px solid #fde68a', paddingBottom: '8px', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <FaCalculator style={{ color: '#d97706' }} /> 4. Step-by-Step Worked Numerical Problem
+              <div
+                id="section-worked"
+                className={isHandwritten ? 'handwritten_font' : ''}
+                style={{
+                  backgroundColor: isHandwritten ? 'rgba(255, 251, 235, 0.72)' : '#fffdf5',
+                  border: isHandwritten ? '1.5px dashed #d97706' : '1.5px solid #fde68a',
+                  borderRadius: '8px',
+                  padding: '18px 20px'
+                }}
+              >
+                <h3 className={isHandwritten ? 'handwritten_heading' : ''} style={{ fontSize: isHandwritten ? '21px' : '17px', color: '#92400e', fontWeight: '700', borderBottom: '2px solid #fde68a', paddingBottom: '8px', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <FaCalculator style={{ color: '#d97706' }} /> 4. Solved Numerical (Handwritten Workings)
                 </h3>
                 
-                <h4 style={{ fontSize: '15px', color: '#78350f', fontWeight: '700', margin: '0 0 10px' }}>
+                <h4 style={{ fontSize: isHandwritten ? '17.5px' : '15px', color: '#78350f', fontWeight: '700', margin: '0 0 10px' }}>
                   {currentNote.workedExample.title}
                 </h4>
 
-                <div style={{ backgroundColor: '#ffffff', border: '1px solid #fde68a', padding: '14px 18px', borderRadius: '6px', marginBottom: '14px', fontSize: '13.5px', color: '#1f2937', fontWeight: '600', lineHeight: '1.5' }}>
-                  <strong>Problem Statement:</strong> {currentNote.workedExample.problem}
+                <div style={{ backgroundColor: 'rgba(255,255,255,0.85)', border: '1px solid #fde68a', padding: '12px 16px', borderRadius: '6px', marginBottom: '12px', fontSize: isHandwritten ? '16px' : '13.5px', color: '#1f2937', fontWeight: '600', lineHeight: '1.55', wordBreak: 'break-word' }}>
+                  <strong>Q:</strong> {currentNote.workedExample.problem}
                 </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '14px' }}>
                   {currentNote.workedExample.steps.map((step, sIdx) => (
-                    <div key={sIdx} style={{ backgroundColor: '#ffffff', border: '1px solid #f1f5f9', padding: '10px 14px', borderRadius: '4px', fontSize: '13px', color: '#334155', lineHeight: '1.5' }}>
+                    <div key={sIdx} style={{ backgroundColor: isHandwritten ? 'rgba(255,255,255,0.7)' : '#ffffff', border: '1px solid #f1f5f9', borderLeft: isHandwritten ? '3px solid #1e3a8a' : '1px solid #f1f5f9', padding: '10px 14px', borderRadius: '4px', fontSize: isHandwritten ? '15.5px' : '13px', color: isHandwritten ? '#1e3a8a' : '#334155', lineHeight: '1.55', wordBreak: 'break-word' }}>
                       {step}
                     </div>
                   ))}
                 </div>
 
-                <div style={{ backgroundColor: '#f0fdf4', border: '1.5px solid #86efac', padding: '12px 18px', borderRadius: '6px', fontSize: '13.5px', color: '#166534', fontWeight: '700' }}>
-                  ✓ Final Answer: {currentNote.workedExample.finalAnswer}
+                <div style={{ backgroundColor: '#f0fdf4', border: '1.5px solid #86efac', padding: '12px 16px', borderRadius: '6px', fontSize: isHandwritten ? '16px' : '13.5px', color: '#15803d', fontWeight: '700', wordBreak: 'break-word' }}>
+                  ✓ Final Ans: {currentNote.workedExample.finalAnswer}
                 </div>
               </div>
             )}
@@ -868,7 +973,7 @@ export default function NotesSection({ onOpenVideoLectures }) {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '2px solid #e2e8f0', paddingTop: '20px', flexWrap: 'wrap', gap: '15px' }}>
               {currentIndex > 0 ? (
                 <div 
-                  onClick={() => setSelectedNoteId(dailyNotes[currentIndex - 1].id)}
+                  onClick={() => selectNoteAndScroll(dailyNotes[currentIndex - 1].id)}
                   style={{ cursor: 'pointer', maxWidth: '300px' }}
                 >
                   <span style={{ fontSize: '11px', color: '#64748b', display: 'block' }}>← Previous Session</span>
@@ -878,7 +983,7 @@ export default function NotesSection({ onOpenVideoLectures }) {
 
               {currentIndex < dailyNotes.length - 1 && (
                 <div 
-                  onClick={() => setSelectedNoteId(dailyNotes[currentIndex + 1].id)}
+                  onClick={() => selectNoteAndScroll(dailyNotes[currentIndex + 1].id)}
                   style={{ cursor: 'pointer', textAlign: 'right', maxWidth: '300px' }}
                 >
                   <span style={{ fontSize: '11px', color: '#64748b', display: 'block' }}>Next Session →</span>
