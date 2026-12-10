@@ -20,9 +20,9 @@ export const newsDepartments = [
 export const newsCategories = [
   { value: '', label: 'Category' },
   { value: 'Examinations', label: 'Examinations' },
+  { value: 'Admissions', label: 'Admissions' },
   { value: 'Students', label: 'Students' },
   { value: 'Research', label: 'Research' },
-  { value: 'Admissions', label: 'Admissions' },
   { value: 'Campus', label: 'Campus' },
   { value: 'Faculty', label: 'Faculty' }
 ];
@@ -34,71 +34,17 @@ export const bitsNewsItems = [
     campus: 'Hyderabad',
     department: 'M.Tech Civil, Mechanical, CS & AI/ML',
     category: 'Examinations',
-    featured: true,
     image: 'https://www.bits-pilani.ac.in/wp-content/uploads/News-in-BITS-Hyderabad-4.png',
-    badgeText: 'HYDERABAD EXAMINATION NOTICE',
-    title: 'Hyderabad Campus Update: Offline & Online Comprehensive Examinations to be Conducted for M.Tech (Civil, Mechanical, Computer Science & AI & ML)',
+    title:
+      'Hyderabad Campus Update: Offline and Online Examinations to be Conducted for M.Tech (Civil, Mechanical, Computer Science & Artificial Intelligence & Machine Learning)',
     excerpt:
-      'Academic Instruction Division (Hyderabad Campus) announces the schedule for both Offline and Online Proctored Comprehensive Examinations (70 Marks each) from 16 December to 26 December 2026 (06:00 PM – 09:00 PM IST).',
-    circularNo: 'BITS/HYD/EXAM/2026-27/MTECH-041',
-    programmesCovered: [
-      'M.Tech Civil Engineering (Structural, Infrastructure & Transportation)',
-      'M.Tech Mechanical Engineering (Thermal, Design & Manufacturing)',
-      'M.Tech Computer Science & Engineering',
-      'M.Tech Artificial Intelligence & Machine Learning (AI & ML)'
-    ],
-    scheduleTable: [
-      {
-        date: '16 December 2026 (Wednesday)',
-        time: '06:00 PM – 09:00 PM IST',
-        paper: 'Paper I — Mathematical Foundations & Analytical Core (BITS F112)',
-        marks: '70 Marks',
-        venue: 'HYD-LTC-101 / Proctored Portal'
-      },
-      {
-        date: '19 December 2026 (Saturday)',
-        time: '06:00 PM – 09:00 PM IST',
-        paper: 'Paper II — Statistical & Quantitative Methods (BITS F111)',
-        marks: '70 Marks',
-        venue: 'HYD-LTC-102 / Proctored Portal'
-      },
-      {
-        date: '22 December 2026 (Tuesday)',
-        time: '06:00 PM – 09:00 PM IST',
-        paper: 'Paper III — Machine Learning & Core Specialization (BITS F113)',
-        marks: '70 Marks',
-        venue: 'HYD-LTC-101 / Proctored Portal'
-      },
-      {
-        date: '26 December 2026 (Saturday)',
-        time: '06:00 PM – 09:00 PM IST',
-        paper: 'Paper IV — Artificial & Computational Intelligence (BITS F114)',
-        marks: '70 Marks',
-        venue: 'HYD-LTC-103 / Proctored Portal'
-      }
-    ],
+      'BITS Pilani, Hyderabad Campus notifies that the First Semester Comprehensive Examinations for M.Tech Civil, Mechanical, Computer Science, and Artificial Intelligence & Machine Learning programmes will be conducted in both Offline and Online modes from 16 December to 26 December 2026.',
+    circularNo: 'BITS/HYD/ACAD/2026-27/118',
     fullBody: [
-      'Notice is hereby issued by the Office of the Academic & Examination Cell, Birla Institute of Technology & Science (BITS) Pilani, Hyderabad Campus, regarding the conduct of First Semester 2026–27 Comprehensive Final Examinations for postgraduate M.Tech cohorts across Civil Engineering, Mechanical Engineering, Computer Science, and Artificial Intelligence & Machine Learning.',
-      'As approved by the Senate Examination Committee, the Comprehensive Final Examinations will be conducted simultaneously in DUAL MODE — (1) Offline Physical Examination at Academic Block Lecture Theatre Complex (HYD-LTC-101, HYD-LTC-102, HYD-LTC-103), Hyderabad Campus, and (2) Full-Screen Online Proctored Examination Portal with mandatory live Webcam, Microphone, and Browser Tab-Lock verification.',
-      'Each question paper carries 70 Maximum Marks structured into Part A (Closed Book — 25 Marks) and Part B (Open Book — 45 Marks) with a 3-hour examination window strictly from 06:00 PM to 09:00 PM IST on 16 December, 19 December, 22 December, and 26 December 2026. The online examination link unlocks exclusively on each scheduled exam date during the exact 06:00 PM – 09:00 PM IST window.',
-      'All eligible M.Tech candidates must ensure their Examination Fee (Rs. 3,500/-) receipt is verified, download their stamped Admit Card, and review the Last 5-Year (2021–2025) Combined Important Question Papers prior to reporting.'
-    ]
-  },
-  {
-    id: 'hyd-pyq-5year-bank-2026',
-    date: 'December 10, 2026',
-    campus: 'Hyderabad',
-    department: 'Artificial Intelligence & Machine Learning',
-    category: 'Students',
-    image: '',
-    badgeText: 'ACADEMIC ARCHIVE • PYQ 2021–2025',
-    title: 'BITS Pilani Hyderabad Releases Last 5-Year Combined Question Papers (2021–2025) & High-Yield Blueprints for Dec 2026 M.Tech Finals',
-    excerpt:
-      'Consolidated 5-year previous question papers with repeat-frequency analysis and handwritten solution notes published across all 4 core courses.',
-    circularNo: 'BITS/HYD/WILP/PYQ-2026-19',
-    fullBody: [
-      'To assist M.Tech Civil, Mechanical, Computer Science, and AI & ML candidates preparing for the 16–26 December 2026 Comprehensive Examinations, the Hyderabad Campus Academic Repository has compiled the Last 5 Years (2021–2025) Combined Question Papers.',
-      'Each 70-mark blueprint highlights high-frequency topics that appeared across 4 or 5 consecutive examination cycles alongside handwritten revision notebooks in the Student Portal.'
+      'BITS Pilani, Hyderabad Campus has issued an academic update announcing the conduct of First Semester 2026–27 Comprehensive Examinations for M.Tech programmes in Civil Engineering, Mechanical Engineering, Computer Science & Engineering, and Artificial Intelligence & Machine Learning.',
+      'As per the schedule notified by the Hyderabad Campus Academic Division, the comprehensive examinations will be held from 16 December 2026 to 26 December 2026 (with scheduled papers on 16 Dec, 19 Dec, 22 Dec, and 26 Dec 2026) during the 06:00 PM – 09:00 PM IST slot.',
+      'To accommodate all registered postgraduate cohorts, examinations for these four M.Tech disciplines will be conducted across both Offline and Online examination modes under standard institutional guidelines of BITS Pilani, Hyderabad Campus.',
+      'Department heads and programme coordinators across Civil Engineering, Mechanical Engineering, Computer Science, and AI & Machine Learning have circulated discipline-specific instructions and seating details to enrolled students.'
     ]
   },
   {
@@ -108,31 +54,13 @@ export const bitsNewsItems = [
     department: 'Mechanical Engineering',
     category: 'Research',
     image: 'https://www.bits-pilani.ac.in/wp-content/uploads/News-in-BITS-Hyderabad-4.png',
-    badgeText: 'HYDERABAD • MECHANICAL',
-    title: 'Smart Automation (3 Day Hands-on Workshop) at BITS Pilani, Hyderabad Campus',
+    title: 'Smart Automation (3 Day Hands-on Workshop)',
     excerpt:
-      'Department of Mechanical Engineering, Hyderabad Campus hosted an intensive 3-day hands-on workshop on Industrial PLC Robotics, Edge Telemetry, and Smart Manufacturing.',
-    circularNo: 'BITS/HYD/MECH/WKSP-2026-08',
+      'Department of Mechanical Engineering at BITS Pilani, Hyderabad Campus conducted a 3-day hands-on workshop on industrial automation, robotics integration, and cyber-physical manufacturing.',
+    circularNo: 'BITS/HYD/MECH/2026-08',
     fullBody: [
-      'The Department of Mechanical Engineering at BITS Pilani, Hyderabad Campus successfully conducted a 3-day hands-on workshop on Smart Automation and Cyber-Physical Systems for M.Tech Mechanical, Civil, and CS researchers.',
-      'Sessions covered PLC ladder logic, digital twin calibration, and ML-driven predictive maintenance ahead of the December comprehensive examination term.'
-    ]
-  },
-  {
-    id: 'hyd-class-test-topper-dec2026',
-    date: 'December 4, 2026',
-    campus: 'Hyderabad',
-    department: 'Artificial Intelligence & Machine Learning',
-    category: 'Students',
-    image: '',
-    badgeText: 'ASSESSMENT RESULT • OUT OF 30',
-    title: 'Class Test Evaluation (/30) & Solved Higher Algebra Archive Declared — Hyderabad M.Tech AI/ML Cohort',
-    excerpt:
-      'Detailed subject-wise evaluation out of 30 and worked higher-algebra problem solutions published openly for the Hyderabad Campus cohort.',
-    circularNo: 'BITS/HYD/AIML/CT-2026-04',
-    fullBody: [
-      'Class Test evaluations (Maximum 30 Marks per paper) across BITS F112, BITS F111, BITS F113, and BITS F114 have been published on the Open Test Portal alongside complete step-by-step Algebra solutions.',
-      'Rohan Kumar Chaudhry (2026ML005831) secured Rank #1 with 29/30 ahead of the 16–26 December Final Examinations.'
+      'The Department of Mechanical Engineering, BITS Pilani Hyderabad Campus hosted an intensive 3-day hands-on workshop on Smart Automation bringing together faculty researchers, industry practitioners, and postgraduate scholars.',
+      'Participants worked with PLC control loops, sensor telemetry pipelines, and digital twin modeling across modern laboratory testbeds.'
     ]
   },
   {
@@ -142,13 +70,12 @@ export const bitsNewsItems = [
     department: 'Civil Engineering',
     category: 'Admissions',
     image: 'https://www.bits-pilani.ac.in/wp-content/uploads/crop-architect-opening-blueprint.jpg',
-    badgeText: 'PILANI • CIVIL ENGINEERING',
-    title: 'Exciting Fully Funded Ph.D. Opportunity & Call for Papers — Sustainable Civil Infrastructure (GSIA 2027)',
+    title: 'Exciting Fully Funded Ph.D. Opportunity & Call for Papers (GSIA 2027)',
     excerpt:
-      'Department of Civil Engineering invites doctoral fellowship applications and conference submissions for Global Sustainable Infrastructure & Analytics 2027.',
-    circularNo: 'BITS/PIL/CIVIL/PHD-2027-02',
+      'Department of Civil Engineering invites doctoral fellowship applications and research papers focusing on sustainable civil infrastructure and structural resilience.',
+    circularNo: 'BITS/PIL/CIVIL/2026-02',
     fullBody: [
-      'The Department of Civil Engineering at BITS Pilani invites motivated M.E./M.Tech Civil candidates for fully funded Ph.D. fellowships in structural health monitoring, sustainable concrete materials, and smart water resource systems.'
+      'The Department of Civil Engineering at BITS Pilani invites motivated M.E./M.Tech Civil candidates for fully funded Ph.D. fellowships in structural health monitoring, sustainable concrete materials, and smart water resource engineering.'
     ]
   },
   {
@@ -158,13 +85,12 @@ export const bitsNewsItems = [
     department: 'Chemistry',
     category: 'Research',
     image: '',
-    badgeText: 'PILANI • CHEMISTRY RESEARCH',
-    title: 'Department of Chemistry Faculty Member – Prof. Pritam Kumar Jana Undertakes Research on Lithium-Ion Intercalation in Silicon-Based Anodes',
+    title:
+      'Department of Chemistry Faculty Member – Prof. Pritam Kumar Jana Undertakes Research on Lithium-Ion Intercalation in Silicon-Based Anodes for Enhanced Energy Storage',
     excerpt:
-      'Breakthrough molecular dynamics investigation into silicon-anode capacity retention for next-generation high-density Li-Ion energy storage systems.',
-    circularNo: 'BITS/PIL/CHEM/RES-2026-11',
+      'Molecular simulation study investigates capacity retention and mechanical stability in high-density nanostructured silicon battery anodes.',
     fullBody: [
-      'Prof. Pritam Kumar Jana from the Department of Chemistry published new computational modeling findings explaining stress dissipation during lithium-ion intercalation in nanostructured silicon anodes.'
+      'Prof. Pritam Kumar Jana from the Department of Chemistry published new computational modeling findings explaining stress dissipation during lithium-ion intercalation in nanostructured silicon anodes for next-generation batteries.'
     ]
   },
   {
@@ -174,13 +100,12 @@ export const bitsNewsItems = [
     department: 'Chemistry',
     category: 'Research',
     image: '',
-    badgeText: 'PILANI • MATERIALS SCIENCE',
-    title: 'Department of Chemistry Undertakes Research on ALD/PVD Nanolaminate Thin Films for Atomic Oxygen-Resistant Low-Drag Coatings',
+    title:
+      'Department of Chemistry Faculty Member – Prof. Pritam Kumar Jana Undertakes Research on ALD/PVD Nanolaminate Thin Films for Atomic Oxygen-Resistant, Low-Drag Coatings',
     excerpt:
-      'Collaborative aerospace surface-engineering project demonstrates ultra-durable nanolaminate protective layers for low-Earth orbit satellites.',
-    circularNo: 'BITS/PIL/CHEM/RES-2026-12',
+      'Collaborative surface-engineering project demonstrates ultra-durable protective nanolaminate films for orbital aerospace platforms.',
     fullBody: [
-      'Researchers demonstrated hybrid Atomic Layer Deposition (ALD) and Physical Vapor Deposition (PVD) nanolaminate films providing resilience against atomic oxygen erosion in LEO orbital altitudes.'
+      'Researchers demonstrated hybrid Atomic Layer Deposition (ALD) and Physical Vapor Deposition (PVD) nanolaminate films providing enhanced resilience against atomic oxygen erosion at low-Earth orbit altitudes.'
     ]
   },
   {
@@ -190,13 +115,27 @@ export const bitsNewsItems = [
     department: 'Chemistry',
     category: 'Faculty',
     image: '',
-    badgeText: 'PILANI • MEDICINAL CHEMISTRY',
-    title: 'Department of Chemistry – Prof. Rajeev Sakhuja Undertakes Research on Novel Anticancer Agents Based on Modified Bile Acids',
+    title:
+      'Department of Chemistry Faculty Member – Prof. Rajeev Sakhuja Undertakes Research on Novel Anticancer Agents Based on Modified Bile Acids',
     excerpt:
-      'Targeted triazole-linked bile acid derivatives exhibit selective cytotoxicity across screened oncogenic cell lines with minimal off-target toxicity.',
-    circularNo: 'BITS/PIL/CHEM/FAC-2026-07',
+      'Targeted triazole-linked bile acid derivatives exhibit selective biological activity in screened cell-line studies.',
     fullBody: [
-      'Prof. Rajeev Sakhuja and collaborators synthesized functionalized bile-acid glycoconjugates showing promising therapeutic selectivity indices in preclinical assays.'
+      'Prof. Rajeev Sakhuja and collaborators synthesized functionalized bile-acid glycoconjugates demonstrating promising selectivity profiles across therapeutic assay screens.'
+    ]
+  },
+  {
+    id: 'pilani-chem-amino-acids-2026',
+    date: 'November 22, 2026',
+    campus: 'Pilani',
+    department: 'Chemistry',
+    category: 'Faculty',
+    image: '',
+    title:
+      'Department of Chemistry Faculty Member – Prof. Rajeev Sakhuja Undertakes Research on Transition Metal-Catalyzed Synthesis of Unnatural Amino Acids',
+    excerpt:
+      'New catalytic C-H activation pathway enables stereoselective synthesis of peptide-building blocks under mild reaction conditions.',
+    fullBody: [
+      'The research team reported a palladium-catalyzed regioselective functionalization protocol for preparing non-natural amino acid scaffolds relevant to medicinal chemistry.'
     ]
   },
   {
@@ -206,29 +145,25 @@ export const bitsNewsItems = [
     department: 'Computer Science',
     category: 'Research',
     image: '',
-    badgeText: 'K K BIRLA GOA • CS & IS',
-    title: 'K K Birla Goa Campus Launches Distributed Edge-AI & Privacy-Preserving Federated Learning Testbed for Postgraduate Cohorts',
+    title: 'K K Birla Goa Campus Launches Distributed Edge-AI & Cloud Systems Research Cluster',
     excerpt:
-      'New GPU cluster and federated telemetry lab supports M.Tech Computer Science and AI/ML thesis research across all four Indian campuses.',
-    circularNo: 'BITS/GOA/CSIS/LAB-2026-09',
+      'New high-performance compute testbed strengthens postgraduate and doctoral research across Computer Science and AI systems.',
     fullBody: [
-      'The Department of Computer Science & Information Systems at K K Birla Goa Campus commissioned a 64-GPU edge cluster interconnected with Hyderabad and Pilani research nodes.'
+      'The Department of Computer Science & Information Systems at K K Birla Goa Campus commissioned an upgraded GPU compute cluster supporting cross-campus academic research across Goa, Pilani, and Hyderabad.'
     ]
   },
   {
-    id: 'hyd-mst2-topper-results-nov2026',
+    id: 'hyd-civil-mech-lab-audit-2026',
     date: 'November 12, 2026',
     campus: 'Hyderabad',
-    department: 'Artificial Intelligence & Machine Learning',
-    category: 'Examinations',
+    department: 'Civil Engineering',
+    category: 'Campus',
     image: '',
-    badgeText: 'HYDERABAD • MST-1 & MST-2',
-    title: 'M.Tech AI & ML Mid-Semester Test (MST-1 & MST-2) Consolidated Grade Cards & Institutional Ranking Declared',
+    title: 'Hyderabad Campus Computational Mechanics & Structural Engineering Labs Modernized',
     excerpt:
-      'Official stamped scorecards and subject-wise cohort standings released ahead of the December Comprehensive Examinations (16–26 Dec 2026).',
-    circularNo: 'BITS/HYD/EXAM/MST-2026-02',
+      'Upgraded finite-element simulation suites and digital structural testing rigs deployed for M.Tech Civil and Mechanical researchers.',
     fullBody: [
-      'Mid-Semester Test (MST-1 and MST-2) consolidated results for M.Tech cohorts at Hyderabad Campus are live on the Student Portal with downloadable official stamped grade cards.'
+      'The Departments of Civil Engineering and Mechanical Engineering at BITS Pilani, Hyderabad Campus inaugurated modernized CAD, CFD, and finite-element laboratories supporting postgraduate coursework and dissertation research.'
     ]
   },
   {
@@ -238,29 +173,25 @@ export const bitsNewsItems = [
     department: 'Electrical & Electronics',
     category: 'Campus',
     image: '',
-    badgeText: 'DUBAI CAMPUS • SYMPOSIUM',
     title: 'BITS Pilani Dubai Campus Concludes International Symposium on Autonomous Microgrids & Smart Sensing',
     excerpt:
-      'Industry engineers and M.E./M.Tech delegates across Dubai, Pilani, and Hyderabad presented 42 peer-reviewed technical papers.',
-    circularNo: 'BITS/DXB/EEE/SYMP-2026-05',
+      'Industry engineers and academic delegates presented 42 peer-reviewed technical papers across energy systems and intelligent control.',
     fullBody: [
-      'BITS Pilani Dubai Campus hosted delegates from Middle East energy utilities and partner universities for the annual Autonomous Microgrids & Smart Sensing Symposium.'
+      'BITS Pilani Dubai Campus hosted international researchers and utility specialists for technical keynotes and panel sessions on autonomous microgrids and embedded sensing.'
     ]
   },
   {
-    id: 'hyd-civil-mech-lab-audit-2026',
+    id: 'hyd-aiml-colloquium-2026',
     date: 'October 28, 2026',
     campus: 'Hyderabad',
-    department: 'Civil Engineering',
-    category: 'Campus',
+    department: 'Artificial Intelligence & Machine Learning',
+    category: 'Students',
     image: '',
-    badgeText: 'HYDERABAD • CIVIL & MECH',
-    title: 'Hyderabad Campus Computational Mechanics & Structural Finite Element Labs Upgraded for M.Tech Practicals',
+    title: 'Hyderabad Campus Hosts Autumn Colloquium on Applied AI, Optimization & Industrial Reliability',
     excerpt:
-      'High-performance Ansys, Abaqus, and Python FEM simulation workstations deployed for M.Tech Civil and M.Tech Mechanical cohorts.',
-    circularNo: 'BITS/HYD/CE-ME/INFRA-2026-14',
+      'Postgraduate M.Tech and Ph.D. scholars exchanged research methods in physics-informed models, statistical reliability, and scalable ML.',
     fullBody: [
-      'Both Civil Engineering and Mechanical Engineering postgraduate laboratories at Hyderabad Campus received upgraded CAD/FEM simulation suites ahead of the Semester 1 practical evaluations.'
+      'Faculty and postgraduate scholars at BITS Pilani, Hyderabad Campus participated in the annual technical colloquium featuring research talks across statistical learning, optimization, and engineering AI.'
     ]
   },
   {
@@ -270,13 +201,11 @@ export const bitsNewsItems = [
     department: 'Computer Science',
     category: 'Alumni',
     image: '',
-    badgeText: 'PILANI • ALUMNI & PLACEMENTS',
-    title: 'BITS Pilani Ranked #1 Across Key Engineering Benchmarks; M.Tech Placement & Corporate WILP Collaborations Expand',
+    title: 'BITS Pilani Ranked #1 in Key Academic Surveys Across Engineering Disciplines',
     excerpt:
-      'Leading R&D centers expand partnerships across M.Tech CS, AI & ML, Mechanical, and Civil postgraduate streams.',
-    circularNo: 'BITS/UNIV/INST/RNK-2026-09',
+      'Institute recognized nationwide for academic innovation, research output, and alumni leadership across technology and core engineering sectors.',
     fullBody: [
-      'BITS Pilani maintained top institutional rankings across all engineering tracks with expanded research fellowships across Civil, Mechanical, Computer Science, and AI & ML.'
+      'BITS Pilani maintained top national rankings across engineering disciplines, strengthening collaborations across Civil, Mechanical, Computer Science, and AI & Machine Learning.'
     ]
   }
 ];

@@ -1,17 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import {
-  FaArrowRight,
-  FaCalendarAlt,
-  FaClock,
-  FaLaptopCode,
-  FaUniversity,
-  FaTimes,
-  FaFileAlt,
-  FaCheckCircle,
-  FaBookOpen,
-  FaRedo
-} from 'react-icons/fa';
+import { FaArrowRight, FaTimes, FaRedo } from 'react-icons/fa';
 import {
   bitsNewsItems,
   newsCampuses,
@@ -24,7 +13,7 @@ const PAGE_SIZE = 9;
 export default function News() {
   const [searchParams, setSearchParams] = useSearchParams();
   const initialQuery = searchParams.get('q') || '';
-  // Pending dropdown values + Applied values on GO button (exact match to bits-pilani.ac.in/news/)
+
   const [draftCampus, setDraftCampus] = useState('');
   const [draftDept, setDraftDept] = useState('');
   const [draftCategory, setDraftCategory] = useState('');
@@ -99,12 +88,12 @@ export default function News() {
 
   return (
     <div style={{ backgroundColor: '#ffffff', minHeight: '80vh' }}>
-      {/* 1. Official Top Hero Banner (Matches bits-pilani.ac.in/news/) */}
+      {/* 1. Official Top Hero Banner (.top-banner matching bits-pilani.ac.in/news/) */}
       <div className="top-banner">
         <div className="top_banner_bg">
           <img
             src="https://www.bits-pilani.ac.in/wp-content/uploads/news-2.jpg"
-            alt="BITS Pilani Official News Banner"
+            alt="BITS Pilani News"
           />
         </div>
         <div className="top-banner_hdg">
@@ -123,7 +112,7 @@ export default function News() {
                 className="filter-field"
                 value={draftCampus}
                 onChange={(e) => setDraftCampus(e.target.value)}
-                aria-label="Filter News by Campus"
+                aria-label="Campus"
               >
                 {newsCampuses.map((c) => (
                   <option key={c.label} value={c.value}>
@@ -138,7 +127,7 @@ export default function News() {
                 className="filter-field"
                 value={draftDept}
                 onChange={(e) => setDraftDept(e.target.value)}
-                aria-label="Filter News by Department"
+                aria-label="All Departments"
               >
                 {newsDepartments.map((d) => (
                   <option key={d.label} value={d.value}>
@@ -153,7 +142,7 @@ export default function News() {
                 className="filter-field"
                 value={draftCategory}
                 onChange={(e) => setDraftCategory(e.target.value)}
-                aria-label="Filter News by Category"
+                aria-label="Category"
               >
                 {newsCategories.map((cat) => (
                   <option key={cat.label} value={cat.value}>
@@ -198,52 +187,13 @@ export default function News() {
         </div>
       </section>
 
-      {/* 3. Results Count Strip + Official Featured Hyderabad M.Tech Exam Banner */}
+      {/* 3. Results Count Bar & News Grid */}
       <div id="news-filters">
         <div className="container">
           <div className="filter-results-row">
             <div className="filter-results">
               RESULTS {startCount}–{endCount} OF {filteredItems.length}
-            </div>
-            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-              <button
-                type="button"
-                onClick={() => {
-                  setDraftCampus('Hyderabad');
-                  setDraftDept('');
-                  setDraftCategory('Examinations');
-                  setAppliedFilters({ campus: 'Hyderabad', department: '', category: 'Examinations' });
-                  setCurrentPage(1);
-                }}
-                style={{
-                  background: '#eff6ff',
-                  border: '1px solid #93c5fd',
-                  color: '#1d4ed8',
-                  padding: '6px 14px',
-                  borderRadius: '100px',
-                  fontSize: '12px',
-                  fontWeight: '700',
-                  cursor: 'pointer'
-                }}
-              >
-                📍 Hyderabad Exam Updates (16–26 Dec 2026)
-              </button>
-              <Link
-                to="/exam-portal"
-                style={{
-                  background: '#211d70',
-                  color: '#ffffff',
-                  padding: '6px 14px',
-                  borderRadius: '100px',
-                  fontSize: '12px',
-                  fontWeight: '700',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px'
-                }}
-              >
-                <FaLaptopCode /> Proctored Exam Portal (70M) →
-              </Link>
+              {textQuery ? ` • SEARCH: "${textQuery.toUpperCase()}"` : ''}
             </div>
           </div>
         </div>
@@ -261,9 +211,9 @@ export default function News() {
                 margin: '20px 0 40px'
               }}
             >
-              <h3 style={{ color: '#211d70', marginBottom: '8px' }}>No matching news updates found</h3>
+              <h3 style={{ color: '#211d70', marginBottom: '8px' }}>No matching news found</h3>
               <p style={{ color: '#64748b', fontSize: '14px', marginBottom: '16px' }}>
-                Try clearing one or more filters to view all BITS Pilani Hyderabad & Pilani notices.
+                Try clearing your filters to view all BITS Pilani news updates.
               </p>
               <button type="button" className="filter-btn-red" onClick={handleResetFilters}>
                 Show All News
@@ -277,9 +227,6 @@ export default function News() {
                     key={item.id}
                     className="news-box"
                     onClick={() => setActiveArticle(item)}
-                    style={{
-                      borderTop: item.featured ? '4px solid #ed1c24' : '1px solid #eceef2'
-                    }}
                   >
                     <div className="news-box-thumb">
                       {item.image && !brokenImages[item.id] ? (
@@ -299,49 +246,16 @@ export default function News() {
                             alignItems: 'center',
                             padding: '24px',
                             textAlign: 'center',
-                            background:
-                              item.campus === 'Hyderabad'
-                                ? 'linear-gradient(135deg, #13162f 0%, #211d70 60%, #b91c1c 100%)'
-                                : 'linear-gradient(135deg, #0b1a30 0%, #211d70 100%)',
+                            background: 'linear-gradient(135deg, #13162f 0%, #211d70 100%)',
                             color: '#ffffff'
                           }}
                         >
                           <img
                             src="https://www.bits-pilani.ac.in/wp-content/uploads/bits-pillani-white-2.webp"
                             alt="BITS Pilani"
-                            style={{ height: '38px', width: 'auto', marginBottom: '12px', opacity: 0.92 }}
+                            style={{ height: '38px', width: 'auto', opacity: 0.92 }}
                           />
-                          <span
-                            style={{
-                              fontSize: '11px',
-                              fontWeight: '700',
-                              letterSpacing: '1.2px',
-                              color: '#fcb900',
-                              textTransform: 'uppercase'
-                            }}
-                          >
-                            {item.badgeText || `${item.campus} • ${item.category}`}
-                          </span>
                         </div>
-                      )}
-                      {item.featured && (
-                        <span
-                          style={{
-                            position: 'absolute',
-                            top: '12px',
-                            left: '12px',
-                            backgroundColor: '#ed1c24',
-                            color: '#ffffff',
-                            fontSize: '10px',
-                            fontWeight: '800',
-                            padding: '4px 10px',
-                            borderRadius: '2px',
-                            letterSpacing: '0.6px',
-                            textTransform: 'uppercase'
-                          }}
-                        >
-                          OFFICIAL EXAM CIRCULAR • HYDERABAD
-                        </span>
                       )}
                     </div>
 
@@ -358,39 +272,6 @@ export default function News() {
 
                       <h5>{item.title}</h5>
                       <p>{item.excerpt}</p>
-
-                      {item.scheduleTable && (
-                        <div
-                          style={{
-                            marginTop: '12px',
-                            padding: '10px 12px',
-                            backgroundColor: '#fef2f2',
-                            borderLeft: '3px solid #ed1c24',
-                            fontSize: '12px',
-                            color: '#7f1d1d',
-                            fontWeight: '600'
-                          }}
-                        >
-                          📅 Dates: 16, 19, 22 & 26 Dec 2026 (06:00 PM – 09:00 PM IST) • Mode: Offline &amp; Online (70M)
-                        </div>
-                      )}
-
-                      <div
-                        style={{
-                          marginTop: '14px',
-                          paddingTop: '10px',
-                          borderTop: '1px solid #f3f4f6',
-                          display: 'flex',
-                          justifyContent: 'space-between',
-                          alignItems: 'center',
-                          fontSize: '12px',
-                          fontWeight: '700',
-                          color: '#ed1c24'
-                        }}
-                      >
-                        <span>{item.circularNo || item.category}</span>
-                        <span>Read Official Notice →</span>
-                      </div>
                     </div>
                   </article>
                 ))}
@@ -438,14 +319,16 @@ export default function News() {
           <Link to="/admissions">Admission</Link>
         </div>
         <div className="navfooter_link b_r">
-          <Link to="/exam-portal">Exam Portal</Link>
+          <Link to="/news">News</Link>
         </div>
         <div className="navfooter_link b_y">
-          <Link to="/question-papers">5-Yr Papers</Link>
+          <a href="https://www.bits-pilani.ac.in/alumni/" target="_blank" rel="noopener noreferrer">
+            Alumni
+          </a>
         </div>
       </div>
 
-      {/* 7. Official Circular / News Article Reader Modal */}
+      {/* 7. Clean News Article Reader Modal (Strictly News Only) */}
       {activeArticle && (
         <div
           onClick={() => setActiveArticle(null)}
@@ -464,16 +347,15 @@ export default function News() {
             onClick={(e) => e.stopPropagation()}
             style={{
               backgroundColor: '#ffffff',
-              maxWidth: '860px',
+              maxWidth: '780px',
               width: '100%',
               maxHeight: '90vh',
               overflowY: 'auto',
-              borderRadius: '6px',
+              borderRadius: '4px',
               boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.35)',
               borderTop: '5px solid #211d70'
             }}
           >
-            {/* Modal Top Header */}
             <div
               style={{
                 padding: '20px 24px',
@@ -496,23 +378,9 @@ export default function News() {
                   <span className="yellow-tag">
                     <span>{activeArticle.department}</span>
                   </span>
-                  {activeArticle.circularNo && (
-                    <span
-                      style={{
-                        backgroundColor: '#f1f5f9',
-                        color: '#334155',
-                        padding: '4px 12px',
-                        borderRadius: '100px',
-                        fontSize: '10px',
-                        fontWeight: '700'
-                      }}
-                    >
-                      Ref: {activeArticle.circularNo}
-                    </span>
-                  )}
                 </div>
                 <span className="date-news" style={{ marginBottom: '4px' }}>
-                  Published: {activeArticle.date}
+                  {activeArticle.date}
                 </span>
                 <h2 style={{ fontSize: '20px', color: '#0e0e0e', fontWeight: '700', margin: 0, lineHeight: 1.35 }}>
                   {activeArticle.title}
@@ -540,121 +408,20 @@ export default function News() {
               </button>
             </div>
 
-            {/* Modal Body */}
-            <div style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '18px' }}>
+            <div style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+              {activeArticle.image && !brokenImages[activeArticle.id] && (
+                <img
+                  src={activeArticle.image}
+                  alt={activeArticle.title}
+                  style={{ width: '100%', maxHeight: '300px', objectFit: 'cover', borderRadius: '4px' }}
+                />
+              )}
+
               {activeArticle.fullBody.map((para, pIdx) => (
-                <p key={pIdx} style={{ fontSize: '14.5px', lineHeight: 1.75, color: '#334155', margin: 0 }}>
+                <p key={pIdx} style={{ fontSize: '15px', lineHeight: 1.8, color: '#334155', margin: 0 }}>
                   {para}
                 </p>
               ))}
-
-              {/* Programmes Covered List for Hyderabad M.Tech Circular */}
-              {activeArticle.programmesCovered && (
-                <div
-                  style={{
-                    backgroundColor: '#eff6ff',
-                    border: '1px solid #bfdbfe',
-                    borderRadius: '6px',
-                    padding: '16px 20px'
-                  }}
-                >
-                  <h4 style={{ fontSize: '14px', color: '#1e3a8a', fontWeight: '700', margin: '0 0 10px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <FaUniversity /> M.Tech Programmes Covered (Offline &amp; Online Mode — Hyderabad Campus):
-                  </h4>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '8px' }}>
-                    {activeArticle.programmesCovered.map((prog, idx) => (
-                      <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: '#1e293b', fontWeight: '600' }}>
-                        <FaCheckCircle style={{ color: '#16a34a', flexShrink: 0 }} />
-                        <span>{prog}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Exact Date Schedule Table */}
-              {activeArticle.scheduleTable && (
-                <div style={{ overflowX: 'auto' }}>
-                  <h4 style={{ fontSize: '14px', color: '#0f172a', fontWeight: '700', margin: '0 0 10px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <FaCalendarAlt style={{ color: '#ed1c24' }} /> Confirmed Examination Dates (Same Dates Across Offline Hall &amp; Online Portal)
-                  </h4>
-                  <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
-                    <thead>
-                      <tr style={{ backgroundColor: '#211d70', color: '#ffffff', textAlign: 'left' }}>
-                        <th style={{ padding: '10px 12px' }}>Exam Date</th>
-                        <th style={{ padding: '10px 12px' }}>Time Window (IST)</th>
-                        <th style={{ padding: '10px 12px' }}>Subject / Paper</th>
-                        <th style={{ padding: '10px 12px' }}>Max Marks</th>
-                        <th style={{ padding: '10px 12px' }}>Conduct Mode / Hall</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {activeArticle.scheduleTable.map((row, rIdx) => (
-                        <tr key={rIdx} style={{ borderBottom: '1px solid #e5e7eb', backgroundColor: rIdx % 2 === 0 ? '#ffffff' : '#f8fafc' }}>
-                          <td style={{ padding: '10px 12px', fontWeight: '700', color: '#b91c1c' }}>{row.date}</td>
-                          <td style={{ padding: '10px 12px', fontWeight: '600' }}><FaClock style={{ marginRight: '4px', color: '#0284c7' }} /> {row.time}</td>
-                          <td style={{ padding: '10px 12px', fontWeight: '600', color: '#1e293b' }}>{row.paper}</td>
-                          <td style={{ padding: '10px 12px', fontWeight: '700' }}>{row.marks}</td>
-                          <td style={{ padding: '10px 12px', color: '#475569' }}>{row.venue}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
-
-              {/* Quick Portal Action Links */}
-              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', borderTop: '1px solid #e5e7eb', paddingTop: '16px' }}>
-                <Link
-                  to="/exam-portal"
-                  style={{
-                    backgroundColor: '#211d70',
-                    color: '#ffffff',
-                    padding: '9px 16px',
-                    borderRadius: '4px',
-                    fontWeight: '700',
-                    fontSize: '13px',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '6px'
-                  }}
-                >
-                  <FaLaptopCode /> Open 70M Online Exam Portal
-                </Link>
-                <Link
-                  to="/question-papers"
-                  style={{
-                    backgroundColor: '#ed1c24',
-                    color: '#ffffff',
-                    padding: '9px 16px',
-                    borderRadius: '4px',
-                    fontWeight: '700',
-                    fontSize: '13px',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '6px'
-                  }}
-                >
-                  <FaFileAlt /> Last 5-Year Combined Question Papers
-                </Link>
-                <Link
-                  to="/studentdashboard"
-                  style={{
-                    backgroundColor: '#f1f5f9',
-                    color: '#1e293b',
-                    padding: '9px 16px',
-                    borderRadius: '4px',
-                    fontWeight: '700',
-                    fontSize: '13px',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                    border: '1px solid #cbd5e1'
-                  }}
-                >
-                  <FaBookOpen /> Student Portal &amp; Handwritten Notes
-                </Link>
-              </div>
             </div>
           </div>
         </div>
