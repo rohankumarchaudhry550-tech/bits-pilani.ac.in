@@ -24,19 +24,19 @@ export default function Footer() {
               <Link to="/academics">Integrated First Degree</Link>
               <Link to="/academics">Higher Degree</Link>
               <Link to="/academics">Doctoral Programmes</Link>
-              <a href="https://bits-pilani-wilp.ac.in/" target="_blank" rel="noopener noreferrer">WILP (Work Professional)</a>
-              <a href="https://www.bitsadmission.com/" target="_blank" rel="noopener noreferrer">BITSAT admissions</a>
+              <Link to="/wilp">WILP (Work Professional)</Link>
+              <Link to="/bitsat">BITSAT Admissions</Link>
             </div>
           </div>
 
           <div className="footer_col">
             <h3>Resources</h3>
             <div className="footer_links">
-              <Link to="/research">Research & Publications</Link>
-              <a href="https://www.bits-pilani.ac.in/placements/" target="_blank" rel="noopener noreferrer">Placements</a>
+              <Link to="/research">Research &amp; Publications</Link>
+              <Link to="/placements">Placements</Link>
               <Link to="/departments">Departments Directory</Link>
-              <a href="https://www.bits-pilani.ac.in/careers/" target="_blank" rel="noopener noreferrer">Careers @ BITS</a>
-              <a href="https://www.bits-pilani.ac.in/contact-us/" target="_blank" rel="noopener noreferrer">Contact Us</a>
+              <Link to="/careers">Careers @ BITS</Link>
+              <Link to="/contact-us">Contact Us</Link>
             </div>
           </div>
 

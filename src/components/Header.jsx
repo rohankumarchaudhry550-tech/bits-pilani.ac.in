@@ -1,43 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { FaSearch, FaCaretDown, FaUser, FaTimes } from 'react-icons/fa';
+import { FaSearch, FaCaretDown } from 'react-icons/fa';
 import DropdownMenu from './DropdownMenu';
 
 export default function Header() {
   const navigate = useNavigate();
   const [activeMenu, setActiveMenu] = useState(null);
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [studentName, setStudentName] = useState('');
   const [searchVal, setSearchVal] = useState('');
   const [campusMenuOpen, setCampusMenuOpen] = useState(false);
   const [exploreOpen, setExploreOpen] = useState(false);
-
-  const checkAuth = () => {
-    const logged = localStorage.getItem('studentLoggedIn') === 'true';
-    setIsLoggedIn(logged);
-    if (logged) {
-      setStudentName(localStorage.getItem('studentName') || 'Student');
-    } else {
-      setStudentName('');
-    }
-  };
-
-  useEffect(() => {
-    checkAuth();
-    window.addEventListener('storage', checkAuth);
-    return () => window.removeEventListener('storage', checkAuth);
-  }, []);
-
-  const handleLogout = () => {
-    localStorage.removeItem('studentLoggedIn');
-    localStorage.removeItem('studentEmail');
-    localStorage.removeItem('studentName');
-    localStorage.removeItem('studentRoll');
-    localStorage.removeItem('corporatePartner');
-    setIsLoggedIn(false);
-    setStudentName('');
-    navigate('/studentlogin');
-  };
 
   const mainNavItems = [
     { label: 'HOME', path: '/' },
@@ -47,23 +18,23 @@ export default function Header() {
     { label: 'DEPARTMENT', id: 'department' },
     { label: 'FACULTY', id: 'faculty' },
     { label: 'STUDENTS', id: 'students' },
-    { label: 'ALUMNI', path: '/alumni', ext: 'https://www.bits-pilani.ac.in/alumni/' }
+    { label: 'ALUMNI', path: '/alumni' }
   ];
 
   return (
     <header className={exploreOpen ? 'menu_open09' : ''}>
-      {/* 1. Top Bar */}
+      {/* 1. Top Bar (All Internal Same-Tab Routes) */}
       <div className="h-links_row">
         <div className="container">
           <div className="top_nav">
-            <a href="https://www.bits-pilani.ac.in/about/bits-foundation/" target="_blank" rel="noopener noreferrer">ABOUT</a>
-            <a href="https://bits-pilani-wilp.ac.in/" target="_blank" rel="noopener noreferrer">WILP</a>
-            <a href="https://www.bits-pilani.ac.in/placements/" target="_blank" rel="noopener noreferrer">PLACEMENTS</a>
-            <a href="https://admissions.bits-pilani.ac.in/" target="_blank" rel="noopener noreferrer" className="top_nav_bitsat">BITSAT</a>
-            <a href="https://www.bits-pilani.ac.in/practice-school/" target="_blank" rel="noopener noreferrer">PRACTICE SCHOOL</a>
-            <a href="https://www.bits-pilani.ac.in/careers/" target="_blank" rel="noopener noreferrer">CAREER</a>
-            <a href="https://www.bits-pilani.ac.in/ipcd-overview/" target="_blank" rel="noopener noreferrer">INTERNATIONALIZATION</a>
-            <a href="https://www.bits-pilani.ac.in/contact-us/" target="_blank" rel="noopener noreferrer" className="top_nav_contact">CONTACT</a>
+            <Link to="/about">ABOUT</Link>
+            <Link to="/wilp">WILP</Link>
+            <Link to="/placements">PLACEMENTS</Link>
+            <Link to="/bitsat" className="top_nav_bitsat">BITSAT</Link>
+            <Link to="/practice-school">PRACTICE SCHOOL</Link>
+            <Link to="/careers">CAREER</Link>
+            <Link to="/internationalization">INTERNATIONALIZATION</Link>
+            <Link to="/contact-us" className="top_nav_contact">CONTACT</Link>
           </div>
         </div>
       </div>
@@ -71,46 +42,46 @@ export default function Header() {
       {/* 2. Middle Row: Brand Logo, Select Campus, Search, Explore */}
       <div className="logo-row">
         <div className="container logo_row_container">
-          
-          {/* Logo on the left */}
           <div className="logo_info_box">
             <Link to="/">
-              <img 
-                src="https://www.bits-pilani.ac.in/wp-content/uploads/bits-pillani-2-1.webp" 
-                alt="BITS Pilani - Institute of Eminence Logo" 
+              <img
+                src="/bits-logo.webp"
+                onError={(e) => {
+                  e.currentTarget.src = 'https://www.bits-pilani.ac.in/wp-content/uploads/bits-pillani-2-1.webp';
+                }}
+                alt="BITS Pilani - Institute of Eminence Logo"
                 className="bits_colored_logo"
               />
             </Link>
           </div>
 
-          {/* Select Campus (Middle Pill button) */}
-          <div 
+          {/* Select Campus (Same-Tab Internal Campus Portals) */}
+          <div
             className="campus_dropdown_middle"
             onMouseEnter={() => setCampusMenuOpen(true)}
             onMouseLeave={() => setCampusMenuOpen(false)}
           >
-            <button className="select_campus_pill_btn">
+            <button className="select_campus_pill_btn" type="button">
               SELECT CAMPUS <FaCaretDown className="red_caret" />
             </button>
             {campusMenuOpen && (
-              <ul className="campus_menu_dropdown">
+              <ul className="campus_menu_dropdown" onClick={() => setCampusMenuOpen(false)}>
                 <li><Link to="/">University Home</Link></li>
-                <li><a href="https://www.bits-pilani.ac.in/pilani/" target="_blank" rel="noopener noreferrer">Pilani Campus</a></li>
-                <li><a href="https://www.bits-pilani.ac.in/goa/" target="_blank" rel="noopener noreferrer">K K Birla Goa Campus</a></li>
-                <li><a href="https://www.bits-pilani.ac.in/hyderabad/" target="_blank" rel="noopener noreferrer">Hyderabad Campus</a></li>
-                <li><a href="https://www.bits-pilani.ac.in/dubai/" target="_blank" rel="noopener noreferrer">Dubai Campus</a></li>
-                <li><a href="https://www.bitsom.edu.in/" target="_blank" rel="noopener noreferrer">BITSoM, Mumbai Campus</a></li>
+                <li><Link to="/campus/pilani">Pilani Campus</Link></li>
+                <li><Link to="/campus/goa">K K Birla Goa Campus</Link></li>
+                <li><Link to="/campus/hyderabad">Hyderabad Campus</Link></li>
+                <li><Link to="/campus/dubai">Dubai Campus</Link></li>
+                <li><Link to="/campus/mumbai">BITSoM, Mumbai Campus</Link></li>
               </ul>
             )}
           </div>
 
           {/* Search bar & Explore on the right */}
           <div className="header_right_wrapper">
-            {/* Search Pill Input */}
             <div className="search_pill_container">
-              <input 
-                type="text" 
-                placeholder="Search news, PYQs, courses..." 
+              <input
+                type="text"
+                placeholder="Search news, courses, campuses..."
                 value={searchVal}
                 onChange={(e) => setSearchVal(e.target.value)}
                 onKeyDown={(e) => {
@@ -125,9 +96,8 @@ export default function Header() {
               />
             </div>
 
-            {/* Hamburger Explore Menu (Toggles open/close state exactly like BITS) */}
-            <div 
-              className={`explore_hamburger_btn menu_btn sidemenu_btn ${exploreOpen ? 'click' : ''}`} 
+            <div
+              className={`explore_hamburger_btn menu_btn sidemenu_btn ${exploreOpen ? 'click' : ''}`}
               onClick={() => setExploreOpen(!exploreOpen)}
             >
               <div className="burger_lines menu_btn_click">
@@ -138,7 +108,6 @@ export default function Header() {
               <span className="explore_text">EXPLORE</span>
             </div>
           </div>
-
         </div>
       </div>
 
@@ -147,30 +116,22 @@ export default function Header() {
         <div className="container">
           <ul className="header_nav">
             {mainNavItems.map((item, idx) => (
-              <li 
-                key={idx} 
+              <li
+                key={idx}
                 className="header_nav_lk"
                 onMouseEnter={() => item.id && setActiveMenu(item.id)}
                 onMouseLeave={() => item.id && setActiveMenu(null)}
               >
                 {item.path ? (
-                  item.ext ? (
-                    <a className="nav_indg" href={item.ext} target="_blank" rel="noopener noreferrer">
-                      {item.label}
-                    </a>
-                  ) : (
-                    <Link className="nav_indg" to={item.path}>
-                      {item.label}
-                    </Link>
-                  )
-                ) : (
-                  <span className="nav_indg">
+                  <Link className="nav_indg" to={item.path}>
                     {item.label}
-                  </span>
+                  </Link>
+                ) : (
+                  <span className="nav_indg">{item.label}</span>
                 )}
 
                 {item.id && activeMenu === item.id && (
-                  <DropdownMenu menuId={item.id} />
+                  <DropdownMenu menuId={item.id} onSelect={() => setActiveMenu(null)} />
                 )}
               </li>
             ))}
@@ -178,113 +139,109 @@ export default function Header() {
         </div>
       </nav>
 
-      {/* 4. Orange Scholarship Announcement Bar */}
+      {/* 4. Orange Scholarship Announcement Bar (Same-Tab Internal Link) */}
       <div className="scholarship_announcement_bar">
         <div className="container">
-          <a
-            href="https://admissions.bits-pilani.ac.in/FD/scholarship.html?02122025"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            to="/bitsat"
             style={{ color: '#ffffff', textDecoration: 'none', fontWeight: '700' }}
           >
             New Scholarships BITSAT 2027
-          </a>
+          </Link>
         </div>
       </div>
 
-      {/* 5. Slide-down Explore Drawer (sidebar09 - Covers page, opens below header) */}
+      {/* 5. Slide-down Explore Drawer (All Same-Tab Internal Routes) */}
       <div className={`sidebar09 ${exploreOpen ? 'show' : ''}`}>
         <div className="sidebar09_row">
           <div className="container sidebar_container_flex">
-            
             {/* Left Column half */}
             <div className="sidebar09_col_sm">
               <div className="sidebar_inner_columns">
-                
                 {/* Campus Column */}
                 <div className="innav_col">
                   <div className="innav_hd">Campus</div>
-                  <div className="innav_l"><a href="https://www.bits-pilani.ac.in/pilani/" target="_blank" rel="noopener noreferrer">Pilani</a></div>
-                  <div className="innav_l"><a href="https://www.bits-pilani.ac.in/dubai/" target="_blank" rel="noopener noreferrer">Dubai</a></div>
-                  <div className="innav_l"><a href="https://www.bits-pilani.ac.in/goa/" target="_blank" rel="noopener noreferrer">K K Birla Goa</a></div>
-                  <div className="innav_l"><a href="https://www.bits-pilani.ac.in/hyderabad/" target="_blank" rel="noopener noreferrer">Hyderabad</a></div>
-                  <div className="innav_l"><a href="https://www.bitsom.edu.in/" target="_blank" rel="noopener noreferrer">BITSoM, Mumbai</a></div>
-                  <div className="innav_l"><a href="https://www.bitslawschool.edu.in/" target="_blank" rel="noopener noreferrer">BITSLAW, Mumbai</a></div>
-                  <div className="innav_l"><a href="https://www.bitsdesign.edu.in/" target="_blank" rel="noopener noreferrer">BITSDES, Mumbai</a></div>
+                  <div className="innav_l"><Link to="/campus/pilani" onClick={() => setExploreOpen(false)}>Pilani</Link></div>
+                  <div className="innav_l"><Link to="/campus/dubai" onClick={() => setExploreOpen(false)}>Dubai</Link></div>
+                  <div className="innav_l"><Link to="/campus/goa" onClick={() => setExploreOpen(false)}>K K Birla Goa</Link></div>
+                  <div className="innav_l"><Link to="/campus/hyderabad" onClick={() => setExploreOpen(false)}>Hyderabad</Link></div>
+                  <div className="innav_l"><Link to="/campus/mumbai" onClick={() => setExploreOpen(false)}>BITSoM, Mumbai</Link></div>
+                  <div className="innav_l"><Link to="/campus/mumbai" onClick={() => setExploreOpen(false)}>BITSLAW, Mumbai</Link></div>
+                  <div className="innav_l"><Link to="/campus/mumbai" onClick={() => setExploreOpen(false)}>BITSDES, Mumbai</Link></div>
                 </div>
 
                 {/* Links For Column */}
                 <div className="innav_col">
                   <div className="innav_hd">Links For</div>
-                  <div className="innav_l"><a href="https://www.bits-pilani.ac.in/bits-library/" target="_blank" rel="noopener noreferrer">BITS Library</a></div>
-                  <div className="innav_l"><a href="https://www.bits-pilani.ac.in/admissions/" target="_blank" rel="noopener noreferrer">Admissions</a></div>
-                  <div className="innav_l"><a href="https://www.bits-pilani.ac.in/faculty/" target="_blank" rel="noopener noreferrer">Faculty</a></div>
-                  <div className="innav_l"><a href="https://www.bits-pilani.ac.in/practice-school/" target="_blank" rel="noopener noreferrer">Practice School</a></div>
-                  <div className="innav_l"><a href="https://www.bits-pilani.ac.in/placements/" target="_blank" rel="noopener noreferrer">Placements</a></div>
-                  <div className="innav_l"><a href="https://www.bits-pilani.ac.in/student-arena/" target="_blank" rel="noopener noreferrer">Student Arena</a></div>
-                  <div className="innav_l"><a href="https://www.bits-pilani.ac.in/careers/" target="_blank" rel="noopener noreferrer">Career</a></div>
+                  <div className="innav_l"><Link to="/library" onClick={() => setExploreOpen(false)}>BITS Library</Link></div>
+                  <div className="innav_l"><Link to="/admissions" onClick={() => setExploreOpen(false)}>Admissions</Link></div>
+                  <div className="innav_l"><Link to="/faculty" onClick={() => setExploreOpen(false)}>Faculty</Link></div>
+                  <div className="innav_l"><Link to="/practice-school" onClick={() => setExploreOpen(false)}>Practice School</Link></div>
+                  <div className="innav_l"><Link to="/placements" onClick={() => setExploreOpen(false)}>Placements</Link></div>
+                  <div className="innav_l"><Link to="/student-arena" onClick={() => setExploreOpen(false)}>Student Arena</Link></div>
+                  <div className="innav_l"><Link to="/careers" onClick={() => setExploreOpen(false)}>Career</Link></div>
                   <div className="innav_l"><Link to="/news" onClick={() => setExploreOpen(false)}>News</Link></div>
-                  <div className="innav_l"><a href="https://www.bits-pilani.ac.in/alumni/" target="_blank" rel="noopener noreferrer">Alumni</a></div>
-                  <div className="innav_l"><a href="https://www.bits-pilani.ac.in/ipcd-overview/" target="_blank" rel="noopener noreferrer">Internationalization</a></div>
-                  <div className="innav_l"><a href="https://www.bits-pilani.ac.in/events/" target="_blank" rel="noopener noreferrer">Events</a></div>
-                  <div className="innav_l"><a href="https://www.bits-pilani.ac.in/mous/" target="_blank" rel="noopener noreferrer">MOUs</a></div>
-                  <div className="innav_l"><a href="https://www.bits-pilani.ac.in/current-students/" target="_blank" rel="noopener noreferrer">Current Students</a></div>
-                  <div className="innav_l"><a href="https://www.bits-pilani.ac.in/invest-in-leaders/" target="_blank" rel="noopener noreferrer">Invest in Leaders</a></div>
-                  <div className="innav_l"><a href="https://www.bits-pilani.ac.in/outreach/" target="_blank" rel="noopener noreferrer">Outreach</a></div>
-                  <div className="innav_l"><a href="https://www.bits-pilani.ac.in/picture-gallery/" target="_blank" rel="noopener noreferrer">Picture Gallery</a></div>
+                  <div className="innav_l"><Link to="/alumni" onClick={() => setExploreOpen(false)}>Alumni</Link></div>
+                  <div className="innav_l"><Link to="/internationalization" onClick={() => setExploreOpen(false)}>Internationalization</Link></div>
+                  <div className="innav_l"><Link to="/events" onClick={() => setExploreOpen(false)}>Events</Link></div>
+                  <div className="innav_l"><Link to="/mous" onClick={() => setExploreOpen(false)}>MOUs</Link></div>
+                  <div className="innav_l"><Link to="/studentlogin" onClick={() => setExploreOpen(false)}>Current Students</Link></div>
+                  <div className="innav_l"><Link to="/about" onClick={() => setExploreOpen(false)}>Invest in Leaders</Link></div>
+                  <div className="innav_l"><Link to="/outreach" onClick={() => setExploreOpen(false)}>Outreach</Link></div>
+                  <div className="innav_l"><Link to="/campus/hyderabad" onClick={() => setExploreOpen(false)}>Picture Gallery</Link></div>
                 </div>
 
                 {/* Admission Column */}
                 <div className="innav_col">
                   <div className="innav_hd">Admission</div>
-                  <div className="innav_l"><a href="https://www.bits-pilani.ac.in/admissions/integrated-first-degree/" target="_blank" rel="noopener noreferrer">Integrated first degree</a></div>
-                  <div className="innav_l"><a href="https://www.bits-pilani.ac.in/admissions/higher-degree-hd-program/" target="_blank" rel="noopener noreferrer">Higher degree</a></div>
-                  <div className="innav_l"><a href="https://www.bits-pilani.ac.in/admissions/doctoral-program-phd/" target="_blank" rel="noopener noreferrer">Doctorol programmes</a></div>
-                  <div className="innav_l"><a href="http://sites.bits-hyderabad.ac.in/internationalstuadm/" target="_blank" rel="noopener noreferrer">International Admissions</a></div>
-                  <div className="innav_l"><a href="https://www.bits-pilani.ac.in/admissions/online-programme/bachelor-of-science-in-computer-science/" target="_blank" rel="noopener noreferrer">Online Admissions</a></div>
+                  <div className="innav_l"><Link to="/admissions" onClick={() => setExploreOpen(false)}>Integrated first degree</Link></div>
+                  <div className="innav_l"><Link to="/admissions" onClick={() => setExploreOpen(false)}>Higher degree</Link></div>
+                  <div className="innav_l"><Link to="/admissions" onClick={() => setExploreOpen(false)}>Doctoral programmes</Link></div>
+                  <div className="innav_l"><Link to="/internationalization" onClick={() => setExploreOpen(false)}>International Admissions</Link></div>
+                  <div className="innav_l"><Link to="/wilp" onClick={() => setExploreOpen(false)}>Online Admissions</Link></div>
                 </div>
-
               </div>
             </div>
 
             {/* Right Column half */}
             <div className="sidebar09_col_sm">
               <div className="sidebar_inner_columns">
-                
                 {/* BITSAT Column */}
                 <div className="innav_col">
-                  <div className="innav_hd"><a href="https://www.bits-pilani.ac.in/bitsat" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'none' }}>BITSAT</a></div>
+                  <div className="innav_hd"><Link to="/bitsat" onClick={() => setExploreOpen(false)} style={{ color: 'inherit', textDecoration: 'none' }}>BITSAT</Link></div>
                   <div className="innav_l" style={{ marginTop: '10px' }}>
-                    <a href="https://www.bitsadmission.com/" target="_blank" rel="noopener noreferrer" style={{ background: '#e31e24', color: '#ffffff', padding: '6px 12px', borderRadius: '3px', fontWeight: 'bold', textDecoration: 'none', display: 'inline-block' }}>
+                    <Link
+                      to="/bitsat"
+                      onClick={() => setExploreOpen(false)}
+                      style={{ background: '#e31e24', color: '#ffffff', padding: '6px 12px', borderRadius: '3px', fontWeight: 'bold', textDecoration: 'none', display: 'inline-block' }}
+                    >
                       Apply Now →
-                    </a>
+                    </Link>
                   </div>
                 </div>
 
                 {/* Important Contacts Column */}
                 <div className="innav_col">
                   <div className="innav_hd">IMPORTANT CONTACTS</div>
-                  <div className="innav_l"><a href="https://www.bits-pilani.ac.in/contact-us-detail/?campus=pilani" target="_blank" rel="noopener noreferrer">Pilani</a></div>
-                  <div className="innav_l"><a href="https://www.bits-pilani.ac.in/contact-us-detail/?campus=dubai" target="_blank" rel="noopener noreferrer">Dubai</a></div>
-                  <div className="innav_l"><a href="https://www.bits-pilani.ac.in/contact-us-detail/?campus=goa" target="_blank" rel="noopener noreferrer">Goa</a></div>
-                  <div className="innav_l"><a href="https://www.bits-pilani.ac.in/contact-us-detail/?campus=hyderabad" target="_blank" rel="noopener noreferrer">Hyderabad</a></div>
+                  <div className="innav_l"><Link to="/contact-us" onClick={() => setExploreOpen(false)}>Pilani</Link></div>
+                  <div className="innav_l"><Link to="/contact-us" onClick={() => setExploreOpen(false)}>Dubai</Link></div>
+                  <div className="innav_l"><Link to="/contact-us" onClick={() => setExploreOpen(false)}>Goa</Link></div>
+                  <div className="innav_l"><Link to="/contact-us" onClick={() => setExploreOpen(false)}>Hyderabad</Link></div>
                 </div>
 
                 {/* Research & Innovation Column */}
                 <div className="innav_col">
-                  <div className="innav_hd">RESEARCH & INNOVATION</div>
-                  <div className="innav_l"><a href="https://www.bits-pilani.ac.in/research/home/" target="_blank" rel="noopener noreferrer">R&I Home</a></div>
-                  <div className="innav_l"><a href="https://www.bits-pilani.ac.in/research/grants/" target="_blank" rel="noopener noreferrer">Grants</a></div>
-                  <div className="innav_l"><a href="https://www.bits-pilani.ac.in/research/research-publications/" target="_blank" rel="noopener noreferrer">Publications</a></div>
-                  <div className="innav_l"><a href="https://www.bits-pilani.ac.in/research/patents/" target="_blank" rel="noopener noreferrer">Patents</a></div>
-                  <div className="innav_l"><a href="https://www.bits-pilani.ac.in/research/facilities/" target="_blank" rel="noopener noreferrer">Facilities</a></div>
-                  <div className="innav_l"><a href="https://www.bits-pilani.ac.in/research/coe/" target="_blank" rel="noopener noreferrer">CoE</a></div>
-                  <div className="innav_l"><a href="https://www.bits-pilani.ac.in/research/iic/" target="_blank" rel="noopener noreferrer">IIC</a></div>
+                  <div className="innav_hd">RESEARCH &amp; INNOVATION</div>
+                  <div className="innav_l"><Link to="/research" onClick={() => setExploreOpen(false)}>R&amp;I Home</Link></div>
+                  <div className="innav_l"><Link to="/research" onClick={() => setExploreOpen(false)}>Grants</Link></div>
+                  <div className="innav_l"><Link to="/research" onClick={() => setExploreOpen(false)}>Publications</Link></div>
+                  <div className="innav_l"><Link to="/research" onClick={() => setExploreOpen(false)}>Patents</Link></div>
+                  <div className="innav_l"><Link to="/research" onClick={() => setExploreOpen(false)}>Facilities</Link></div>
+                  <div className="innav_l"><Link to="/research" onClick={() => setExploreOpen(false)}>CoE</Link></div>
+                  <div className="innav_l"><Link to="/research" onClick={() => setExploreOpen(false)}>IIC</Link></div>
                 </div>
-
               </div>
             </div>
-
           </div>
         </div>
       </div>

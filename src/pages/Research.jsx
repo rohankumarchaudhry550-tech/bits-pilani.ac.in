@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 export default function Research() {
   return (
@@ -45,10 +46,10 @@ export default function Research() {
               <div className="campus_sidebar_widget">
                 <h4>Quick Actions</h4>
                 <div className="campus_sidebar_list">
-                  <a href="#">Apply for PhD Fellowships</a>
-                  <a href="#">Submit Research Proposal</a>
-                  <a href="#">TBI Startup Application</a>
-                  <a href="#">Contact Dean of Research</a>
+                  <Link to="/admissions">Apply for PhD Fellowships</Link>
+                  <Link to="/research">Submit Research Proposal</Link>
+                  <Link to="/academics">Academic Research Programmes</Link>
+                  <Link to="/contact-us">Contact Dean of Research</Link>
                 </div>
               </div>
             </div>

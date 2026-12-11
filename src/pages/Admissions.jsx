@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 export default function Admissions() {
   return (
@@ -59,9 +60,9 @@ export default function Admissions() {
                   BITSAT is a computer-based online test for admission to Integrated First Degree Programmes.
                 </p>
                 <div className="campus_sidebar_list">
-                  <a href="https://www.bitsadmission.com/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--secondary-blue)' }}>Register for BITSAT 2026</a>
-                  <a href="https://www.bitsadmission.com/" target="_blank" rel="noopener noreferrer">Exam Syllabus & Pattern</a>
-                  <a href="https://www.bitsadmission.com/" target="_blank" rel="noopener noreferrer">Important Admission Deadlines</a>
+                  <Link to="/bitsat" style={{ color: 'var(--secondary-blue)' }}>Register for BITSAT 2027</Link>
+                  <Link to="/academics">Exam Syllabus &amp; Pattern</Link>
+                  <Link to="/bitsat">Important Admission Deadlines</Link>
                 </div>
               </div>
 

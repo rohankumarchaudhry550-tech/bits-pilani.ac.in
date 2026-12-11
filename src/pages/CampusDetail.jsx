@@ -141,9 +141,9 @@ export default function CampusDetail() {
               <div className="campus_sidebar_widget">
                 <h4>Quick Actions</h4>
                 <div className="campus_sidebar_list">
-                  <a href="https://www.bitsadmission.com/" target="_blank" rel="noopener noreferrer">Apply for Admission</a>
+                  <Link to="/admissions">Apply for Admission</Link>
                   <Link to="/academics">Program Curriculum</Link>
-                  <a href="https://www.bits-pilani.ac.in/placements/" target="_blank" rel="noopener noreferrer">Placement Cells</a>
+                  <Link to="/placements">Placement Cells</Link>
                   <Link to="/contact-us">Reach the Campus</Link>
                 </div>
               </div>

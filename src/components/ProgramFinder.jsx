@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 
 export default function ProgramFinder() {
   const navigate = useNavigate();
@@ -8,16 +8,15 @@ export default function ProgramFinder() {
   const [selectedCampus, setSelectedCampus] = useState('');
   const [selectedLevel, setSelectedLevel] = useState('');
 
-  // Sample index of searchable terms mapped to routes/urls
   const searchIndex = [
-    { name: 'BITSAT Admission Registration', path: 'https://www.bitsadmission.com/' },
+    { name: 'BITSAT Admission Registration', path: '/bitsat' },
     { name: 'Admissions and Programs', path: '/admissions' },
     { name: 'Integrated First Degree (BE/MSc)', path: '/academics' },
     { name: 'Higher Degree (ME/MPharm)', path: '/academics' },
     { name: 'PhD Research Positions', path: '/research' },
     { name: 'Computer Science Department', path: '/departments' },
     { name: 'Placements & Statistics', path: '/placements' },
-    { name: 'Practice School (PS-I & PS-II)', path: 'https://www.bits-pilani.ac.in/practice-school/' },
+    { name: 'Practice School (PS-I & PS-II)', path: '/practice-school' },
     { name: 'Pilani Campus Overview', path: '/campus/pilani' },
     { name: 'Goa Campus Overview', path: '/campus/goa' },
     { name: 'Hyderabad Campus Overview', path: '/campus/hyderabad' },
@@ -29,11 +28,7 @@ export default function ProgramFinder() {
   );
 
   const handleSuggestionClick = (path) => {
-    if (path.startsWith('http')) {
-      window.open(path, '_blank');
-    } else {
-      navigate(path);
-    }
+    navigate(path);
     setSearchVal('');
     setShowSuggestions(false);
   };
@@ -92,10 +87,10 @@ export default function ProgramFinder() {
             <div className="quick_actions">
               <label className="search_label" style={{ fontSize: '13px', color: 'var(--text-gray)' }}>Quick Links:</label>
               <div className="quick_links_list">
-                <a href="/academics">Know Courses Offered</a>
-                <a href="https://www.bitsadmission.com/" target="_blank" rel="noopener noreferrer">Register for BITSAT</a>
-                <a href="/faculty">Know About Faculty</a>
-                <a href="/campus/pilani">See Campus Locations</a>
+                <Link to="/academics">Know Courses Offered</Link>
+                <Link to="/bitsat">Register for BITSAT</Link>
+                <Link to="/faculty">Know About Faculty</Link>
+                <Link to="/campus/pilani">See Campus Locations</Link>
               </div>
             </div>
           </div>
