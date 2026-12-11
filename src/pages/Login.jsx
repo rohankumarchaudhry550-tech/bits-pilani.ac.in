@@ -71,14 +71,14 @@ export default function Login() {
   };
 
   return (
-    <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '80px 20px', minHeight: '60svh', backgroundColor: '#f4f5f8' }}>
-      <div style={{ width: '100%', maxWidth: '420px', backgroundColor: '#ffffff', borderTop: '4px solid var(--accent-gold)', borderRadius: '6px', boxShadow: 'var(--shadow-lg)', padding: '40px 30px' }}>
+    <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '36px 20px', backgroundColor: '#f4f5f8' }}>
+      <div style={{ width: '100%', maxWidth: '420px', backgroundColor: '#ffffff', borderTop: '4px solid var(--accent-gold)', borderRadius: '6px', boxShadow: 'var(--shadow-lg)', padding: '34px 30px' }}>
         
-        <div style={{ textAlign: 'center', marginBottom: '30px' }}>
+        <div style={{ textAlign: 'center', marginBottom: '24px' }}>
           <img 
-            src="https://www.bits-pilani.ac.in/wp-content/uploads/bits-pillani-2-1.webp" 
+            src="/bits-logo.webp" 
             alt="BITS Logo" 
-            style={{ height: '55px', margin: '0 auto 15px', display: 'block' }} 
+            style={{ height: '55px', margin: '0 auto 12px', display: 'block', objectFit: 'contain' }} 
           />
           <h2 style={{ fontSize: '20px', color: 'var(--primary-dark)', fontWeight: '600' }}>Student Portal Login</h2>
           <p style={{ fontSize: '13px', color: 'var(--text-gray)', marginTop: '5px' }}>Work Integrated Learning Programmes (WILP)</p>

@@ -10,11 +10,11 @@ export default function Footer() {
           <div className="footer_col">
             <h3>Campuses</h3>
             <div className="footer_links">
-              <Link to="/campus/pilani">Pilani Campus</Link>
-              <Link to="/campus/goa">K K Birla Goa Campus</Link>
-              <Link to="/campus/hyderabad">Hyderabad Campus</Link>
-              <Link to="/campus/dubai">Dubai Campus</Link>
-              <Link to="/campus/mumbai">Mumbai Campus</Link>
+              <a href="https://www.bits-pilani.ac.in/pilani/">Pilani Campus</a>
+              <a href="https://www.bits-pilani.ac.in/goa/">K K Birla Goa Campus</a>
+              <a href="https://www.bits-pilani.ac.in/hyderabad/">Hyderabad Campus</a>
+              <a href="https://www.bits-pilani.ac.in/dubai/">Dubai Campus</a>
+              <a href="https://www.bits-pilani.ac.in/mumbai-campus/">Mumbai Campus</a>
             </div>
           </div>
 

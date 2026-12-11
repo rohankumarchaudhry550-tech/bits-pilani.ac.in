@@ -18,10 +18,10 @@ export default function ProgramFinder() {
     { name: 'Computer Science Department', path: '/departments' },
     { name: 'Placements & Statistics', path: '/placements' },
     { name: 'Practice School (PS-I & PS-II)', path: 'https://www.bits-pilani.ac.in/practice-school/' },
-    { name: 'Pilani Campus Overview', path: '/campus/pilani' },
-    { name: 'Goa Campus Overview', path: '/campus/goa' },
-    { name: 'Hyderabad Campus Overview', path: '/campus/hyderabad' },
-    { name: 'Dubai Campus Overview', path: '/campus/dubai' }
+    { name: 'Pilani Campus Overview', path: 'https://www.bits-pilani.ac.in/pilani/' },
+    { name: 'Goa Campus Overview', path: 'https://www.bits-pilani.ac.in/goa/' },
+    { name: 'Hyderabad Campus Overview', path: 'https://www.bits-pilani.ac.in/hyderabad/' },
+    { name: 'Dubai Campus Overview', path: 'https://www.bits-pilani.ac.in/dubai/' }
   ];
 
   const filteredSuggestions = searchIndex.filter(item => 
@@ -95,7 +95,7 @@ export default function ProgramFinder() {
                 <a href="/academics">Know Courses Offered</a>
                 <a href="https://www.bitsadmission.com/">Register for BITSAT</a>
                 <a href="/faculty">Know About Faculty</a>
-                <a href="/campus/pilani">See Campus Locations</a>
+                <a href="https://www.bits-pilani.ac.in/hyderabad/">See Hyderabad Campus</a>
               </div>
             </div>
           </div>

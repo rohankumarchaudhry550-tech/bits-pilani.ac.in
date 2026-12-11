@@ -140,9 +140,9 @@ export default function DropdownMenu({ menuId }) {
       {
         campus: 'Hyderabad',
         links: [
-          { label: 'Student Welfare', path: 'https://swd.bits-pilani.ac.in/index.aspx' },
+          { label: 'Student Welfare', path: 'https://www.bits-pilani.ac.in/hyderabad/student-welfare/' },
           { label: 'Events & Festivals', path: 'https://www.bits-pilani.ac.in/hyderabad/events-festivals/' },
-          { label: 'My BITS My Voice', path: 'https://www.bits-pilani.ac.in/hyderabad/my-bits-my-voice/' }
+          { label: 'My BITS My Voice', path: 'https://www.bits-pilani.ac.in/hyderabad/myvoice/' }
         ]
       }
     ],

@@ -1,43 +1,14 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { FaSearch, FaCaretDown, FaUser, FaTimes } from 'react-icons/fa';
+import { FaSearch, FaCaretDown } from 'react-icons/fa';
 import DropdownMenu from './DropdownMenu';
 
 export default function Header() {
   const navigate = useNavigate();
   const [activeMenu, setActiveMenu] = useState(null);
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [studentName, setStudentName] = useState('');
   const [searchVal, setSearchVal] = useState('');
   const [campusMenuOpen, setCampusMenuOpen] = useState(false);
   const [exploreOpen, setExploreOpen] = useState(false);
-
-  const checkAuth = () => {
-    const logged = localStorage.getItem('studentLoggedIn') === 'true';
-    setIsLoggedIn(logged);
-    if (logged) {
-      setStudentName(localStorage.getItem('studentName') || 'Student');
-    } else {
-      setStudentName('');
-    }
-  };
-
-  useEffect(() => {
-    checkAuth();
-    window.addEventListener('storage', checkAuth);
-    return () => window.removeEventListener('storage', checkAuth);
-  }, []);
-
-  const handleLogout = () => {
-    localStorage.removeItem('studentLoggedIn');
-    localStorage.removeItem('studentEmail');
-    localStorage.removeItem('studentName');
-    localStorage.removeItem('studentRoll');
-    localStorage.removeItem('corporatePartner');
-    setIsLoggedIn(false);
-    setStudentName('');
-    navigate('/studentlogin');
-  };
 
   const mainNavItems = [
     { label: 'HOME', path: '/' },
@@ -72,15 +43,63 @@ export default function Header() {
       <div className="logo-row">
         <div className="container logo_row_container">
           
-          {/* Logo on the left */}
+          {/* Logo on the left with original BITS Campus Image Map */}
           <div className="logo_info_box">
-            <Link to="/">
-              <img 
-                src="https://www.bits-pilani.ac.in/wp-content/uploads/bits-pillani-2-1.webp" 
-                alt="BITS Pilani - Institute of Eminence Logo" 
-                className="bits_colored_logo"
+            <img
+              src="/bits-logo.webp"
+              alt="BITS Pilani - Institute of Eminence Logo"
+              className="bits_colored_logo"
+              useMap="#bits-logo-image-map"
+              style={{ width: '196px', height: '65px', cursor: 'pointer' }}
+            />
+            <map name="bits-logo-image-map">
+              <area
+                alt="Pilani"
+                title="BITS Pilani, Pilani Campus"
+                href="https://www.bits-pilani.ac.in/pilani/"
+                coords="61,39,81,53"
+                shape="rect"
               />
-            </Link>
+              <area
+                alt="Dubai"
+                title="BITS Pilani, Dubai Campus"
+                href="https://www.bits-pilani.ac.in/dubai/"
+                coords="84,39,104,53"
+                shape="rect"
+              />
+              <area
+                alt="Goa"
+                title="BITS Pilani, K K Birla Goa Campus"
+                href="https://www.bits-pilani.ac.in/goa/"
+                coords="108,39,126,53"
+                shape="rect"
+              />
+              <area
+                alt="Hyderabad"
+                title="BITS Pilani, Hyderabad Campus"
+                href="https://www.bits-pilani.ac.in/hyderabad/"
+                coords="129,39,165,53"
+                shape="rect"
+              />
+              <area
+                alt="Mumbai"
+                title="BITS Pilani, Mumbai Campus"
+                href="https://www.bits-pilani.ac.in/mumbai-campus/"
+                coords="168,39,196,53"
+                shape="rect"
+              />
+              <area
+                alt="BITS Pilani Home"
+                title="BITS Pilani University Home"
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('/');
+                }}
+                coords="0,0,196,65"
+                shape="rect"
+              />
+            </map>
           </div>
 
           {/* Select Campus (Middle Pill button) */}
