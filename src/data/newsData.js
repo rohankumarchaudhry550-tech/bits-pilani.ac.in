@@ -30,21 +30,22 @@ export const newsCategories = [
 export const bitsNewsItems = [
   {
     id: 'hyd-mtech-exam-notice-dec2026',
-    date: 'December 10, 2026',
+    date: 'December 3, 2026',
+    pinned: true,
     campus: 'Hyderabad',
-    department: 'M.Tech Civil, Mechanical, CS & AI/ML',
+    department: 'All First & Second Semester Programmes',
     category: 'Examinations',
     image: '/news/hyd-campus-news.png',
     title:
-      'Hyderabad Campus Update: Both Offline and Online Exams for M.Tech (Civil, Mechanical, Computer Science & Artificial Intelligence & Machine Learning) Will Be Conducted Online',
+      'Hyderabad Campus Update: First Semester Comprehensive Exams (All B.Tech & M.Tech Courses) to be Conducted Online; Second Semester Exams Offline',
     excerpt:
-      'BITS Pilani, Hyderabad Campus notifies that examinations for BOTH Offline and Online modes across M.Tech Civil, Mechanical, Computer Science, and Artificial Intelligence & Machine Learning will be conducted in ONLINE mode on 16 December – 26 December 2026 (06:00 PM – 09:00 PM IST).',
+      'BITS Pilani, Hyderabad Campus notifies that for ALL First Semester students across every B.Tech and M.Tech course (including Civil, Mechanical, Computer Science & AI & ML), both offline and online exams will be conducted in ONLINE mode (16–26 Dec 2026), while all Second Semester examinations will be conducted OFFLINE.',
     circularNo: 'BITS/HYD/ACAD/2026-27/118',
     fullBody: [
-      'BITS Pilani, Hyderabad Campus has issued an official examination update for postgraduate M.Tech students enrolled in Civil Engineering, Mechanical Engineering, Computer Science & Engineering, and Artificial Intelligence & Machine Learning.',
-      'As notified by the Academic Division at Hyderabad Campus, BOTH Offline and Online category examinations for M.Tech Civil, M.Tech Mechanical, M.Tech Computer Science, and M.Tech Artificial Intelligence & Machine Learning will now be conducted strictly in ONLINE mode.',
-      'All examinations will follow the confirmed datesheet from 16 December 2026 to 26 December 2026 (examination dates: 16 Dec, 19 Dec, 22 Dec, and 26 Dec 2026) during the scheduled evening window from 06:00 PM to 09:00 PM IST.',
-      'Students who had opted for either Offline campus mode or Online mode will write their comprehensive papers online under standardized proctored examination guidelines issued by BITS Pilani, Hyderabad Campus.'
+      'BITS Pilani, Hyderabad Campus has issued an official examination notification covering all undergraduate (B.Tech / B.E.) and postgraduate (M.Tech) programmes across First Semester and Second Semester cohorts for the December 2026 Comprehensive Examinations.',
+      'As notified on December 3, 2026 by the Academic & Examination Division, Hyderabad Campus: For ALL First Semester students enrolled in any B.Tech branch or M.Tech programme (including Civil Engineering, Mechanical Engineering, Computer Science & Engineering, Artificial Intelligence & Machine Learning, and allied disciplines), both offline-registered and online-registered comprehensive examinations will be conducted strictly in ONLINE mode.',
+      'Meanwhile, for all Second Semester students across B.Tech and M.Tech courses, the Comprehensive Examinations will be conducted in OFFLINE physical mode at the designated examination halls on Hyderabad Campus.',
+      'All Comprehensive Final Examinations follow the confirmed datesheet from 16 December 2026 to 26 December 2026 (16 Dec, 19 Dec, 22 Dec, and 26 Dec 2026) during the 06:00 PM – 09:00 PM IST slot under standard university examination guidelines.'
     ]
   },
   {

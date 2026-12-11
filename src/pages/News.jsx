@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { FaArrowRight, FaTimes, FaRedo } from 'react-icons/fa';
+import { FaArrowRight, FaTimes, FaRedo, FaThumbtack } from 'react-icons/fa';
 import {
   bitsNewsItems,
   newsCampuses,
@@ -61,7 +61,8 @@ export default function News() {
         const dLower = appliedFilters.department.toLowerCase();
         const itemDept = item.department.toLowerCase();
         const itemTitle = item.title.toLowerCase();
-        if (!itemDept.includes(dLower) && !itemTitle.includes(dLower)) {
+        const itemExcerpt = item.excerpt.toLowerCase();
+        if (!itemDept.includes(dLower) && !itemTitle.includes(dLower) && !itemExcerpt.includes(dLower)) {
           return false;
         }
       }
@@ -259,6 +260,28 @@ export default function News() {
                             style={{ height: '42px', width: 'auto', objectFit: 'contain', opacity: 0.95 }}
                           />
                         </div>
+                      )}
+                      {item.pinned && (
+                        <span
+                          title="Pinned Update"
+                          style={{
+                            position: 'absolute',
+                            top: '10px',
+                            right: '10px',
+                            backgroundColor: '#ffffff',
+                            color: '#ed1c24',
+                            width: '28px',
+                            height: '28px',
+                            borderRadius: '50%',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.28)',
+                            fontSize: '12px'
+                          }}
+                        >
+                          <FaThumbtack style={{ transform: 'rotate(35deg)' }} />
+                        </span>
                       )}
                     </div>
 

@@ -619,3 +619,22 @@ export const finalExamPapers = {
 };
 
 export const examScheduleOrder = ['BITS F112', 'BITS F111', 'BITS F113', 'BITS F114'];
+
+/** Returns YYYY-MM-DD in Asia/Kolkata IST for a given epoch ms */
+export function getIstDateKey(ms = Date.now()) {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).format(new Date(ms));
+}
+
+/** Returns true strictly when today's IST date matches one of the 4 scheduled exam dates */
+export function isTodayAnExamDayIst(ms = Date.now()) {
+  const todayKey = getIstDateKey(ms);
+  return examScheduleOrder.some((code) => {
+    const startKey = finalExamPapers[code]?.startIso?.slice(0, 10);
+    return startKey === todayKey;
+  });
+}

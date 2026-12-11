@@ -54,6 +54,7 @@ import {
 import HallTicketModal from './HallTicketModal';
 import OfficialGradeCardModal from './OfficialGradeCardModal';
 import ExamFeeReceiptModal from './ExamFeeReceiptModal';
+import { isTodayAnExamDayIst } from '../data/finalExamPapersData';
 import ClassTestAndAlgebraSection from './ClassTestAndAlgebraSection';
 import { bitsOfficialStampBase64 } from '../data/bitsStampBase64';
 
@@ -736,24 +737,27 @@ export default function MstResultsSection({ initialSubTab = 'mst2_result' }) {
                 >
                   <FaReceipt /> Exam Fee Receipt (₹3,500 Paid)
                 </button>
-                <Link
-                  to="/exam-portal"
-                  style={{
-                    backgroundColor: '#0f172a',
-                    color: '#fcb900',
-                    border: '1.5px solid #fcb900',
-                    padding: '7px 16px',
-                    borderRadius: '20px',
-                    fontSize: '12.5px',
-                    fontWeight: '800',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                    textDecoration: 'none'
-                  }}
-                >
-                  <FaLaptopCode /> Launch 70M Exam Portal →
-                </Link>
+                {isTodayAnExamDayIst() && (
+                  <Link
+                    to="/exam-portal"
+                    style={{
+                      backgroundColor: '#004b93',
+                      color: '#ffffff',
+                      border: 'none',
+                      padding: '7px 16px',
+                      borderRadius: '20px',
+                      fontSize: '12.5px',
+                      fontWeight: '800',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      textDecoration: 'none',
+                      boxShadow: '0 2px 6px rgba(0, 75, 147, 0.3)'
+                    }}
+                  >
+                    <FaLaptopCode /> Launch Today&apos;s Online Exam →
+                  </Link>
+                )}
               </div>
             </div>
 

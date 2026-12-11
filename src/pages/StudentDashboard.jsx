@@ -35,6 +35,7 @@ import ExamFeeReceiptModal from '../components/ExamFeeReceiptModal';
 import ClassTestAndAlgebraSection from '../components/ClassTestAndAlgebraSection';
 import PyqPapersSection from '../components/PyqPapersSection';
 import { mstScheduleData, advancedMlProjectData } from '../data/mstResultsData';
+import { isTodayAnExamDayIst } from '../data/finalExamPapersData';
 import { dailyNotes } from '../data/notesData';
 import { videoStatistics } from '../data/videoLecturesData';
 
@@ -210,25 +211,27 @@ export default function StudentDashboard() {
               >
                 <FaReceipt /> Exam Fee Receipt (₹3,500 Paid • PDF)
               </button>
-              <button
-                onClick={() => navigate('/exam-portal')}
-                style={{
-                  backgroundColor: '#0f172a',
-                  color: '#fcb900',
-                  border: '1.5px solid #fcb900',
-                  padding: '7px 16px',
-                  borderRadius: '4px',
-                  fontWeight: '800',
-                  fontSize: '12.5px',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  boxShadow: '0 2px 5px rgba(15, 23, 42, 0.25)'
-                }}
-              >
-                <FaLaptopCode /> Proctored Exam Portal (70M • Cam/Mic) →
-              </button>
+              {isTodayAnExamDayIst() && (
+                <button
+                  onClick={() => navigate('/exam-portal')}
+                  style={{
+                    backgroundColor: '#004b93',
+                    color: '#ffffff',
+                    border: 'none',
+                    padding: '7px 16px',
+                    borderRadius: '4px',
+                    fontWeight: '700',
+                    fontSize: '12.5px',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    boxShadow: '0 2px 5px rgba(0, 75, 147, 0.25)'
+                  }}
+                >
+                  <FaLaptopCode /> Launch Today&apos;s Online Exam (70M) →
+                </button>
+              )}
               <button
                 onClick={() => setActiveTab('pyqs')}
                 style={{
