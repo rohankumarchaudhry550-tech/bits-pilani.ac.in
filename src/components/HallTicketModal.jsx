@@ -241,12 +241,12 @@ export default function HallTicketModal({ isOpen, onClose, studentData, defaultE
           className="no-print"
           style={{
             padding: '14px 18px',
-            backgroundColor: '#0f172a',
+            backgroundColor: '#13162f',
             color: '#ffffff',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            borderBottom: '1px solid #334155',
+            borderBottom: '3px solid #fcb900',
             flexWrap: 'wrap',
             gap: '10px'
           }}

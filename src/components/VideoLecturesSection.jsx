@@ -184,11 +184,12 @@ export default function VideoLecturesSection({ onOpenNotes }) {
       
       {/* 1. Header Hero Banner */}
       <div style={{
-        background: 'linear-gradient(135deg, #091b34 0%, #102a54 50%, #004b93 100%)',
-        borderRadius: '10px',
+        background: 'linear-gradient(135deg, #13162f 0%, #211d70 72%, #2b268f 100%)',
+        borderBottom: '3px solid #fcb900',
+        borderRadius: '8px',
         padding: '28px 32px',
         color: '#ffffff',
-        boxShadow: '0 4px 15px rgba(0, 75, 147, 0.25)',
+        boxShadow: 'var(--shadow-md)',
         position: 'relative',
         overflow: 'hidden'
       }}>

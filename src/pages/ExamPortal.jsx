@@ -396,14 +396,14 @@ export default function ExamPortal() {
   // =========================================================================
   if (stage === 'lobby') {
     return (
-      <div style={{ minHeight: '100vh', backgroundColor: '#f3f5f9', color: '#0f172a', paddingBottom: '50px' }}>
+      <div style={{ minHeight: '100vh', backgroundColor: '#f4f5f8', color: '#13162f', paddingBottom: '50px' }}>
         {/* Clean White Official University Header */}
         <div
           style={{
             backgroundColor: '#ffffff',
-            borderTop: '4px solid #004b93',
-            borderBottom: '1px solid #e2e8f0',
-            boxShadow: '0 2px 6px rgba(15, 23, 42, 0.04)',
+            borderTop: '4px solid #e31e24',
+            borderBottom: '2px solid #211d70',
+            boxShadow: 'var(--shadow-sm)',
             padding: '14px 20px',
             marginBottom: '26px'
           }}
@@ -420,12 +420,12 @@ export default function ExamPortal() {
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-              <img src={bitsLogoBase64} alt="BITS Pilani" style={{ width: '50px', height: '50px', objectFit: 'contain' }} />
+              <img src="/bits-logo.webp" alt="BITS Pilani" style={{ height: '48px', width: 'auto', objectFit: 'contain' }} />
               <div>
-                <div style={{ fontSize: '11px', fontWeight: '800', color: '#004b93', letterSpacing: '0.8px', textTransform: 'uppercase' }}>
+                <div style={{ fontSize: '11px', fontWeight: '800', color: '#211d70', letterSpacing: '0.8px', textTransform: 'uppercase' }}>
                   BITS Pilani • Hyderabad Campus • Academic Examination Division
                 </div>
-                <h1 style={{ margin: '2px 0', fontSize: '20px', fontWeight: '800', color: '#0f172a' }}>
+                <h1 style={{ margin: '2px 0', fontSize: '20px', fontWeight: '700', color: '#13162f' }}>
                   Online Computer-Based Comprehensive Examination Portal
                 </h1>
               </div>
@@ -434,17 +434,17 @@ export default function ExamPortal() {
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
               <div
                 style={{
-                  backgroundColor: '#f8fafc',
-                  border: '1px solid #cbd5e1',
+                  backgroundColor: '#f4f6fb',
+                  border: '1px solid #d8dbe4',
                   padding: '7px 14px',
-                  borderRadius: '6px',
+                  borderRadius: '4px',
                   textAlign: 'right'
                 }}
               >
                 <div style={{ fontSize: '10px', color: '#64748b', fontWeight: '700', textTransform: 'uppercase' }}>
                   Official IST Server Clock
                 </div>
-                <div style={{ fontSize: '13px', fontWeight: '800', color: '#004b93', fontFamily: 'monospace' }}>
+                <div style={{ fontSize: '13px', fontWeight: '800', color: '#211d70', fontFamily: 'monospace' }}>
                   {formatIstClock(nowMs)}
                 </div>
               </div>
@@ -452,11 +452,11 @@ export default function ExamPortal() {
               <button
                 onClick={() => navigate('/dashboard')}
                 style={{
-                  backgroundColor: '#ffffff',
-                  color: '#1e293b',
-                  border: '1px solid #cbd5e1',
+                  backgroundColor: '#211d70',
+                  color: '#ffffff',
+                  border: 'none',
                   padding: '9px 16px',
-                  borderRadius: '6px',
+                  borderRadius: '4px',
                   fontWeight: '700',
                   fontSize: '13px',
                   cursor: 'pointer',
@@ -476,11 +476,12 @@ export default function ExamPortal() {
           <div
             style={{
               backgroundColor: '#ffffff',
-              border: '1px solid #e2e8f0',
-              borderRadius: '8px',
+              border: '1px solid #e5e5e7',
+              borderLeft: '5px solid #211d70',
+              borderRadius: '6px',
               padding: '18px 22px',
               marginBottom: '20px',
-              boxShadow: '0 1px 4px rgba(0, 0, 0, 0.03)',
+              boxShadow: 'var(--shadow-sm)',
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
@@ -493,14 +494,14 @@ export default function ExamPortal() {
                 src="/rohan-candidate-photo.jpg"
                 alt={studentName}
                 onError={(e) => { e.currentTarget.style.display = 'none'; }}
-                style={{ width: '56px', height: '56px', borderRadius: '6px', objectFit: 'cover', border: '1.5px solid #004b93' }}
+                style={{ width: '56px', height: '56px', borderRadius: '6px', objectFit: 'cover', border: '2px solid #211d70' }}
               />
               <div>
                 <div style={{ fontSize: '11px', fontWeight: '700', color: '#64748b', textTransform: 'uppercase' }}>
                   Verified Examination Candidate
                 </div>
-                <div style={{ fontSize: '17px', fontWeight: '800', color: '#0f172a' }}>
-                  {studentName} <span style={{ color: '#004b93', fontSize: '14px', fontWeight: '700' }}>({studentRoll})</span>
+                <div style={{ fontSize: '17px', fontWeight: '700', color: '#13162f' }}>
+                  {studentName} <span style={{ color: '#211d70', fontSize: '14px', fontWeight: '700' }}>({studentRoll})</span>
                 </div>
                 <div style={{ fontSize: '12.5px', color: '#475569' }}>
                   First Semester 2026–27 • Comprehensive Final Assessment (70 Marks per Paper)
@@ -509,13 +510,13 @@ export default function ExamPortal() {
             </div>
 
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-              <span style={{ backgroundColor: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe', padding: '5px 11px', borderRadius: '100px', fontSize: '11.5px', fontWeight: '700', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+              <span style={{ backgroundColor: '#f4f6fb', color: '#211d70', border: '1px solid #d8dbe4', padding: '5px 11px', borderRadius: '4px', fontSize: '11.5px', fontWeight: '700', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
                 <FaVideo /> Live Camera Required
               </span>
-              <span style={{ backgroundColor: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe', padding: '5px 11px', borderRadius: '100px', fontSize: '11.5px', fontWeight: '700', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+              <span style={{ backgroundColor: '#f4f6fb', color: '#211d70', border: '1px solid #d8dbe4', padding: '5px 11px', borderRadius: '4px', fontSize: '11.5px', fontWeight: '700', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
                 <FaMicrophone /> Microphone Check Required
               </span>
-              <span style={{ backgroundColor: '#fef2f2', color: '#b91c1c', border: '1px solid #fecaca', padding: '5px 11px', borderRadius: '100px', fontSize: '11.5px', fontWeight: '700', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+              <span style={{ backgroundColor: '#fef2f2', color: '#e31e24', border: '1px solid #fecaca', padding: '5px 11px', borderRadius: '4px', fontSize: '11.5px', fontWeight: '700', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
                 <FaExpand /> Fullscreen Lock Enforced
               </span>
             </div>
@@ -524,19 +525,20 @@ export default function ExamPortal() {
           {/* Institutional Time-Lock Notice Strip */}
           <div
             style={{
-              backgroundColor: '#fffbeb',
-              border: '1px solid #fde68a',
-              borderLeft: '4px solid #d97706',
+              backgroundColor: '#ffffff',
+              border: '1px solid #e5e5e7',
+              borderLeft: '4px solid #fcb900',
               borderRadius: '6px',
               padding: '14px 18px',
               marginBottom: '22px',
               display: 'flex',
               alignItems: 'center',
-              gap: '12px'
+              gap: '12px',
+              boxShadow: 'var(--shadow-sm)'
             }}
           >
-            <FaShieldAlt style={{ fontSize: '20px', color: '#b45309', flexShrink: 0 }} />
-            <div style={{ fontSize: '13px', color: '#78350f', lineHeight: '1.5' }}>
+            <FaShieldAlt style={{ fontSize: '20px', color: '#b58b2a', flexShrink: 0 }} />
+            <div style={{ fontSize: '13px', color: '#333333', lineHeight: '1.5' }}>
               <strong>Strict Examination Window Policy:</strong> Question papers unlock strictly on their respective examination date during <strong>06:00 PM – 09:00 PM IST</strong> only. Outside the active exam window, assessment entry remains locked.
             </div>
           </div>
@@ -565,21 +567,22 @@ export default function ExamPortal() {
                     color: '#0f172a',
                     borderRadius: '8px',
                     border: '1px solid #e2e8f0',
-                    borderTop: `4px solid ${alreadySubmitted ? '#16a34a' : isLive ? '#16a34a' : isEnded ? '#64748b' : '#004b93'}`,
+                    borderTop: `4px solid ${alreadySubmitted ? '#16a34a' : isLive ? '#e31e24' : isEnded ? '#64748b' : '#211d70'}`,
                     padding: '20px',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'space-between',
                     gap: '14px',
-                    boxShadow: '0 2px 8px rgba(15, 23, 42, 0.04)'
+                    boxShadow: 'var(--shadow-sm)'
                   }}
                 >
                   <div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
                       <span
                         style={{
-                          backgroundColor: '#eff6ff',
-                          color: '#004b93',
+                          backgroundColor: '#f4f6fb',
+                          color: '#211d70',
+                          border: '1px solid #d8dbe4',
                           padding: '3px 10px',
                           borderRadius: '4px',
                           fontSize: '11.5px',
@@ -602,7 +605,7 @@ export default function ExamPortal() {
                       </span>
                     </div>
 
-                    <h2 style={{ fontSize: '16.5px', fontWeight: '800', color: '#0f172a', margin: '0 0 6px', lineHeight: '1.35' }}>
+                    <h2 style={{ fontSize: '16.5px', fontWeight: '700', color: '#13162f', margin: '0 0 6px', lineHeight: '1.35' }}>
                       {exam.title}
                     </h2>
                     <div style={{ fontSize: '12px', color: '#475569', marginBottom: '12px' }}>
@@ -623,10 +626,10 @@ export default function ExamPortal() {
                       }}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                        <FaCalendarAlt style={{ color: '#004b93' }} /> <strong>Date:</strong> {exam.examDateDisplay}
+                        <FaCalendarAlt style={{ color: '#211d70' }} /> <strong>Date:</strong> {exam.examDateDisplay}
                       </div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                        <FaClock style={{ color: '#b91c1c' }} /> <strong>Time:</strong> {exam.timeDisplay}
+                        <FaClock style={{ color: '#e31e24' }} /> <strong>Time:</strong> {exam.timeDisplay}
                       </div>
                       <div style={{ fontSize: '11.5px', color: '#64748b' }}>
                         Part A (25M Closed Book) + Part B (45M Open Book) • 15 Questions
@@ -782,22 +785,22 @@ export default function ExamPortal() {
     const canLaunch = cameraOk && micOk && consentChecked && activeWindow.state === 'LIVE_NOW';
 
     return (
-      <div style={{ minHeight: '100vh', backgroundColor: '#f3f5f9', color: '#0f172a', padding: '28px 18px' }}>
+      <div style={{ minHeight: '100vh', backgroundColor: '#f4f5f8', color: '#13162f', padding: '28px 18px' }}>
         <div
           style={{
             maxWidth: '980px',
             margin: '0 auto',
             backgroundColor: '#ffffff',
-            borderRadius: '8px',
-            border: '1px solid #cbd5e1',
+            borderRadius: '6px',
+            border: '1px solid #e5e5e7',
             overflow: 'hidden',
-            boxShadow: '0 8px 30px rgba(15, 23, 42, 0.08)'
+            boxShadow: 'var(--shadow-lg)'
           }}
         >
           {/* Header */}
           <div
             style={{
-              backgroundColor: '#003366',
+              backgroundColor: '#13162f',
               color: '#ffffff',
               padding: '16px 24px',
               borderBottom: '3px solid #fcb900',
@@ -809,10 +812,10 @@ export default function ExamPortal() {
             }}
           >
             <div>
-              <span style={{ fontSize: '11px', fontWeight: '700', color: '#fde047', textTransform: 'uppercase' }}>
+              <span style={{ fontSize: '11px', fontWeight: '700', color: '#fcb900', textTransform: 'uppercase' }}>
                 Step 1 of 2 • Pre-Examination Proctoring Verification
               </span>
-              <h2 style={{ margin: '2px 0 0', fontSize: '19px', fontWeight: '800', color: '#ffffff' }}>
+              <h2 style={{ margin: '2px 0 0', fontSize: '19px', fontWeight: '700', color: '#ffffff' }}>
                 {activeExam.code}: {activeExam.title} ({activeExam.totalMarks} Marks)
               </h2>
             </div>
@@ -823,10 +826,10 @@ export default function ExamPortal() {
               }}
               style={{
                 backgroundColor: '#ffffff',
-                color: '#003366',
+                color: '#211d70',
                 border: 'none',
                 padding: '7px 14px',
-                borderRadius: '5px',
+                borderRadius: '4px',
                 fontSize: '12.5px',
                 fontWeight: '700',
                 cursor: 'pointer'
@@ -920,10 +923,10 @@ export default function ExamPortal() {
                 style={{
                   width: '100%',
                   padding: '11px',
-                  backgroundColor: '#004b93',
+                  backgroundColor: '#211d70',
                   color: '#ffffff',
                   border: 'none',
-                  borderRadius: '6px',
+                  borderRadius: '4px',
                   fontSize: '13.5px',
                   fontWeight: '700',
                   cursor: 'pointer'
@@ -936,7 +939,7 @@ export default function ExamPortal() {
             {/* Right: General Instructions & Declaration */}
             <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '16px' }}>
               <div>
-                <h3 style={{ margin: '0 0 10px', fontSize: '16px', fontWeight: '800', color: '#003366', borderBottom: '1px solid #e2e8f0', paddingBottom: '8px' }}>
+                <h3 style={{ margin: '0 0 10px', fontSize: '16px', fontWeight: '700', color: '#211d70', borderBottom: '1px solid #e2e8f0', paddingBottom: '8px' }}>
                   General Instructions &amp; Proctoring Policy
                 </h3>
                 <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '13px', color: '#334155', lineHeight: '1.7', listStyleType: 'disc' }}>
@@ -998,14 +1001,14 @@ export default function ExamPortal() {
   // =========================================================================
   if (stage === 'submitted' && submissionReceipt) {
     return (
-      <div style={{ minHeight: '100vh', backgroundColor: '#f3f5f9', padding: '40px 18px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ maxWidth: '680px', width: '100%', backgroundColor: '#ffffff', borderRadius: '8px', border: '1px solid #cbd5e1', borderTop: '5px solid #004b93', padding: '30px', boxShadow: '0 10px 30px rgba(0,0,0,0.06)' }}>
+      <div style={{ minHeight: '100vh', backgroundColor: '#f4f5f8', padding: '40px 18px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div style={{ maxWidth: '680px', width: '100%', backgroundColor: '#ffffff', borderRadius: '6px', border: '1px solid #e5e5e7', borderTop: '5px solid #211d70', padding: '30px', boxShadow: 'var(--shadow-lg)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid #e2e8f0', paddingBottom: '16px', marginBottom: '20px', flexWrap: 'wrap', gap: '12px' }}>
             <div>
-              <span style={{ backgroundColor: '#dcfce7', color: '#15803d', padding: '4px 10px', borderRadius: '100px', fontSize: '11.5px', fontWeight: '800' }}>
+              <span style={{ backgroundColor: '#dcfce7', color: '#15803d', padding: '4px 10px', borderRadius: '4px', fontSize: '11.5px', fontWeight: '800' }}>
                 ✓ EXAMINATION SUBMITTED SUCCESSFULLY
               </span>
-              <h2 style={{ margin: '8px 0 2px', fontSize: '20px', fontWeight: '800', color: '#0f172a' }}>
+              <h2 style={{ margin: '8px 0 2px', fontSize: '20px', fontWeight: '700', color: '#13162f' }}>
                 {submissionReceipt.examCode}: {submissionReceipt.examTitle}
               </h2>
               <div style={{ fontSize: '12.5px', color: '#64748b' }}>
@@ -1031,9 +1034,9 @@ export default function ExamPortal() {
               </strong>{' '}
               <span style={{ fontSize: '11.5px' }}>({submissionReceipt.attemptedMarks} / {submissionReceipt.totalMarks} Marks)</span>
             </div>
-            <div style={{ backgroundColor: '#eff6ff', padding: '12px', borderRadius: '6px', border: '1px solid #bfdbfe' }}>
-              <span style={{ fontSize: '11px', color: '#1e40af', display: 'block', fontWeight: '700' }}>Proctoring Log</span>
-              <strong style={{ color: '#1e3a8a' }}>
+            <div style={{ backgroundColor: '#f4f6fb', padding: '12px', borderRadius: '6px', border: '1px solid #d8dbe4' }}>
+              <span style={{ fontSize: '11px', color: '#211d70', display: 'block', fontWeight: '700' }}>Proctoring Log</span>
+              <strong style={{ color: '#13162f' }}>
                 Cam &amp; Mic Verified • {submissionReceipt.warningsCount} Warnings
               </strong>
             </div>
@@ -1042,13 +1045,13 @@ export default function ExamPortal() {
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
             <button
               onClick={() => setStage('lobby')}
-              style={{ flex: 1, padding: '11px 16px', backgroundColor: '#004b93', color: '#ffffff', border: 'none', borderRadius: '6px', fontWeight: '800', fontSize: '13.5px', cursor: 'pointer' }}
+              style={{ flex: 1, padding: '11px 16px', backgroundColor: '#211d70', color: '#ffffff', border: 'none', borderRadius: '4px', fontWeight: '700', fontSize: '13.5px', cursor: 'pointer' }}
             >
               Return to Examination Lobby
             </button>
             <button
               onClick={() => navigate('/dashboard')}
-              style={{ padding: '11px 18px', backgroundColor: '#f8fafc', color: '#0f172a', border: '1px solid #cbd5e1', borderRadius: '6px', fontWeight: '700', fontSize: '13.5px', cursor: 'pointer' }}
+              style={{ padding: '11px 18px', backgroundColor: '#ffffff', color: '#211d70', border: '1px solid #211d70', borderRadius: '4px', fontWeight: '700', fontSize: '13.5px', cursor: 'pointer' }}
             >
               Go to Student Portal
             </button>
@@ -1074,11 +1077,11 @@ export default function ExamPortal() {
   const notAnsweredTotal = qs.length - answeredTotal - notVisitedTotal;
 
   return (
-    <div style={{ height: '100vh', width: '100vw', display: 'flex', flexDirection: 'column', backgroundColor: '#f3f5f9', overflow: 'hidden' }}>
-      {/* Top Official Exam Bar (Crisp University Navy + Gold Trim) */}
+    <div style={{ height: '100vh', width: '100vw', display: 'flex', flexDirection: 'column', backgroundColor: '#f4f5f8', overflow: 'hidden' }}>
+      {/* Top Official Exam Bar (BITS Navy + Gold Trim) */}
       <header
         style={{
-          backgroundColor: '#003366',
+          backgroundColor: '#13162f',
           color: '#ffffff',
           padding: '9px 18px',
           display: 'flex',
@@ -1093,8 +1096,8 @@ export default function ExamPortal() {
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
           <img src={bitsLogoBase64} alt="BITS" style={{ width: '36px', height: '36px', objectFit: 'contain' }} />
           <div>
-            <div style={{ fontSize: '14px', fontWeight: '800', color: '#ffffff' }}>
-              {activeExam.code}: {activeExam.title} <span style={{ color: '#fde047' }}>({activeExam.totalMarks} Marks)</span>
+            <div style={{ fontSize: '14px', fontWeight: '700', color: '#ffffff' }}>
+              {activeExam.code}: {activeExam.title} <span style={{ color: '#fcb900' }}>({activeExam.totalMarks} Marks)</span>
             </div>
             <div style={{ fontSize: '11px', color: '#dbeafe' }}>
               BITS Pilani Comprehensive Examination • {studentName} ({studentRoll})
@@ -1103,13 +1106,13 @@ export default function ExamPortal() {
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-          <div style={{ backgroundColor: '#b91c1c', border: '1px solid #fecaca', padding: '5px 12px', borderRadius: '5px', fontFamily: 'monospace', fontWeight: '800', fontSize: '13.5px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+          <div style={{ backgroundColor: '#e31e24', border: '1px solid #fecaca', padding: '5px 12px', borderRadius: '4px', fontFamily: 'monospace', fontWeight: '800', fontSize: '13.5px', display: 'flex', alignItems: 'center', gap: '6px' }}>
             <FaClock /> Time Left: {formatCountdown(activeWindow.remainingExamMs)}
           </div>
 
           <button
             onClick={() => setShowFullPaperModal(true)}
-            style={{ backgroundColor: '#ffffff', color: '#003366', border: 'none', padding: '7px 12px', borderRadius: '5px', fontSize: '12px', fontWeight: '700', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '5px' }}
+            style={{ backgroundColor: '#ffffff', color: '#211d70', border: 'none', padding: '7px 12px', borderRadius: '4px', fontSize: '12px', fontWeight: '700', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '5px' }}
           >
             <FaFileAlt /> Question Paper
           </button>
@@ -1117,7 +1120,7 @@ export default function ExamPortal() {
           {!isFullscreen && (
             <button
               onClick={reEnterFullscreen}
-              style={{ backgroundColor: '#fcb900', color: '#0f172a', border: 'none', padding: '7px 12px', borderRadius: '5px', fontSize: '12px', fontWeight: '800', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '5px' }}
+              style={{ backgroundColor: '#fcb900', color: '#13162f', border: 'none', padding: '7px 12px', borderRadius: '4px', fontSize: '12px', fontWeight: '800', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '5px' }}
             >
               <FaExpand /> Fullscreen
             </button>
@@ -1125,7 +1128,7 @@ export default function ExamPortal() {
 
           <button
             onClick={() => setShowSubmitConfirm(true)}
-            style={{ backgroundColor: '#16a34a', color: '#ffffff', border: 'none', padding: '7px 14px', borderRadius: '5px', fontSize: '12.5px', fontWeight: '800', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
+            style={{ backgroundColor: '#16a34a', color: '#ffffff', border: 'none', padding: '7px 14px', borderRadius: '4px', fontSize: '12.5px', fontWeight: '800', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
           >
             <FaPaperPlane /> Submit Exam
           </button>
@@ -1135,7 +1138,7 @@ export default function ExamPortal() {
       {/* Main Split CBT Workspace */}
       <div style={{ flex: 1, display: 'grid', gridTemplateColumns: '1fr 315px', overflow: 'hidden' }} className="exam_split_grid">
         {/* LEFT: Bright Clean Question Canvas */}
-        <div style={{ display: 'flex', flexDirection: 'column', overflow: 'hidden', backgroundColor: '#ffffff', borderRight: '1px solid #cbd5e1' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', overflow: 'hidden', backgroundColor: '#ffffff', borderRight: '1px solid #d8dbe4' }}>
           {/* Section Switcher Bar */}
           <div style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', padding: '9px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
@@ -1144,8 +1147,8 @@ export default function ExamPortal() {
                 style={{
                   padding: '6px 12px',
                   borderRadius: '4px',
-                  border: currentQ.part.startsWith('Part A') ? '1.5px solid #004b93' : '1px solid #cbd5e1',
-                  backgroundColor: currentQ.part.startsWith('Part A') ? '#004b93' : '#ffffff',
+                  border: currentQ.part.startsWith('Part A') ? '1.5px solid #211d70' : '1px solid #cbd5e1',
+                  backgroundColor: currentQ.part.startsWith('Part A') ? '#211d70' : '#ffffff',
                   color: currentQ.part.startsWith('Part A') ? '#ffffff' : '#334155',
                   fontSize: '12px',
                   fontWeight: '700',
@@ -1159,8 +1162,8 @@ export default function ExamPortal() {
                 style={{
                   padding: '6px 12px',
                   borderRadius: '4px',
-                  border: currentQ.part.startsWith('Part B') ? '1.5px solid #004b93' : '1px solid #cbd5e1',
-                  backgroundColor: currentQ.part.startsWith('Part B') ? '#004b93' : '#ffffff',
+                  border: currentQ.part.startsWith('Part B') ? '1.5px solid #211d70' : '1px solid #cbd5e1',
+                  backgroundColor: currentQ.part.startsWith('Part B') ? '#211d70' : '#ffffff',
                   color: currentQ.part.startsWith('Part B') ? '#ffffff' : '#334155',
                   fontSize: '12px',
                   fontWeight: '700',
@@ -1179,7 +1182,7 @@ export default function ExamPortal() {
           <div style={{ flex: 1, overflowY: 'auto', padding: '22px 26px', backgroundColor: '#ffffff' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', flexWrap: 'wrap', gap: '10px', borderBottom: '1px solid #e2e8f0', paddingBottom: '10px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <span style={{ backgroundColor: '#004b93', color: '#ffffff', padding: '4px 12px', borderRadius: '4px', fontSize: '13px', fontWeight: '800' }}>
+                <span style={{ backgroundColor: '#211d70', color: '#ffffff', padding: '4px 12px', borderRadius: '4px', fontSize: '13px', fontWeight: '700' }}>
                   Question {currentQ.number} of {qs.length}
                 </span>
                 <span style={{ fontSize: '12px', fontWeight: '700', color: '#334155' }}>
@@ -1187,7 +1190,7 @@ export default function ExamPortal() {
                 </span>
               </div>
 
-              <span style={{ backgroundColor: '#dcfce7', color: '#15803d', border: '1px solid #bbf7d0', padding: '4px 12px', borderRadius: '100px', fontSize: '12px', fontWeight: '800' }}>
+              <span style={{ backgroundColor: '#f4f6fb', color: '#211d70', border: '1px solid #d8dbe4', padding: '4px 12px', borderRadius: '4px', fontSize: '12px', fontWeight: '800' }}>
                 Marks: +{currentQ.marks}
               </span>
             </div>
@@ -1199,7 +1202,7 @@ export default function ExamPortal() {
                 borderRadius: '6px',
                 padding: '18px 20px',
                 fontSize: '15px',
-                color: '#0f172a',
+                color: '#13162f',
                 lineHeight: '1.65',
                 whiteSpace: 'pre-wrap',
                 marginBottom: '20px',
@@ -1221,8 +1224,8 @@ export default function ExamPortal() {
                       style={{
                         padding: '13px 16px',
                         borderRadius: '6px',
-                        border: isSel ? '2px solid #004b93' : '1px solid #cbd5e1',
-                        backgroundColor: isSel ? '#eff6ff' : '#ffffff',
+                        border: isSel ? '2px solid #211d70' : '1px solid #cbd5e1',
+                        backgroundColor: isSel ? '#f4f6fb' : '#ffffff',
                         cursor: 'pointer',
                         display: 'flex',
                         alignItems: 'center',
@@ -1235,7 +1238,7 @@ export default function ExamPortal() {
                           width: '26px',
                           height: '26px',
                           borderRadius: '50%',
-                          backgroundColor: isSel ? '#004b93' : '#f1f5f9',
+                          backgroundColor: isSel ? '#211d70' : '#f1f5f9',
                           border: isSel ? 'none' : '1px solid #cbd5e1',
                           color: isSel ? '#ffffff' : '#334155',
                           fontWeight: '800',
@@ -1248,7 +1251,7 @@ export default function ExamPortal() {
                       >
                         {label}
                       </span>
-                      <span style={{ fontSize: '14px', fontWeight: isSel ? '700' : '500', color: '#0f172a' }}>
+                      <span style={{ fontSize: '14px', fontWeight: isSel ? '700' : '500', color: '#13162f' }}>
                         {opt}
                       </span>
                     </div>
@@ -1258,7 +1261,7 @@ export default function ExamPortal() {
             ) : (
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '8px' }}>
-                  <strong style={{ fontSize: '13px', color: '#003366' }}>
+                  <strong style={{ fontSize: '13px', color: '#211d70' }}>
                     Type Your Step-by-Step Solution / Derivation:
                   </strong>
                   <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap' }}>
@@ -1347,7 +1350,7 @@ export default function ExamPortal() {
                 onClick={() => {
                   if (currentQIdx < qs.length - 1) goToQuestion(currentQIdx + 1);
                 }}
-                style={{ padding: '8px 18px', borderRadius: '5px', border: 'none', backgroundColor: '#004b93', color: '#ffffff', fontWeight: '800', fontSize: '13px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
+                style={{ padding: '8px 18px', borderRadius: '4px', border: 'none', backgroundColor: '#211d70', color: '#ffffff', fontWeight: '700', fontSize: '13px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
               >
                 Save &amp; Next <FaArrowRight />
               </button>
@@ -1356,7 +1359,7 @@ export default function ExamPortal() {
         </div>
 
         {/* RIGHT SIDEBAR: Light Institutional Candidate + Live Cam + Palette */}
-        <aside style={{ backgroundColor: '#f3f5f9', padding: '14px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+        <aside style={{ backgroundColor: '#f4f5f8', padding: '14px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '12px' }}>
           {/* Candidate & Live Proctoring Widget */}
           <div style={{ backgroundColor: '#ffffff', borderRadius: '6px', padding: '12px', border: '1px solid #cbd5e1' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', fontSize: '11px' }}>
@@ -1388,8 +1391,8 @@ export default function ExamPortal() {
           </div>
 
           {/* Question Palette */}
-          <div style={{ backgroundColor: '#ffffff', borderRadius: '6px', padding: '14px', border: '1px solid #cbd5e1' }}>
-            <strong style={{ fontSize: '13px', color: '#003366', display: 'block', marginBottom: '10px' }}>
+          <div style={{ backgroundColor: '#ffffff', borderRadius: '6px', padding: '14px', border: '1px solid #d8dbe4' }}>
+            <strong style={{ fontSize: '13px', color: '#211d70', display: 'block', marginBottom: '10px' }}>
               Question Palette (70 Marks)
             </strong>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '7px', marginBottom: '12px' }}>
@@ -1399,7 +1402,7 @@ export default function ExamPortal() {
                 const vis = visitedQuestions[idx];
                 let bg = '#f1f5f9';
                 let color = '#334155';
-                let border = currentQIdx === idx ? '2px solid #003366' : '1px solid #cbd5e1';
+                let border = currentQIdx === idx ? '2px solid #211d70' : '1px solid #cbd5e1';
                 if (ans && rev) {
                   bg = '#7e22ce';
                   color = '#ffffff';
@@ -1465,7 +1468,7 @@ export default function ExamPortal() {
             </p>
             <button
               onClick={reEnterFullscreen}
-              style={{ padding: '11px 22px', backgroundColor: '#004b93', color: '#ffffff', border: 'none', borderRadius: '6px', fontWeight: '800', fontSize: '14px', cursor: 'pointer' }}
+              style={{ padding: '11px 22px', backgroundColor: '#211d70', color: '#ffffff', border: 'none', borderRadius: '4px', fontWeight: '700', fontSize: '14px', cursor: 'pointer' }}
             >
               <FaExpand /> Return to Fullscreen Exam
             </button>
@@ -1475,19 +1478,19 @@ export default function ExamPortal() {
 
       {/* Full Question Paper Modal */}
       {showFullPaperModal && (
-        <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(15,23,42,0.65)', zIndex: 9998, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' }}>
-          <div style={{ backgroundColor: '#ffffff', color: '#0f172a', maxWidth: '860px', width: '100%', maxHeight: '88vh', borderRadius: '8px', display: 'flex', flexDirection: 'column', overflow: 'hidden', border: '1px solid #cbd5e1' }}>
-            <div style={{ backgroundColor: '#003366', color: '#ffffff', padding: '14px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(19, 22, 47, 0.72)', zIndex: 9998, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' }}>
+          <div style={{ backgroundColor: '#ffffff', color: '#13162f', maxWidth: '860px', width: '100%', maxHeight: '88vh', borderRadius: '6px', display: 'flex', flexDirection: 'column', overflow: 'hidden', border: '1px solid #d8dbe4' }}>
+            <div style={{ backgroundColor: '#13162f', borderBottom: '3px solid #fcb900', color: '#ffffff', padding: '14px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <strong>Complete Question Paper — {activeExam.code}: {activeExam.title} ({activeExam.totalMarks} Marks)</strong>
               <button onClick={() => setShowFullPaperModal(false)} style={{ background: 'none', border: 'none', color: '#ffffff', fontSize: '18px', cursor: 'pointer' }}><FaTimes /></button>
             </div>
             <div style={{ overflowY: 'auto', padding: '22px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
               {qs.map((q) => (
                 <div key={q.id} style={{ borderBottom: '1px solid #e2e8f0', paddingBottom: '12px' }}>
-                  <div style={{ fontSize: '12px', fontWeight: '800', color: '#004b93', marginBottom: '4px' }}>
+                  <div style={{ fontSize: '12px', fontWeight: '800', color: '#211d70', marginBottom: '4px' }}>
                     Q{q.number}. [{q.part}] ({q.marks} Marks) — {q.topic}
                   </div>
-                  <div style={{ fontSize: '13.5px', whiteSpace: 'pre-wrap', color: '#0f172a' }}>{q.text}</div>
+                  <div style={{ fontSize: '13.5px', whiteSpace: 'pre-wrap', color: '#13162f' }}>{q.text}</div>
                 </div>
               ))}
             </div>

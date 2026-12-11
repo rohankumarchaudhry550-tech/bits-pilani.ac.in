@@ -115,36 +115,36 @@ export default function StudentDashboard() {
       <div className="container">
         
         {/* Top welcome banner */}
-        <div className="dash_welcome_card" style={{ backgroundColor: '#ffffff', borderRadius: '6px', boxShadow: 'var(--shadow-sm)', padding: '25px 30px', marginBottom: '30px', borderLeft: '5px solid var(--secondary-blue)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '15px' }}>
+        <div className="dash_welcome_card" style={{ backgroundColor: '#ffffff', borderRadius: '6px', boxShadow: 'var(--shadow-sm)', padding: '24px 30px', marginBottom: '26px', borderTop: '4px solid #211d70', borderLeft: '5px solid #fcb900', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '15px' }}>
           <div>
-            <span style={{ fontSize: '13px', fontWeight: '700', color: 'var(--secondary-blue)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+            <span style={{ fontSize: '12px', fontWeight: '700', color: '#211d70', textTransform: 'uppercase', letterSpacing: '0.6px' }}>
               Welcome back
             </span>
-            <h1 className="dash_welcome_title" style={{ fontSize: '28px', color: 'var(--primary-dark)', fontWeight: '600', margin: '5px 0' }}>
+            <h1 className="dash_welcome_title" style={{ fontSize: '26px', color: '#13162f', fontWeight: '700', margin: '4px 0' }}>
               {studentName}
             </h1>
             <p style={{ fontSize: '14px', color: 'var(--text-gray)' }}>
-              WILP M.Tech in Artificial Intelligence & Machine Learning • <strong>BITS Pilani, Hyderabad Campus</strong>
+              WILP M.Tech in Artificial Intelligence &amp; Machine Learning • <strong>BITS Pilani, Hyderabad Campus</strong>
             </p>
           </div>
-          <div style={{ backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0', color: '#16a34a', padding: '10px 18px', borderRadius: '4px', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '13px', fontWeight: '600' }}>
-            <FaInfoCircle /> Partner Scheme: {corporatePartner}
+          <div style={{ backgroundColor: '#f4f6fb', border: '1px solid #d8dbe4', borderLeft: '4px solid #fcb900', color: '#211d70', padding: '10px 18px', borderRadius: '4px', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '13px', fontWeight: '600' }}>
+            <FaInfoCircle style={{ color: '#211d70' }} /> Partner Scheme: {corporatePartner}
           </div>
         </div>
 
         {/* Comprehensive Final Exam Datesheet & Academic Highlights Alert */}
-        <div className="dash_announcement_alert" style={{ backgroundColor: '#eff6ff', borderLeft: '5px solid #004b93', color: '#1e3a8a', padding: '20px 30px', borderRadius: '6px', boxShadow: 'var(--shadow-sm)', marginBottom: '30px', display: 'flex', alignItems: 'flex-start', gap: '15px' }}>
-          <FaCalendarAlt style={{ fontSize: '28px', marginTop: '2px', color: '#004b93', flexShrink: 0 }} />
+        <div className="dash_announcement_alert" style={{ backgroundColor: '#ffffff', border: '1px solid #e5e5e7', borderLeft: '5px solid #e31e24', color: '#13162f', padding: '20px 28px', borderRadius: '6px', boxShadow: 'var(--shadow-sm)', marginBottom: '26px', display: 'flex', alignItems: 'flex-start', gap: '15px' }}>
+          <FaCalendarAlt style={{ fontSize: '26px', marginTop: '2px', color: '#211d70', flexShrink: 0 }} />
           <div style={{ flex: 1 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '6px' }}>
-              <h4 style={{ fontSize: '16.5px', fontWeight: '700', color: '#1e3a8a', margin: 0 }}>
-                🎓 First Semester Comprehensive Final Examination Datesheet (16 Dec – 26 Dec 2026) Declared!
+              <h4 style={{ fontSize: '16.5px', fontWeight: '700', color: '#211d70', margin: 0 }}>
+                First Semester Comprehensive Final Examination Datesheet (16 Dec – 26 Dec 2026) Declared
               </h4>
-              <span style={{ backgroundColor: '#0284c7', color: '#ffffff', fontSize: '11px', fontWeight: '800', padding: '3px 10px', borderRadius: '12px', textTransform: 'uppercase' }}>
+              <span style={{ backgroundColor: '#fcb900', color: '#13162f', fontSize: '11px', fontWeight: '800', padding: '3px 10px', borderRadius: '4px', textTransform: 'uppercase' }}>
                 4 Papers • 2 to 3-Day Gaps • Christmas Holiday (25 Dec)
               </span>
             </div>
-            <p style={{ fontSize: '13.5px', lineHeight: '1.5', color: '#334155', margin: '0 0 12px' }}>
+            <p style={{ fontSize: '13.5px', lineHeight: '1.5', color: '#333333', margin: '0 0 14px' }}>
               The official datesheet for the First Semester Comprehensive Final Examinations is published: <strong>16 Dec 2026 (Wed) to 26 Dec 2026 (Sat)</strong> daily from <strong>06:00 PM to 09:00 PM IST (3.0 Hours)</strong>. All exams are structured with generous 2-to-3 day revision gaps and 25 Dec Christmas Gazetted Holiday. Rohan Kumar Chaudhry enters the final assessment holding <strong>Cohort Rank #1 (158/160 MST • 99/100 Practical Project)</strong>.
             </p>
             <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
@@ -154,18 +154,17 @@ export default function StudentDashboard() {
                   setActiveTab('mst');
                 }}
                 style={{
-                  backgroundColor: '#004b93',
+                  backgroundColor: '#211d70',
                   color: '#ffffff',
                   border: 'none',
-                  padding: '7px 16px',
+                  padding: '8px 16px',
                   borderRadius: '4px',
                   fontWeight: '700',
                   fontSize: '12.5px',
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '6px',
-                  boxShadow: '0 2px 5px rgba(0, 75, 147, 0.3)'
+                  gap: '6px'
                 }}
               >
                 <FaCalendarAlt /> View Final Exam Datesheet (16–26 Dec) →
@@ -176,18 +175,17 @@ export default function StudentDashboard() {
                   setIsHallTicketOpen(true);
                 }}
                 style={{
-                  backgroundColor: '#16a34a',
-                  color: '#ffffff',
-                  border: 'none',
-                  padding: '7px 16px',
+                  backgroundColor: '#ffffff',
+                  color: '#211d70',
+                  border: '1px solid #211d70',
+                  padding: '8px 16px',
                   borderRadius: '4px',
                   fontWeight: '700',
                   fontSize: '12.5px',
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '6px',
-                  boxShadow: '0 2px 5px rgba(22, 163, 74, 0.3)'
+                  gap: '6px'
                 }}
               >
                 <FaIdCard /> Download Final Admit Card (PDF)
@@ -195,38 +193,36 @@ export default function StudentDashboard() {
               <button
                 onClick={() => setIsFeeReceiptOpen(true)}
                 style={{
-                  backgroundColor: '#b91c1c',
-                  color: '#ffffff',
-                  border: 'none',
-                  padding: '7px 16px',
+                  backgroundColor: '#ffffff',
+                  color: '#13162f',
+                  border: '1px solid #d8dbe4',
+                  padding: '8px 16px',
                   borderRadius: '4px',
                   fontWeight: '700',
                   fontSize: '12.5px',
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '6px',
-                  boxShadow: '0 2px 5px rgba(185, 28, 28, 0.3)'
+                  gap: '6px'
                 }}
               >
-                <FaReceipt /> Exam Fee Receipt (₹3,500 Paid • PDF)
+                <FaReceipt style={{ color: '#e31e24' }} /> Exam Fee Receipt (₹3,500 Paid • PDF)
               </button>
               {isTodayAnExamDayIst() && (
                 <button
                   onClick={() => navigate('/exam-portal')}
                   style={{
-                    backgroundColor: '#004b93',
+                    backgroundColor: '#e31e24',
                     color: '#ffffff',
                     border: 'none',
-                    padding: '7px 16px',
+                    padding: '8px 16px',
                     borderRadius: '4px',
                     fontWeight: '700',
                     fontSize: '12.5px',
                     cursor: 'pointer',
                     display: 'flex',
                     alignItems: 'center',
-                    gap: '6px',
-                    boxShadow: '0 2px 5px rgba(0, 75, 147, 0.25)'
+                    gap: '6px'
                   }}
                 >
                   <FaLaptopCode /> Launch Today&apos;s Online Exam (70M) →
@@ -235,21 +231,20 @@ export default function StudentDashboard() {
               <button
                 onClick={() => setActiveTab('pyqs')}
                 style={{
-                  backgroundColor: '#7c3aed',
-                  color: '#ffffff',
-                  border: 'none',
-                  padding: '7px 16px',
+                  backgroundColor: '#ffffff',
+                  color: '#211d70',
+                  border: '1px solid #d8dbe4',
+                  padding: '8px 16px',
                   borderRadius: '4px',
                   fontWeight: '700',
                   fontSize: '12.5px',
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '6px',
-                  boxShadow: '0 2px 5px rgba(124, 58, 237, 0.3)'
+                  gap: '6px'
                 }}
               >
-                📑 5-Year PYQ Papers (70M)
+                5-Year PYQ Papers (70M)
               </button>
               <button
                 onClick={() => {
@@ -257,17 +252,20 @@ export default function StudentDashboard() {
                   setActiveTab('mst');
                 }}
                 style={{
-                  backgroundColor: '#ffffff',
-                  color: '#1d4ed8',
-                  border: '1px solid #bfdbfe',
-                  padding: '7px 14px',
+                  backgroundColor: '#f4f6fb',
+                  color: '#211d70',
+                  border: '1px solid #d8dbe4',
+                  padding: '8px 14px',
                   borderRadius: '4px',
                   fontWeight: '700',
                   fontSize: '12.5px',
-                  cursor: 'pointer'
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '6px'
                 }}
               >
-                🏆 View MST Results (Rank #1)
+                <FaTrophy style={{ color: '#b58b2a' }} /> View MST Results (Rank #1)
               </button>
             </div>
           </div>
@@ -278,189 +276,64 @@ export default function StudentDashboard() {
           className="dash_tabs_container"
           style={{
             display: 'flex',
-            gap: '12px',
+            gap: '10px',
             marginBottom: '25px',
             borderBottom: '2px solid #e2e8f0',
-            paddingBottom: '10px',
+            paddingBottom: '12px',
             overflowX: 'auto',
             WebkitOverflowScrolling: 'touch'
           }}
         >
-          <button
-            onClick={() => setActiveTab('mst')}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '10px',
-              padding: '12px 22px',
-              borderRadius: '6px',
-              border: activeTab === 'mst' ? '2px solid #1d4ed8' : '1px solid #cbd5e1',
-              backgroundColor: activeTab === 'mst' ? '#1d4ed8' : '#ffffff',
-              color: activeTab === 'mst' ? '#ffffff' : '#334155',
-              fontWeight: '700',
-              fontSize: '14px',
-              cursor: 'pointer',
-              boxShadow: activeTab === 'mst' ? '0 2px 6px rgba(29, 78, 216, 0.25)' : 'none',
-              transition: 'all 0.2s'
-            }}
-          >
-            <FaTrophy style={{ color: activeTab === 'mst' ? '#fef08a' : '#f59e0b' }} /> MST Results & Class Ranking
-            <span style={{
-              backgroundColor: activeTab === 'mst' ? '#fef08a' : '#16a34a',
-              color: activeTab === 'mst' ? '#854d0e' : '#ffffff',
-              padding: '2px 8px',
-              borderRadius: '12px',
-              fontSize: '11px',
-              fontWeight: '800'
-            }}>
-              Rank #1 (158/160)
-            </span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab('classtests')}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '10px',
-              padding: '12px 22px',
-              borderRadius: '6px',
-              border: activeTab === 'classtests' ? '2px solid #b91c1c' : '1px solid #cbd5e1',
-              backgroundColor: activeTab === 'classtests' ? '#b91c1c' : '#ffffff',
-              color: activeTab === 'classtests' ? '#ffffff' : '#334155',
-              fontWeight: '700',
-              fontSize: '14px',
-              cursor: 'pointer',
-              boxShadow: activeTab === 'classtests' ? '0 2px 6px rgba(185, 28, 28, 0.25)' : 'none',
-              transition: 'all 0.2s'
-            }}
-          >
-            <FaCalculator style={{ color: activeTab === 'classtests' ? '#fde047' : '#b91c1c' }} /> Class Tests (/30) &amp; Algebra Solutions
-            <span style={{
-              backgroundColor: activeTab === 'classtests' ? '#fde047' : '#b91c1c',
-              color: activeTab === 'classtests' ? '#0f172a' : '#ffffff',
-              padding: '2px 8px',
-              borderRadius: '12px',
-              fontSize: '11px',
-              fontWeight: '800'
-            }}>
-              29/30 • Rank 1
-            </span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab('videos')}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '10px',
-              padding: '12px 22px',
-              borderRadius: '6px',
-              border: activeTab === 'videos' ? '2px solid #004b93' : '1px solid #cbd5e1',
-              backgroundColor: activeTab === 'videos' ? '#004b93' : '#ffffff',
-              color: activeTab === 'videos' ? '#ffffff' : '#334155',
-              fontWeight: '700',
-              fontSize: '14px',
-              cursor: 'pointer',
-              boxShadow: activeTab === 'videos' ? '0 2px 6px rgba(0, 75, 147, 0.25)' : 'none',
-              transition: 'all 0.2s'
-            }}
-          >
-            <FaVideo style={{ color: activeTab === 'videos' ? '#fef08a' : '#004b93' }} /> Topic Video Lectures
-            <span style={{
-              backgroundColor: activeTab === 'videos' ? '#fef08a' : '#004b93',
-              color: activeTab === 'videos' ? '#0f172a' : '#ffffff',
-              padding: '2px 8px',
-              borderRadius: '12px',
-              fontSize: '11px',
-              fontWeight: '800'
-            }}>
-              {videoStatistics.totalLectures} Classes
-            </span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab('notes')}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '10px',
-              padding: '12px 22px',
-              borderRadius: '6px',
-              border: activeTab === 'notes' ? '2px solid var(--secondary-blue)' : '1px solid #cbd5e1',
-              backgroundColor: activeTab === 'notes' ? 'var(--secondary-blue)' : '#ffffff',
-              color: activeTab === 'notes' ? '#ffffff' : '#334155',
-              fontWeight: '700',
-              fontSize: '14px',
-              cursor: 'pointer',
-              boxShadow: activeTab === 'notes' ? '0 2px 6px rgba(0, 75, 147, 0.25)' : 'none',
-              transition: 'all 0.2s'
-            }}
-          >
-            <FaBookOpen /> Handwritten Notes (17 Aug – 04 Dec)
-            <span style={{
-              backgroundColor: activeTab === 'notes' ? '#ffffff' : 'var(--secondary-blue)',
-              color: activeTab === 'notes' ? 'var(--secondary-blue)' : '#ffffff',
-              padding: '2px 8px',
-              borderRadius: '12px',
-              fontSize: '11px',
-              fontWeight: '800'
-            }}>
-              {dailyNotes.length} Sessions
-            </span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab('pyqs')}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '10px',
-              padding: '12px 22px',
-              borderRadius: '6px',
-              border: activeTab === 'pyqs' ? '2px solid #7c3aed' : '1px solid #cbd5e1',
-              backgroundColor: activeTab === 'pyqs' ? '#7c3aed' : '#ffffff',
-              color: activeTab === 'pyqs' ? '#ffffff' : '#334155',
-              fontWeight: '700',
-              fontSize: '14px',
-              cursor: 'pointer',
-              boxShadow: activeTab === 'pyqs' ? '0 2px 6px rgba(124, 58, 237, 0.25)' : 'none',
-              transition: 'all 0.2s'
-            }}
-          >
-            <FaClipboardList /> Last 5-Year PYQ Papers (70M)
-            <span style={{
-              backgroundColor: activeTab === 'pyqs' ? '#fef08a' : '#7c3aed',
-              color: activeTab === 'pyqs' ? '#0f172a' : '#ffffff',
-              padding: '2px 8px',
-              borderRadius: '12px',
-              fontSize: '11px',
-              fontWeight: '800'
-            }}>
-              2021–2025
-            </span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab('overview')}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              padding: '12px 22px',
-              borderRadius: '6px',
-              border: activeTab === 'overview' ? '2px solid var(--secondary-blue)' : '1px solid #cbd5e1',
-              backgroundColor: activeTab === 'overview' ? 'var(--secondary-blue)' : '#ffffff',
-              color: activeTab === 'overview' ? '#ffffff' : '#334155',
-              fontWeight: '700',
-              fontSize: '14px',
-              cursor: 'pointer',
-              boxShadow: activeTab === 'overview' ? '0 2px 6px rgba(0, 75, 147, 0.25)' : 'none',
-              transition: 'all 0.2s'
-            }}
-          >
-            <FaChartLine /> Academic Overview & Timetable
-          </button>
+          {[
+            { id: 'mst', icon: <FaTrophy />, label: 'MST Results & Class Ranking', badge: 'Rank #1 (158/160)' },
+            { id: 'classtests', icon: <FaCalculator />, label: 'Class Tests (/30) & Algebra Solutions', badge: '29/30 • Rank 1' },
+            { id: 'videos', icon: <FaVideo />, label: 'Topic Video Lectures', badge: `${videoStatistics.totalLectures} Classes` },
+            { id: 'notes', icon: <FaBookOpen />, label: 'Handwritten Notes (17 Aug – 04 Dec)', badge: `${dailyNotes.length} Sessions` },
+            { id: 'pyqs', icon: <FaClipboardList />, label: 'Last 5-Year PYQ Papers (70M)', badge: '2021–2025' },
+            { id: 'overview', icon: <FaChartLine />, label: 'Academic Overview & Timetable', badge: null }
+          ].map((tab) => {
+            const isActive = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '9px',
+                  padding: '11px 18px',
+                  borderRadius: '4px',
+                  border: isActive ? '2px solid #211d70' : '1px solid #d8dbe4',
+                  borderBottom: isActive ? '3px solid #fcb900' : '1px solid #d8dbe4',
+                  backgroundColor: isActive ? '#211d70' : '#ffffff',
+                  color: isActive ? '#ffffff' : '#333333',
+                  fontWeight: '700',
+                  fontSize: '13.5px',
+                  cursor: 'pointer',
+                  boxShadow: isActive ? '0 3px 8px rgba(33, 29, 112, 0.2)' : 'none',
+                  transition: 'all 0.2s',
+                  whiteSpace: 'nowrap'
+                }}
+              >
+                <span style={{ color: isActive ? '#fcb900' : '#211d70', display: 'inline-flex' }}>{tab.icon}</span>
+                {tab.label}
+                {tab.badge && (
+                  <span
+                    style={{
+                      backgroundColor: isActive ? '#fcb900' : '#f4f6fb',
+                      color: isActive ? '#13162f' : '#211d70',
+                      padding: '2px 8px',
+                      borderRadius: '4px',
+                      fontSize: '11px',
+                      fontWeight: '800'
+                    }}
+                  >
+                    {tab.badge}
+                  </span>
+                )}
+              </button>
+            );
+          })}
         </div>
 
         {/* Tab Content Display */}
@@ -483,9 +356,10 @@ export default function StudentDashboard() {
               
               {/* Quick Jump to Notes Banner */}
               <div style={{
-                backgroundColor: '#eff6ff',
-                border: '1.5px solid #bfdbfe',
-                borderRadius: '8px',
+                backgroundColor: '#ffffff',
+                border: '1px solid #d8dbe4',
+                borderLeft: '5px solid #211d70',
+                borderRadius: '6px',
                 padding: '18px 24px',
                 display: 'flex',
                 justifyContent: 'space-between',
@@ -494,10 +368,10 @@ export default function StudentDashboard() {
                 gap: '15px'
               }}>
                 <div>
-                  <span style={{ fontSize: '11.5px', fontWeight: '700', color: '#1d4ed8', textTransform: 'uppercase' }}>
-                    📚 Complete Lecture Notes & Syllabus Archive
+                  <span style={{ fontSize: '11.5px', fontWeight: '700', color: '#211d70', textTransform: 'uppercase' }}>
+                    Complete Lecture Notes &amp; Syllabus Archive
                   </span>
-                  <h4 style={{ fontSize: '16.5px', color: '#1e3a8a', fontWeight: '700', margin: '3px 0 2px' }}>
+                  <h4 style={{ fontSize: '16.5px', color: '#13162f', fontWeight: '700', margin: '3px 0 2px' }}>
                     {dailyNotes.length} Recorded Sessions (17 Aug 2026 – 04 Dec 2026)
                   </h4>
                   <p style={{ fontSize: '12.5px', color: '#475569', margin: 0 }}>
@@ -507,11 +381,11 @@ export default function StudentDashboard() {
                 <button
                   onClick={() => setActiveTab('notes')}
                   style={{
-                    backgroundColor: 'var(--secondary-blue)',
+                    backgroundColor: '#211d70',
                     color: '#ffffff',
                     border: 'none',
                     padding: '9px 18px',
-                    borderRadius: '5px',
+                    borderRadius: '4px',
                     fontWeight: '700',
                     fontSize: '13px',
                     cursor: 'pointer'
@@ -523,9 +397,10 @@ export default function StudentDashboard() {
 
               {/* Quick Jump to Video Lectures Banner */}
               <div style={{
-                backgroundColor: '#f0fdf4',
-                border: '1.5px solid #bbf7d0',
-                borderRadius: '8px',
+                backgroundColor: '#ffffff',
+                border: '1px solid #d8dbe4',
+                borderLeft: '5px solid #fcb900',
+                borderRadius: '6px',
                 padding: '18px 24px',
                 display: 'flex',
                 justifyContent: 'space-between',
@@ -534,10 +409,10 @@ export default function StudentDashboard() {
                 gap: '15px'
               }}>
                 <div>
-                  <span style={{ fontSize: '11.5px', fontWeight: '700', color: '#16a34a', textTransform: 'uppercase' }}>
-                    🎥 Topic-Wise Video Lecture Archives
+                  <span style={{ fontSize: '11.5px', fontWeight: '700', color: '#211d70', textTransform: 'uppercase' }}>
+                    Topic-Wise Video Lecture Archives
                   </span>
-                  <h4 style={{ fontSize: '16.5px', color: '#14532d', fontWeight: '700', margin: '3px 0 2px' }}>
+                  <h4 style={{ fontSize: '16.5px', color: '#13162f', fontWeight: '700', margin: '3px 0 2px' }}>
                     {videoStatistics.totalLectures} Recorded HD Lectures &amp; Masterclasses ({videoStatistics.totalHours})
                   </h4>
                   <p style={{ fontSize: '12.5px', color: '#475569', margin: 0 }}>
@@ -547,11 +422,11 @@ export default function StudentDashboard() {
                 <button
                   onClick={() => setActiveTab('videos')}
                   style={{
-                    backgroundColor: '#16a34a',
+                    backgroundColor: '#211d70',
                     color: '#ffffff',
                     border: 'none',
                     padding: '9px 18px',
-                    borderRadius: '5px',
+                    borderRadius: '4px',
                     fontWeight: '700',
                     fontSize: '13px',
                     cursor: 'pointer',
@@ -713,34 +588,35 @@ export default function StudentDashboard() {
               borderRadius: '6px',
               boxShadow: 'var(--shadow-sm)',
               padding: '30px',
-              borderTop: '4px solid #059669',
-              borderLeft: '5px solid #059669'
+              borderTop: '4px solid #211d70',
+              borderLeft: '5px solid #fcb900'
             }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '18px', borderBottom: '2px solid var(--border-light)', paddingBottom: '12px', flexWrap: 'wrap', gap: '10px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <FaBrain style={{ color: '#059669', fontSize: '24px' }} />
+                  <FaBrain style={{ color: '#211d70', fontSize: '24px' }} />
                   <div>
-                    <h3 style={{ fontSize: '20px', color: 'var(--primary-dark)', fontWeight: '600', margin: 0 }}>
+                    <h3 style={{ fontSize: '20px', color: '#13162f', fontWeight: '700', margin: 0 }}>
                       Advanced Machine Learning Lab Practical Capstone Project
                     </h3>
                     <span style={{ fontSize: '13px', color: 'var(--text-gray)' }}>
-                      BITS F113-PR • Enterprise Industrial AI Component • Graded & Certified
+                      BITS F113-PR • Enterprise Industrial AI Component • Graded &amp; Certified
                     </span>
                   </div>
                 </div>
                 <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                  <span style={{ backgroundColor: '#dcfce7', border: '1px solid #bbf7d0', color: '#15803d', padding: '6px 14px', borderRadius: '20px', fontSize: '12.5px', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <FaStar /> Score: 99.0 / 100 (Grade A+)
+                  <span style={{ backgroundColor: '#f4f6fb', border: '1px solid #fcb900', color: '#211d70', padding: '6px 14px', borderRadius: '4px', fontSize: '12.5px', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <FaStar style={{ color: '#b58b2a' }} /> Score: 99.0 / 100 (Grade A+)
                   </span>
-                  <span style={{ backgroundColor: '#eff6ff', border: '1px solid #bfdbfe', color: '#1e40af', padding: '6px 14px', borderRadius: '20px', fontSize: '12.5px', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <FaMedal /> Rank #1 of 45
+                  <span style={{ backgroundColor: '#211d70', color: '#ffffff', padding: '6px 14px', borderRadius: '4px', fontSize: '12.5px', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <FaMedal style={{ color: '#fcb900' }} /> Rank #1 of 45
                   </span>
                 </div>
               </div>
 
               <div style={{
-                background: 'linear-gradient(135deg, #064e3b 0%, #047857 100%)',
-                borderRadius: '8px',
+                background: 'linear-gradient(135deg, #13162f 0%, #211d70 72%, #2b268f 100%)',
+                borderBottom: '3px solid #fcb900',
+                borderRadius: '6px',
                 padding: '22px 24px',
                 color: '#ffffff',
                 marginBottom: '20px',
@@ -751,19 +627,19 @@ export default function StudentDashboard() {
                 gap: '15px'
               }}>
                 <div style={{ flex: '1 1 500px' }}>
-                  <span style={{ backgroundColor: 'rgba(255,255,255,0.2)', padding: '3px 8px', borderRadius: '4px', fontSize: '11px', fontWeight: '800', textTransform: 'uppercase' }}>
+                  <span style={{ backgroundColor: '#fcb900', color: '#13162f', padding: '3px 8px', borderRadius: '4px', fontSize: '11px', fontWeight: '800', textTransform: 'uppercase' }}>
                     Project Title
                   </span>
-                  <h4 style={{ fontSize: '17px', fontWeight: '700', margin: '6px 0 8px', color: '#ffffff', lineHeight: '1.4' }}>
-                    Enterprise Predictive Maintenance & Degradation Prognostics using Physics-Informed Neural Networks (PINNs) and Temporal Graph Transformers
+                  <h4 style={{ fontSize: '17px', fontWeight: '700', margin: '8px 0 8px', color: '#ffffff', lineHeight: '1.4' }}>
+                    Enterprise Predictive Maintenance &amp; Degradation Prognostics using Physics-Informed Neural Networks (PINNs) and Temporal Graph Transformers
                   </h4>
-                  <p style={{ fontSize: '12.5px', color: '#d1fae5', margin: 0, lineHeight: '1.45' }}>
+                  <p style={{ fontSize: '12.5px', color: '#dbeafe', margin: 0, lineHeight: '1.45' }}>
                     Multimodal turbomachinery digital twin integrating Navier-Cauchy continuum mechanics with 8-head spatio-temporal graph attention. Edge-compiled via ONNX FP16 inside Docker.
                   </p>
                 </div>
 
-                <div style={{ textAlign: 'center', minWidth: '150px', backgroundColor: 'rgba(255,255,255,0.12)', border: '1.5px solid rgba(255,255,255,0.3)', padding: '12px 18px', borderRadius: '6px' }}>
-                  <span style={{ fontSize: '11px', textTransform: 'uppercase', color: '#a7f3d0', fontWeight: '700' }}>Marks Awarded</span>
+                <div style={{ textAlign: 'center', minWidth: '150px', backgroundColor: 'rgba(255,255,255,0.1)', border: '1.5px solid #fcb900', padding: '12px 18px', borderRadius: '6px' }}>
+                  <span style={{ fontSize: '11px', textTransform: 'uppercase', color: '#fcb900', fontWeight: '700' }}>Marks Awarded</span>
                   <div style={{ fontSize: '32px', fontWeight: '900', color: '#ffffff' }}>99 / 100</div>
                   <span style={{ fontSize: '11.5px', color: '#fef08a', fontWeight: '700' }}>Grade A+ Distinction</span>
                 </div>
@@ -773,43 +649,43 @@ export default function StudentDashboard() {
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '12px', marginBottom: '20px' }}>
                 <div style={{ backgroundColor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '6px', padding: '12px' }}>
                   <div style={{ fontSize: '11px', fontWeight: '700', color: '#64748b' }}>1. Problem Formulation</div>
-                  <div style={{ fontSize: '16px', fontWeight: '800', color: '#059669', margin: '2px 0' }}>25 / 25</div>
+                  <div style={{ fontSize: '16px', fontWeight: '800', color: '#211d70', margin: '2px 0' }}>25 / 25</div>
                   <div style={{ fontSize: '11px', color: '#475569' }}>Navier-Cauchy PDE derivation</div>
                 </div>
                 <div style={{ backgroundColor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '6px', padding: '12px' }}>
                   <div style={{ fontSize: '11px', fontWeight: '700', color: '#64748b' }}>2. Sensor Pipeline</div>
-                  <div style={{ fontSize: '16px', fontWeight: '800', color: '#059669', margin: '2px 0' }}>20 / 20</div>
+                  <div style={{ fontSize: '16px', fontWeight: '800', color: '#211d70', margin: '2px 0' }}>20 / 20</div>
                   <div style={{ fontSize: '11px', color: '#475569' }}>128-channel wavelet FFT</div>
                 </div>
                 <div style={{ backgroundColor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '6px', padding: '12px' }}>
                   <div style={{ fontSize: '11px', fontWeight: '700', color: '#64748b' }}>3. Novel Architecture</div>
-                  <div style={{ fontSize: '16px', fontWeight: '800', color: '#059669', margin: '2px 0' }}>25 / 25</div>
+                  <div style={{ fontSize: '16px', fontWeight: '800', color: '#211d70', margin: '2px 0' }}>25 / 25</div>
                   <div style={{ fontSize: '11px', color: '#475569' }}>PINN + Temporal GATv2</div>
                 </div>
                 <div style={{ backgroundColor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '6px', padding: '12px' }}>
                   <div style={{ fontSize: '11px', fontWeight: '700', color: '#64748b' }}>4. Empirical Benchmarks</div>
-                  <div style={{ fontSize: '16px', fontWeight: '800', color: '#059669', margin: '2px 0' }}>15 / 15</div>
+                  <div style={{ fontSize: '16px', fontWeight: '800', color: '#211d70', margin: '2px 0' }}>15 / 15</div>
                   <div style={{ fontSize: '11px', color: '#475569' }}>99.2% Acc • 0.994 AUC</div>
                 </div>
                 <div style={{ backgroundColor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '6px', padding: '12px' }}>
                   <div style={{ fontSize: '11px', fontWeight: '700', color: '#64748b' }}>5. Edge Deployment</div>
-                  <div style={{ fontSize: '16px', fontWeight: '800', color: '#059669', margin: '2px 0' }}>14 / 15</div>
-                  <div style={{ fontSize: '11px', color: '#475569' }}>Docker & ONNX (12.4ms)</div>
+                  <div style={{ fontSize: '16px', fontWeight: '800', color: '#211d70', margin: '2px 0' }}>14 / 15</div>
+                  <div style={{ fontSize: '11px', color: '#475569' }}>Docker &amp; ONNX (12.4ms)</div>
                 </div>
               </div>
 
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', borderTop: '1px solid #f1f5f9', paddingTop: '16px' }}>
                 <div style={{ fontSize: '12.5px', color: '#475569' }}>
-                  👤 <strong>Evaluator:</strong> Dr. K. Patel (Associate Professor, CSIS) • 📅 Evaluated: 15 Nov 2026
+                  <strong>Evaluator:</strong> Dr. K. Patel (Associate Professor, CSIS) • Evaluated: 15 Nov 2026
                 </div>
                 <button
                   onClick={() => setActiveTab('mst')}
                   style={{
-                    backgroundColor: '#059669',
+                    backgroundColor: '#211d70',
                     color: '#ffffff',
                     border: 'none',
                     padding: '9px 18px',
-                    borderRadius: '5px',
+                    borderRadius: '4px',
                     fontWeight: '700',
                     fontSize: '13px',
                     cursor: 'pointer',
@@ -818,7 +694,7 @@ export default function StudentDashboard() {
                     gap: '6px'
                   }}
                 >
-                  <FaBrain /> View Full Practical Project & Codebase →
+                  <FaBrain /> View Full Practical Project &amp; Codebase →
                 </button>
               </div>
             </div>
@@ -1275,12 +1151,12 @@ export default function StudentDashboard() {
                   <strong>{corporatePartner}</strong>
                 </div>
 
-                <div style={{ backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '6px', padding: '14px' }}>
-                  <span style={{ color: '#15803d', display: 'block', fontSize: '11px', fontWeight: '700', textTransform: 'uppercase' }}>MST Exam Status</span>
-                  <strong style={{ color: '#16a34a', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '6px', marginTop: '2px' }}>
-                    🏆 Rank #1 of 45 (Topper)
+                <div style={{ backgroundColor: '#f4f6fb', border: '1px solid #d8dbe4', borderLeft: '4px solid #fcb900', borderRadius: '4px', padding: '14px' }}>
+                  <span style={{ color: '#211d70', display: 'block', fontSize: '11px', fontWeight: '700', textTransform: 'uppercase' }}>MST Exam Status</span>
+                  <strong style={{ color: '#13162f', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '6px', marginTop: '2px' }}>
+                    <FaTrophy style={{ color: '#b58b2a' }} /> Rank #1 of 45 (Topper)
                   </strong>
-                  <span style={{ color: '#166534', display: 'block', fontSize: '12px', marginTop: '4px', fontWeight: '600' }}>
+                  <span style={{ color: '#211d70', display: 'block', fontSize: '12px', marginTop: '4px', fontWeight: '600' }}>
                     Score: 158.0 / 160 (98.75%)
                   </span>
                   <span style={{ color: '#64748b', display: 'block', fontSize: '11px', marginTop: '2px' }}>
@@ -1294,7 +1170,7 @@ export default function StudentDashboard() {
                     style={{
                       width: '100%',
                       padding: '10px',
-                      backgroundColor: '#1d4ed8',
+                      backgroundColor: '#211d70',
                       color: '#ffffff',
                       border: 'none',
                       borderRadius: '4px',
@@ -1307,7 +1183,7 @@ export default function StudentDashboard() {
                       gap: '8px'
                     }}
                   >
-                    <FaTrophy style={{ color: '#fef08a' }} /> MST Scorecard & Ranking
+                    <FaTrophy style={{ color: '#fcb900' }} /> MST Scorecard &amp; Ranking
                   </button>
 
                   <button
@@ -1315,7 +1191,7 @@ export default function StudentDashboard() {
                     style={{
                       width: '100%',
                       padding: '10px',
-                      backgroundColor: '#004b93',
+                      backgroundColor: '#13162f',
                       color: '#ffffff',
                       border: 'none',
                       borderRadius: '4px',
@@ -1328,7 +1204,7 @@ export default function StudentDashboard() {
                       gap: '8px'
                     }}
                   >
-                    <FaVideo style={{ color: '#fef08a' }} /> Watch Video Lectures (61)
+                    <FaVideo style={{ color: '#fcb900' }} /> Watch Video Lectures (61)
                   </button>
 
                   <button
@@ -1336,9 +1212,9 @@ export default function StudentDashboard() {
                     style={{
                       width: '100%',
                       padding: '10px',
-                      backgroundColor: 'var(--secondary-blue)',
-                      color: '#ffffff',
-                      border: 'none',
+                      backgroundColor: '#ffffff',
+                      color: '#211d70',
+                      border: '1px solid #211d70',
                       borderRadius: '4px',
                       fontWeight: '700',
                       fontSize: '12.5px',

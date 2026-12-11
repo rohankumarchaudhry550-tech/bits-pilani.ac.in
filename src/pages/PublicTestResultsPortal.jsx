@@ -18,11 +18,12 @@ export default function PublicTestResultsPortal() {
         <div
           style={{
             backgroundColor: '#ffffff',
-            borderRadius: '8px',
+            borderRadius: '6px',
             padding: '18px 24px',
             marginBottom: '22px',
             boxShadow: 'var(--shadow-sm)',
-            borderLeft: '5px solid #004b93',
+            borderTop: '4px solid #211d70',
+            borderLeft: '5px solid #fcb900',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
@@ -31,13 +32,14 @@ export default function PublicTestResultsPortal() {
           }}
         >
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px', flexWrap: 'wrap' }}>
               <span
                 style={{
-                  backgroundColor: '#dcfce7',
-                  color: '#15803d',
+                  backgroundColor: '#f4f6fb',
+                  border: '1px solid #fcb900',
+                  color: '#211d70',
                   padding: '3px 10px',
-                  borderRadius: '12px',
+                  borderRadius: '4px',
                   fontSize: '11px',
                   fontWeight: '800',
                   display: 'inline-flex',
@@ -47,11 +49,11 @@ export default function PublicTestResultsPortal() {
               >
                 <FaLockOpen /> PUBLIC OPEN PORTAL (NO LOGIN REQUIRED)
               </span>
-              <span style={{ fontSize: '12px', color: '#64748b', fontWeight: '600' }}>
+              <span style={{ fontSize: '12px', color: 'var(--text-gray)', fontWeight: '600' }}>
                 BITS Pilani, Hyderabad Campus • WILP M.Tech AI/ML
               </span>
             </div>
-            <h1 style={{ fontSize: '22px', fontWeight: '800', color: '#0f172a', margin: 0 }}>
+            <h1 style={{ fontSize: '22px', fontWeight: '700', color: '#13162f', margin: 0 }}>
               Academic Results (/30), Algebra Solutions &amp; Complete Study Archives
             </h1>
           </div>
@@ -61,10 +63,10 @@ export default function PublicTestResultsPortal() {
               to="/"
               style={{
                 padding: '8px 14px',
-                borderRadius: '6px',
+                borderRadius: '4px',
                 border: '1px solid #cbd5e1',
                 backgroundColor: '#ffffff',
-                color: '#334155',
+                color: '#211d70',
                 fontSize: '12.5px',
                 fontWeight: '700',
                 textDecoration: 'none',
@@ -79,8 +81,8 @@ export default function PublicTestResultsPortal() {
               to="/studentlogin"
               style={{
                 padding: '8px 16px',
-                borderRadius: '6px',
-                backgroundColor: '#004b93',
+                borderRadius: '4px',
+                backgroundColor: '#211d70',
                 color: '#ffffff',
                 fontSize: '12.5px',
                 fontWeight: '700',
@@ -93,82 +95,39 @@ export default function PublicTestResultsPortal() {
         </div>
 
         {/* Public Portal Section Tabs */}
-        <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginBottom: '22px' }}>
-          <button
-            onClick={() => setPublicTab('classtests')}
-            style={{
-              padding: '11px 18px',
-              borderRadius: '6px',
-              border: publicTab === 'classtests' ? '2px solid #b91c1c' : '1px solid #cbd5e1',
-              backgroundColor: publicTab === 'classtests' ? '#b91c1c' : '#ffffff',
-              color: publicTab === 'classtests' ? '#ffffff' : '#334155',
-              fontWeight: '800',
-              fontSize: '13.5px',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px'
-            }}
-          >
-            <FaCalculator /> Class Tests (/30) &amp; All 45 Algebra Solutions
-          </button>
-
-          <button
-            onClick={() => setPublicTab('notes')}
-            style={{
-              padding: '11px 18px',
-              borderRadius: '6px',
-              border: publicTab === 'notes' ? '2px solid #004b93' : '1px solid #cbd5e1',
-              backgroundColor: publicTab === 'notes' ? '#004b93' : '#ffffff',
-              color: publicTab === 'notes' ? '#ffffff' : '#334155',
-              fontWeight: '800',
-              fontSize: '13.5px',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px'
-            }}
-          >
-            <FaBookOpen /> Lecture Notes (17 Aug – 04 Dec • {dailyNotes.length} Days)
-          </button>
-
-          <button
-            onClick={() => setPublicTab('videos')}
-            style={{
-              padding: '11px 18px',
-              borderRadius: '6px',
-              border: publicTab === 'videos' ? '2px solid #059669' : '1px solid #cbd5e1',
-              backgroundColor: publicTab === 'videos' ? '#059669' : '#ffffff',
-              color: publicTab === 'videos' ? '#ffffff' : '#334155',
-              fontWeight: '800',
-              fontSize: '13.5px',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px'
-            }}
-          >
-            <FaVideo /> Video Lectures ({videoStatistics.totalLectures} HD Sessions)
-          </button>
-
-          <button
-            onClick={() => setPublicTab('fees')}
-            style={{
-              padding: '11px 18px',
-              borderRadius: '6px',
-              border: publicTab === 'fees' ? '2px solid #b45309' : '1px solid #cbd5e1',
-              backgroundColor: publicTab === 'fees' ? '#b45309' : '#ffffff',
-              color: publicTab === 'fees' ? '#ffffff' : '#334155',
-              fontWeight: '800',
-              fontSize: '13.5px',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px'
-            }}
-          >
-            <FaReceipt /> Exam Fee Receipt (₹3,500 Paid • PDF)
-          </button>
+        <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginBottom: '22px', borderBottom: '2px solid #e2e8f0', paddingBottom: '12px' }}>
+          {[
+            { key: 'classtests', icon: <FaCalculator />, label: 'Class Tests (/30) & All 45 Algebra Solutions' },
+            { key: 'notes', icon: <FaBookOpen />, label: `Lecture Notes (17 Aug – 04 Dec • ${dailyNotes.length} Days)` },
+            { key: 'videos', icon: <FaVideo />, label: `Video Lectures (${videoStatistics.totalLectures} HD Sessions)` },
+            { key: 'fees', icon: <FaReceipt />, label: 'Exam Fee Receipt (₹3,500 Paid • PDF)' }
+          ].map((tab) => {
+            const isActive = publicTab === tab.key;
+            return (
+              <button
+                key={tab.key}
+                onClick={() => setPublicTab(tab.key)}
+                style={{
+                  padding: '10px 18px',
+                  borderRadius: '4px',
+                  border: isActive ? '2px solid #211d70' : '1px solid #d8dbe4',
+                  borderBottom: isActive ? '3px solid #fcb900' : '1px solid #d8dbe4',
+                  backgroundColor: isActive ? '#211d70' : '#ffffff',
+                  color: isActive ? '#ffffff' : '#333333',
+                  fontWeight: '700',
+                  fontSize: '13.5px',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  transition: 'all 0.2s'
+                }}
+              >
+                <span style={{ color: isActive ? '#fcb900' : '#211d70', display: 'inline-flex' }}>{tab.icon}</span>
+                {tab.label}
+              </button>
+            );
+          })}
         </div>
 
         {publicTab === 'classtests' ? (

@@ -5,6 +5,10 @@
 :root {
   --primary-dark: #13162f;       /* Deep navy blue for headers & footers */
   --primary-blue: #0b1a30;       /* Darker body/nav navy */
+  --bits-indigo: #211d70;        /* Official BITS Pilani primary indigo */
+  --bits-red: #e31e24;           /* Official BITS Pilani crimson red */
+  --bits-surface: #f4f5f8;       /* Unified portal page background */
+  --bits-navy-gradient: linear-gradient(135deg, #13162f 0%, #211d70 72%, #2b268f 100%);
   --secondary-blue: #0089F7;     /* Vibrant action blue for links and icons */
   --accent-gold: #b58b2a;        /* BITS gold theme */
   --accent-gold-light: #fcb900;  /* Bright gold for hover accent */
@@ -27,6 +31,13 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
 body {

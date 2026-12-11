@@ -72,15 +72,20 @@ export default function Login() {
 
   return (
     <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '36px 20px', backgroundColor: '#f4f5f8' }}>
-      <div style={{ width: '100%', maxWidth: '420px', backgroundColor: '#ffffff', borderTop: '4px solid var(--accent-gold)', borderRadius: '6px', boxShadow: 'var(--shadow-lg)', padding: '34px 30px' }}>
-        
+      <div style={{ width: '100%', maxWidth: '420px', backgroundColor: '#ffffff', borderTop: '4px solid #211d70', borderRadius: '6px', boxShadow: 'var(--shadow-lg)', overflow: 'hidden' }}>
+        <div style={{ display: 'flex', height: '3px', width: '100%' }}>
+          <span style={{ flex: 1, backgroundColor: '#0089F7' }} />
+          <span style={{ flex: 1, backgroundColor: '#e31e24' }} />
+          <span style={{ flex: 1, backgroundColor: '#fcb900' }} />
+        </div>
+        <div style={{ padding: '32px 30px' }}>
         <div style={{ textAlign: 'center', marginBottom: '24px' }}>
           <img 
             src="/bits-logo.webp" 
             alt="BITS Logo" 
             style={{ height: '55px', margin: '0 auto 12px', display: 'block', objectFit: 'contain' }} 
           />
-          <h2 style={{ fontSize: '20px', color: 'var(--primary-dark)', fontWeight: '600' }}>Student Portal Login</h2>
+          <h2 style={{ fontSize: '20px', color: '#211d70', fontWeight: '700' }}>Student Portal Login</h2>
           <p style={{ fontSize: '13px', color: 'var(--text-gray)', marginTop: '5px' }}>Work Integrated Learning Programmes (WILP)</p>
         </div>
 
@@ -125,9 +130,9 @@ export default function Login() {
 
           <button 
             type="submit" 
-            style={{ width: '100%', padding: '14px', backgroundColor: 'var(--primary-dark)', color: '#ffffff', border: 'none', borderRadius: '4px', fontSize: '14px', fontWeight: '600', letterSpacing: '0.5px', cursor: 'pointer', transition: 'background-color 0.2s' }}
-            onMouseEnter={(e) => e.target.style.backgroundColor = 'var(--secondary-blue)'}
-            onMouseLeave={(e) => e.target.style.backgroundColor = 'var(--primary-dark)'}
+            style={{ width: '100%', padding: '14px', backgroundColor: '#211d70', color: '#ffffff', border: 'none', borderRadius: '4px', fontSize: '14px', fontWeight: '700', letterSpacing: '0.5px', cursor: 'pointer', transition: 'background-color 0.2s' }}
+            onMouseEnter={(e) => e.target.style.backgroundColor = '#13162f'}
+            onMouseLeave={(e) => e.target.style.backgroundColor = '#211d70'}
           >
             LOG IN
           </button>
@@ -140,22 +145,24 @@ export default function Login() {
               display: 'block',
               width: '100%',
               padding: '11px 14px',
-              backgroundColor: '#f0fdf4',
-              border: '1.5px solid #16a34a',
-              color: '#15803d',
-              borderRadius: '6px',
+              backgroundColor: '#f4f6fb',
+              border: '1px solid #d8dbe4',
+              borderLeft: '4px solid #fcb900',
+              color: '#211d70',
+              borderRadius: '4px',
               fontWeight: '700',
               fontSize: '12.5px',
               textDecoration: 'none',
               marginBottom: '14px'
             }}
           >
-            🔓 Open Access (No Login): Class Test Results (/30), Algebra Questions &amp; All 45 Solutions →
+            Open Access (No Login): Class Test Results (/30), Algebra Questions &amp; Solutions →
           </Link>
           <p>Please enter your corporate email address to log in.</p>
           <p style={{ marginTop: '5px' }}>Forgot Password? Contact BITS WILP Admin.</p>
         </div>
 
+        </div>
       </div>
     </div>
   );

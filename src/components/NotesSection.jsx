@@ -408,10 +408,11 @@ export default function NotesSection({ onOpenVideoLectures }) {
         className="notes_header_card"
         style={{
           backgroundColor: '#ffffff',
-          borderRadius: '8px',
+          borderRadius: '6px',
           padding: '24px 30px',
           boxShadow: 'var(--shadow-sm)',
-          borderLeft: '5px solid var(--secondary-blue)',
+          borderTop: '4px solid #211d70',
+          borderLeft: '5px solid #fcb900',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -420,16 +421,16 @@ export default function NotesSection({ onOpenVideoLectures }) {
         }}
       >
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-            <span style={{ backgroundColor: '#eff6ff', color: 'var(--secondary-blue)', padding: '3px 10px', borderRadius: '12px', fontSize: '11.5px', fontWeight: '700', textTransform: 'uppercase' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px', flexWrap: 'wrap' }}>
+            <span style={{ backgroundColor: '#f4f6fb', border: '1px solid #d8dbe4', color: '#211d70', padding: '3px 10px', borderRadius: '4px', fontSize: '11.5px', fontWeight: '700', textTransform: 'uppercase' }}>
               BITS Pilani WILP M.Tech AI/ML
             </span>
-            <span style={{ backgroundColor: '#fef2f2', color: '#b91c1c', padding: '3px 10px', borderRadius: '12px', fontSize: '11.5px', fontWeight: '700' }}>
+            <span style={{ backgroundColor: '#fef2f2', color: '#e31e24', padding: '3px 10px', borderRadius: '4px', fontSize: '11.5px', fontWeight: '700' }}>
               First Semester 2026-27
             </span>
           </div>
-          <h2 style={{ fontSize: '24px', color: 'var(--primary-dark)', fontWeight: '800', margin: '4px 0 6px' }}>
-            Comprehensive Day-by-Day Course Notes & Study Portal
+          <h2 style={{ fontSize: '24px', color: '#13162f', fontWeight: '700', margin: '4px 0 6px' }}>
+            Comprehensive Day-by-Day Course Notes &amp; Study Portal
           </h2>
           <p style={{ fontSize: '13.5px', color: 'var(--text-gray)', margin: 0 }}>
             Official textbook-grade lecture archives covering <strong>17 August 2026 to 04 December 2026 ({dailyNotes.length} Total Sessions)</strong> with complete mathematical derivations, worked numerical examples, and high-yield exam model answers.
@@ -445,10 +446,11 @@ export default function NotesSection({ onOpenVideoLectures }) {
               alignItems: 'center',
               gap: '8px',
               padding: '10px 18px',
-              borderRadius: '6px',
-              border: viewMode === 'reader' ? '2px solid var(--secondary-blue)' : '1px solid #cbd5e1',
-              backgroundColor: viewMode === 'reader' ? 'var(--secondary-blue)' : '#ffffff',
-              color: viewMode === 'reader' ? '#ffffff' : '#334155',
+              borderRadius: '4px',
+              border: viewMode === 'reader' ? '2px solid #211d70' : '1px solid #d8dbe4',
+              borderBottom: viewMode === 'reader' ? '3px solid #fcb900' : '1px solid #d8dbe4',
+              backgroundColor: viewMode === 'reader' ? '#211d70' : '#ffffff',
+              color: viewMode === 'reader' ? '#ffffff' : '#333333',
               fontWeight: '700',
               fontSize: '13px',
               cursor: 'pointer',
@@ -465,17 +467,17 @@ export default function NotesSection({ onOpenVideoLectures }) {
               alignItems: 'center',
               gap: '8px',
               padding: '10px 16px',
-              borderRadius: '6px',
-              border: isHandwritten ? '2px solid #991b1b' : '1px solid #cbd5e1',
-              backgroundColor: isHandwritten ? '#fef2f2' : '#ffffff',
-              color: isHandwritten ? '#991b1b' : '#334155',
+              borderRadius: '4px',
+              border: isHandwritten ? '2px solid #211d70' : '1px solid #d8dbe4',
+              backgroundColor: isHandwritten ? '#f4f6fb' : '#ffffff',
+              color: isHandwritten ? '#211d70' : '#333333',
               fontWeight: '700',
               fontSize: '13px',
               cursor: 'pointer',
               transition: 'all 0.2s'
             }}
           >
-            <FaPenFancy /> {isHandwritten ? '✍️ Handwritten Mode: ON' : '📄 Switch to Handwritten Copy'}
+            <FaPenFancy /> {isHandwritten ? 'Handwritten Mode: ON' : 'Switch to Handwritten Copy'}
           </button>
 
           <button
@@ -485,17 +487,18 @@ export default function NotesSection({ onOpenVideoLectures }) {
               alignItems: 'center',
               gap: '8px',
               padding: '10px 18px',
-              borderRadius: '6px',
-              border: viewMode === 'syllabus' ? '2px solid var(--secondary-blue)' : '1px solid #cbd5e1',
-              backgroundColor: viewMode === 'syllabus' ? 'var(--secondary-blue)' : '#ffffff',
-              color: viewMode === 'syllabus' ? '#ffffff' : '#334155',
+              borderRadius: '4px',
+              border: viewMode === 'syllabus' ? '2px solid #211d70' : '1px solid #d8dbe4',
+              borderBottom: viewMode === 'syllabus' ? '3px solid #fcb900' : '1px solid #d8dbe4',
+              backgroundColor: viewMode === 'syllabus' ? '#211d70' : '#ffffff',
+              color: viewMode === 'syllabus' ? '#ffffff' : '#333333',
               fontWeight: '700',
               fontSize: '13px',
               cursor: 'pointer',
               transition: 'all 0.2s'
             }}
           >
-            <FaGraduationCap /> Official Syllabus & Curriculum
+            <FaGraduationCap /> Official Syllabus &amp; Curriculum
           </button>
 
           <button
@@ -505,10 +508,11 @@ export default function NotesSection({ onOpenVideoLectures }) {
               alignItems: 'center',
               gap: '8px',
               padding: '10px 18px',
-              borderRadius: '6px',
-              border: viewMode === 'cheatsheet' ? '2px solid #b91c1c' : '1px solid #cbd5e1',
-              backgroundColor: viewMode === 'cheatsheet' ? '#b91c1c' : '#ffffff',
-              color: viewMode === 'cheatsheet' ? '#ffffff' : '#334155',
+              borderRadius: '4px',
+              border: viewMode === 'cheatsheet' ? '2px solid #211d70' : '1px solid #d8dbe4',
+              borderBottom: viewMode === 'cheatsheet' ? '3px solid #fcb900' : '1px solid #d8dbe4',
+              backgroundColor: viewMode === 'cheatsheet' ? '#211d70' : '#ffffff',
+              color: viewMode === 'cheatsheet' ? '#ffffff' : '#333333',
               fontWeight: '700',
               fontSize: '13px',
               cursor: 'pointer',
@@ -526,17 +530,17 @@ export default function NotesSection({ onOpenVideoLectures }) {
                 alignItems: 'center',
                 gap: '8px',
                 padding: '10px 18px',
-                borderRadius: '6px',
-                border: '1.5px solid #004b93',
+                borderRadius: '4px',
+                border: '1px solid #211d70',
                 backgroundColor: '#ffffff',
-                color: '#004b93',
+                color: '#211d70',
                 fontWeight: '700',
                 fontSize: '13px',
                 cursor: 'pointer',
                 transition: 'all 0.2s'
               }}
             >
-              <FaVideo style={{ color: '#004b93' }} /> Topic Video Lectures ({videoStatistics.totalLectures}) →
+              <FaVideo style={{ color: '#211d70' }} /> Topic Video Lectures ({videoStatistics.totalLectures}) →
             </button>
           )}
         </div>

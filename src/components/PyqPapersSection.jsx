@@ -97,11 +97,12 @@ export default function PyqPapersSection({ compactHeader = false }) {
       {/* Top Header Banner */}
       <div
         style={{
-          background: 'linear-gradient(135deg, #13162f 0%, #211d70 60%, #991b1b 100%)',
+          background: 'linear-gradient(135deg, #13162f 0%, #211d70 72%, #2b268f 100%)',
+          borderBottom: '3px solid #fcb900',
           color: '#ffffff',
           borderRadius: '8px',
           padding: compactHeader ? '20px 22px' : '24px 28px',
-          boxShadow: 'var(--shadow-sm)',
+          boxShadow: 'var(--shadow-md)',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',

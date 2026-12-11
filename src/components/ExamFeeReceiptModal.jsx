@@ -237,7 +237,8 @@ export default function ExamFeeReceiptModal({ isOpen, onClose, embedded = false 
       {/* Top Action Toolbar */}
       <div
         style={{
-          backgroundColor: '#0f172a',
+          backgroundColor: '#13162f',
+          borderBottom: '3px solid #fcb900',
           color: '#ffffff',
           padding: '13px 20px',
           display: 'flex',

@@ -243,13 +243,13 @@ export default function OfficialGradeCardModal({ isOpen, onClose, initialResultT
         {/* Modal Top Control Bar */}
         <div
           style={{
-            backgroundColor: '#0f172a',
+            backgroundColor: '#13162f',
             color: '#ffffff',
             padding: '14px 22px',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            borderBottom: '1px solid #334155',
+            borderBottom: '3px solid #fcb900',
             flexWrap: 'wrap',
             gap: '12px'
           }}

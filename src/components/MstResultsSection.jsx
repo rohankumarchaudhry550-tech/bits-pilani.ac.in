@@ -152,11 +152,12 @@ export default function MstResultsSection({ initialSubTab = 'mst2_result' }) {
       
       {/* 1. Official Declaration Banner */}
       <div style={{
-        background: 'linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%)',
-        borderRadius: '10px',
+        background: 'linear-gradient(135deg, #13162f 0%, #211d70 72%, #2b268f 100%)',
+        borderBottom: '3px solid #fcb900',
+        borderRadius: '8px',
         padding: '28px 32px',
         color: '#ffffff',
-        boxShadow: '0 4px 15px rgba(15, 23, 42, 0.25)',
+        boxShadow: 'var(--shadow-md)',
         position: 'relative',
         overflow: 'hidden'
       }}>
@@ -220,21 +221,21 @@ export default function MstResultsSection({ initialSubTab = 'mst2_result' }) {
                 setResultEvaluationType('mst2');
               }}
               style={{
-                backgroundColor: (activeSubTab === 'mst2_result' || effectiveResultType === 'mst2') ? '#fde047' : '#ffffff',
-                color: '#0f172a',
+                backgroundColor: (activeSubTab === 'mst2_result' || effectiveResultType === 'mst2') ? '#fcb900' : '#ffffff',
+                color: '#13162f',
                 border: 'none',
-                padding: '10px 18px',
-                borderRadius: '6px',
-                fontWeight: '900',
+                padding: '9px 16px',
+                borderRadius: '4px',
+                fontWeight: '800',
                 fontSize: '13px',
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px',
-                boxShadow: '0 2px 8px rgba(0,0,0,0.2)'
+                boxShadow: '0 2px 6px rgba(0,0,0,0.18)'
               }}
             >
-              <FaTrophy style={{ color: '#b45309' }} /> 🥈 MST-2 Result (159.5/160 • Topper)
+              <FaTrophy style={{ color: '#211d70' }} /> MST-2 Result (159.5/160 • Topper)
             </button>
             <button
               onClick={() => {
@@ -242,21 +243,21 @@ export default function MstResultsSection({ initialSubTab = 'mst2_result' }) {
                 setResultEvaluationType('mst1');
               }}
               style={{
-                backgroundColor: (activeSubTab === 'scorecard' && effectiveResultType === 'mst1') ? '#fde047' : '#ffffff',
-                color: '#0f172a',
+                backgroundColor: (activeSubTab === 'scorecard' && effectiveResultType === 'mst1') ? '#fcb900' : '#ffffff',
+                color: '#13162f',
                 border: 'none',
-                padding: '10px 16px',
-                borderRadius: '6px',
+                padding: '9px 16px',
+                borderRadius: '4px',
                 fontWeight: '800',
                 fontSize: '13px',
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '7px',
-                boxShadow: '0 2px 8px rgba(0,0,0,0.2)'
+                boxShadow: '0 2px 6px rgba(0,0,0,0.18)'
               }}
             >
-              <FaGraduationCap style={{ color: '#004b93' }} /> 🎓 MST-1 Result (158/160)
+              <FaGraduationCap style={{ color: '#211d70' }} /> MST-1 Result (158/160)
             </button>
             <button
               onClick={() => {
@@ -264,18 +265,18 @@ export default function MstResultsSection({ initialSubTab = 'mst2_result' }) {
                 setIsGradeCardModalOpen(true);
               }}
               style={{
-                backgroundColor: '#b91c1c',
+                backgroundColor: '#e31e24',
                 color: '#ffffff',
                 border: 'none',
-                padding: '10px 16px',
-                borderRadius: '6px',
-                fontWeight: '800',
+                padding: '9px 16px',
+                borderRadius: '4px',
+                fontWeight: '700',
                 fontSize: '13px',
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px',
-                boxShadow: '0 2px 8px rgba(0,0,0,0.2)'
+                boxShadow: '0 2px 6px rgba(0,0,0,0.18)'
               }}
               title="Download official PDF grade sheet for MST-2 (Second Result)"
             >
@@ -287,18 +288,17 @@ export default function MstResultsSection({ initialSubTab = 'mst2_result' }) {
                 setIsGradeCardModalOpen(true);
               }}
               style={{
-                backgroundColor: '#004b93',
+                backgroundColor: 'rgba(255, 255, 255, 0.14)',
                 color: '#ffffff',
-                border: 'none',
-                padding: '10px 16px',
-                borderRadius: '6px',
-                fontWeight: '800',
+                border: '1px solid rgba(255, 255, 255, 0.35)',
+                padding: '9px 16px',
+                borderRadius: '4px',
+                fontWeight: '700',
                 fontSize: '13px',
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '8px',
-                boxShadow: '0 2px 8px rgba(0,0,0,0.2)'
+                gap: '8px'
               }}
               title="Download official PDF grade sheet for MST-1"
             >
@@ -385,260 +385,131 @@ export default function MstResultsSection({ initialSubTab = 'mst2_result' }) {
         </div>
       </div>
 
-      {/* 2. Sub-Tab Switcher - Results First and Prominent */}
+      {/* 2. Sub-Tab Switcher - Unified BITS Institutional Theme */}
       <div
         className="mst_subtabs_container"
         style={{
           display: 'flex',
           gap: '10px',
           borderBottom: '2px solid #e2e8f0',
-          paddingBottom: '8px',
+          paddingBottom: '10px',
           overflowX: 'auto',
           WebkitOverflowScrolling: 'touch'
         }}
       >
-        {/* 1. MST-2 Result (Second Result) */}
-        <button
-          onClick={() => {
-            setActiveSubTab('mst2_result');
-            setResultEvaluationType('mst2');
-          }}
-          style={{
-            padding: '10px 18px',
-            borderRadius: '6px',
-            border: (activeSubTab === 'mst2_result' || (activeSubTab === 'scorecard' && resultEvaluationType === 'mst2')) ? '2px solid #b91c1c' : '1px solid #cbd5e1',
-            backgroundColor: (activeSubTab === 'mst2_result' || (activeSubTab === 'scorecard' && resultEvaluationType === 'mst2')) ? '#b91c1c' : '#ffffff',
-            color: (activeSubTab === 'mst2_result' || (activeSubTab === 'scorecard' && resultEvaluationType === 'mst2')) ? '#ffffff' : '#334155',
-            fontWeight: '800',
-            fontSize: '13.5px',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px',
-            boxShadow: (activeSubTab === 'mst2_result' || (activeSubTab === 'scorecard' && resultEvaluationType === 'mst2')) ? '0 3px 8px rgba(185, 28, 28, 0.3)' : 'none',
-            transition: 'all 0.2s'
-          }}
-        >
-          <FaTrophy style={{ color: (activeSubTab === 'mst2_result' || (activeSubTab === 'scorecard' && resultEvaluationType === 'mst2')) ? '#fde047' : '#eab308' }} />
-          🥈 MST-2 Result (Second Result)
-          <span style={{
-            backgroundColor: (activeSubTab === 'mst2_result' || (activeSubTab === 'scorecard' && resultEvaluationType === 'mst2')) ? '#ffffff' : '#fef2f2',
-            color: '#b91c1c',
-            padding: '2px 8px',
-            borderRadius: '10px',
-            fontSize: '11px',
-            fontWeight: '900'
-          }}>
-            159.5/160 • Rank 1
-          </span>
-        </button>
-
-        {/* 2. MST-1 Result */}
-        <button
-          onClick={() => {
-            setActiveSubTab('scorecard');
-            setResultEvaluationType('mst1');
-          }}
-          style={{
-            padding: '10px 18px',
-            borderRadius: '6px',
-            border: (activeSubTab === 'scorecard' && resultEvaluationType === 'mst1') ? '2px solid #004b93' : '1px solid #cbd5e1',
-            backgroundColor: (activeSubTab === 'scorecard' && resultEvaluationType === 'mst1') ? '#004b93' : '#ffffff',
-            color: (activeSubTab === 'scorecard' && resultEvaluationType === 'mst1') ? '#ffffff' : '#334155',
-            fontWeight: '700',
-            fontSize: '13.5px',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px',
-            boxShadow: (activeSubTab === 'scorecard' && resultEvaluationType === 'mst1') ? '0 2px 6px rgba(0, 75, 147, 0.25)' : 'none',
-            transition: 'all 0.2s'
-          }}
-        >
-          <FaGraduationCap /> 🎓 MST-1 Result
-          <span style={{
-            backgroundColor: (activeSubTab === 'scorecard' && resultEvaluationType === 'mst1') ? '#ffffff' : '#eff6ff',
-            color: '#004b93',
-            padding: '2px 8px',
-            borderRadius: '10px',
-            fontSize: '11px',
-            fontWeight: '800'
-          }}>
-            158/160 • Rank 1
-          </span>
-        </button>
-
-        {/* 3. Assignment Results */}
-        <button
-          onClick={() => {
-            setActiveSubTab('assignments_result');
-            setResultEvaluationType('assignments');
-          }}
-          style={{
-            padding: '10px 18px',
-            borderRadius: '6px',
-            border: (activeSubTab === 'assignments_result' || (activeSubTab === 'scorecard' && resultEvaluationType === 'assignments')) ? '2px solid #059669' : '1px solid #cbd5e1',
-            backgroundColor: (activeSubTab === 'assignments_result' || (activeSubTab === 'scorecard' && resultEvaluationType === 'assignments')) ? '#059669' : '#ffffff',
-            color: (activeSubTab === 'assignments_result' || (activeSubTab === 'scorecard' && resultEvaluationType === 'assignments')) ? '#ffffff' : '#334155',
-            fontWeight: '700',
-            fontSize: '13.5px',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px',
-            boxShadow: (activeSubTab === 'assignments_result' || (activeSubTab === 'scorecard' && resultEvaluationType === 'assignments')) ? '0 2px 6px rgba(5, 150, 105, 0.25)' : 'none',
-            transition: 'all 0.2s'
-          }}
-        >
-          <FaAward /> 📝 Assignment Results
-          <span style={{
-            backgroundColor: (activeSubTab === 'assignments_result' || (activeSubTab === 'scorecard' && resultEvaluationType === 'assignments')) ? '#ffffff' : '#ecfdf5',
-            color: '#059669',
-            padding: '2px 8px',
-            borderRadius: '10px',
-            fontSize: '11px',
-            fontWeight: '800'
-          }}>
-            99.4% • Rank 1
-          </span>
-        </button>
-
-        {/* 3B. Class Tests (/30) & Complicated Algebra Solutions */}
-        <button
-          onClick={() => setActiveSubTab('class_tests')}
-          style={{
-            padding: '10px 18px',
-            borderRadius: '6px',
-            border: activeSubTab === 'class_tests' ? '2px solid #b91c1c' : '1px solid #cbd5e1',
-            backgroundColor: activeSubTab === 'class_tests' ? '#b91c1c' : '#ffffff',
-            color: activeSubTab === 'class_tests' ? '#ffffff' : '#334155',
-            fontWeight: '800',
-            fontSize: '13.5px',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px',
-            boxShadow: activeSubTab === 'class_tests' ? '0 3px 8px rgba(185, 28, 28, 0.25)' : 'none',
-            transition: 'all 0.2s'
-          }}
-        >
-          <FaCalculator /> 📐 Class Tests (/30) &amp; Algebra
-          <span style={{
-            backgroundColor: activeSubTab === 'class_tests' ? '#ffffff' : '#fef2f2',
-            color: '#b91c1c',
-            padding: '2px 8px',
-            borderRadius: '10px',
-            fontSize: '11px',
-            fontWeight: '900'
-          }}>
-            29/30 • Topper
-          </span>
-        </button>
-
-        {/* 4. Cohort Leaderboard */}
-        <button
-          onClick={() => setActiveSubTab('ranking')}
-          style={{
-            padding: '10px 18px',
-            borderRadius: '6px',
-            border: activeSubTab === 'ranking' ? '2px solid #004b93' : '1px solid #cbd5e1',
-            backgroundColor: activeSubTab === 'ranking' ? '#004b93' : '#ffffff',
-            color: activeSubTab === 'ranking' ? '#ffffff' : '#334155',
-            fontWeight: '700',
-            fontSize: '13.5px',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px',
-            boxShadow: activeSubTab === 'ranking' ? '0 2px 6px rgba(0, 75, 147, 0.25)' : 'none',
-            transition: 'all 0.2s'
-          }}
-        >
-          <FaMedal style={{ color: activeSubTab === 'ranking' ? '#fde047' : '#fcb900' }} /> 🏆 Cohort Leaderboard (45 Students)
-        </button>
-
-        {/* 5. Final Datesheet */}
-        <button
-          onClick={() => setActiveSubTab('final_datesheet')}
-          style={{
-            padding: '10px 18px',
-            borderRadius: '6px',
-            border: activeSubTab === 'final_datesheet' ? '2px solid #004b93' : '1px solid #cbd5e1',
-            backgroundColor: activeSubTab === 'final_datesheet' ? '#004b93' : '#ffffff',
-            color: activeSubTab === 'final_datesheet' ? '#ffffff' : '#334155',
-            fontWeight: '700',
-            fontSize: '13.5px',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px',
-            transition: 'all 0.2s'
-          }}
-        >
-          <FaCalendarAlt style={{ color: activeSubTab === 'final_datesheet' ? '#fcb900' : '#004b93' }} /> 🎓 Final Datesheet (16–26 Dec)
-        </button>
-
-        {/* 6. MST Schedule */}
-        <button
-          onClick={() => setActiveSubTab('schedule')}
-          style={{
-            padding: '10px 18px',
-            borderRadius: '6px',
-            border: activeSubTab === 'schedule' ? '2px solid #b91c1c' : '1px solid #cbd5e1',
-            backgroundColor: activeSubTab === 'schedule' ? '#b91c1c' : '#ffffff',
-            color: activeSubTab === 'schedule' ? '#ffffff' : '#334155',
-            fontWeight: '700',
-            fontSize: '13.5px',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px',
-            transition: 'all 0.2s'
-          }}
-        >
-          <FaCalendarAlt /> 📅 MST Offline Schedule
-        </button>
-
-        {/* 7. Practical Capstone */}
-        <button
-          onClick={() => setActiveSubTab('practical')}
-          style={{
-            padding: '10px 18px',
-            borderRadius: '6px',
-            border: activeSubTab === 'practical' ? '2px solid #059669' : '1px solid #cbd5e1',
-            backgroundColor: activeSubTab === 'practical' ? '#059669' : '#ffffff',
-            color: activeSubTab === 'practical' ? '#ffffff' : '#334155',
-            fontWeight: '700',
-            fontSize: '13.5px',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px',
-            transition: 'all 0.2s'
-          }}
-        >
-          <FaBrain style={{ color: activeSubTab === 'practical' ? '#ffffff' : '#059669' }} /> 🧠 Practical Project (99/100)
-        </button>
-
-        <button
-          onClick={() => setActiveSubTab('analytics')}
-          style={{
-            padding: '10px 18px',
-            borderRadius: '6px',
-            border: activeSubTab === 'analytics' ? '2px solid var(--secondary-blue)' : '1px solid #cbd5e1',
-            backgroundColor: activeSubTab === 'analytics' ? 'var(--secondary-blue)' : '#ffffff',
-            color: activeSubTab === 'analytics' ? '#ffffff' : '#334155',
-            fontWeight: '700',
-            fontSize: '13.5px',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px',
-            transition: 'all 0.2s'
-          }}
-        >
-          <FaChartBar /> Batch Analytics & Bell Curve
-        </button>
+        {[
+          {
+            key: 'mst2_result',
+            active: activeSubTab === 'mst2_result' || (activeSubTab === 'scorecard' && resultEvaluationType === 'mst2'),
+            onClick: () => { setActiveSubTab('mst2_result'); setResultEvaluationType('mst2'); },
+            icon: <FaTrophy />,
+            label: 'MST-2 Result (Second Result)',
+            badge: '159.5/160 • Rank 1'
+          },
+          {
+            key: 'mst1_result',
+            active: activeSubTab === 'scorecard' && resultEvaluationType === 'mst1',
+            onClick: () => { setActiveSubTab('scorecard'); setResultEvaluationType('mst1'); },
+            icon: <FaGraduationCap />,
+            label: 'MST-1 Result',
+            badge: '158/160 • Rank 1'
+          },
+          {
+            key: 'assignments_result',
+            active: activeSubTab === 'assignments_result' || (activeSubTab === 'scorecard' && resultEvaluationType === 'assignments'),
+            onClick: () => { setActiveSubTab('assignments_result'); setResultEvaluationType('assignments'); },
+            icon: <FaAward />,
+            label: 'Assignment Results',
+            badge: '99.4% • Rank 1'
+          },
+          {
+            key: 'class_tests',
+            active: activeSubTab === 'class_tests',
+            onClick: () => setActiveSubTab('class_tests'),
+            icon: <FaCalculator />,
+            label: 'Class Tests (/30) & Algebra',
+            badge: '29/30 • Topper'
+          },
+          {
+            key: 'ranking',
+            active: activeSubTab === 'ranking',
+            onClick: () => setActiveSubTab('ranking'),
+            icon: <FaMedal />,
+            label: 'Cohort Leaderboard (45 Students)',
+            badge: null
+          },
+          {
+            key: 'final_datesheet',
+            active: activeSubTab === 'final_datesheet',
+            onClick: () => setActiveSubTab('final_datesheet'),
+            icon: <FaCalendarAlt />,
+            label: 'Final Datesheet (16–26 Dec)',
+            badge: null
+          },
+          {
+            key: 'schedule',
+            active: activeSubTab === 'schedule',
+            onClick: () => setActiveSubTab('schedule'),
+            icon: <FaCalendarAlt />,
+            label: 'MST Offline Schedule',
+            badge: null
+          },
+          {
+            key: 'practical',
+            active: activeSubTab === 'practical',
+            onClick: () => setActiveSubTab('practical'),
+            icon: <FaBrain />,
+            label: 'Practical Project (99/100)',
+            badge: null
+          },
+          {
+            key: 'analytics',
+            active: activeSubTab === 'analytics',
+            onClick: () => setActiveSubTab('analytics'),
+            icon: <FaChartBar />,
+            label: 'Batch Analytics & Bell Curve',
+            badge: null
+          }
+        ].map((tab) => (
+          <button
+            key={tab.key}
+            onClick={tab.onClick}
+            style={{
+              padding: '10px 16px',
+              borderRadius: '4px',
+              border: tab.active ? '2px solid #211d70' : '1px solid #d8dbe4',
+              borderBottom: tab.active ? '3px solid #fcb900' : '1px solid #d8dbe4',
+              backgroundColor: tab.active ? '#211d70' : '#ffffff',
+              color: tab.active ? '#ffffff' : '#333333',
+              fontWeight: '700',
+              fontSize: '13px',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              boxShadow: tab.active ? '0 3px 8px rgba(33, 29, 112, 0.2)' : 'none',
+              transition: 'all 0.2s',
+              whiteSpace: 'nowrap'
+            }}
+          >
+            <span style={{ color: tab.active ? '#fcb900' : '#211d70', display: 'inline-flex' }}>{tab.icon}</span>
+            {tab.label}
+            {tab.badge && (
+              <span
+                style={{
+                  backgroundColor: tab.active ? '#fcb900' : '#f4f6fb',
+                  color: tab.active ? '#13162f' : '#211d70',
+                  padding: '2px 8px',
+                  borderRadius: '4px',
+                  fontSize: '11px',
+                  fontWeight: '800'
+                }}
+              >
+                {tab.badge}
+              </span>
+            )}
+          </button>
+        ))}
       </div>
 
       {/* 3B. SUB-TAB CONTENT: Class Tests (/30) & Complicated Algebra Solutions */}

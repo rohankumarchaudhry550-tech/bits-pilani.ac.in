@@ -84,11 +84,12 @@ export default function ClassTestAndAlgebraSection() {
       {/* Top Hero Header */}
       <div
         style={{
-          background: 'linear-gradient(135deg, #091b34 0%, #004b93 65%, #1e40af 100%)',
-          borderRadius: '10px',
+          background: 'linear-gradient(135deg, #13162f 0%, #211d70 72%, #2b268f 100%)',
+          borderBottom: '3px solid #fcb900',
+          borderRadius: '8px',
           padding: '26px 28px',
           color: '#ffffff',
-          boxShadow: '0 4px 16px rgba(0, 75, 147, 0.25)',
+          boxShadow: 'var(--shadow-md)',
           position: 'relative',
           overflow: 'hidden'
         }}
@@ -222,65 +223,37 @@ export default function ClassTestAndAlgebraSection() {
 
       {/* Sub-Section Switcher Pills */}
       <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', borderBottom: '2px solid #e2e8f0', paddingBottom: '12px' }}>
-        <button
-          onClick={() => setActiveView('results')}
-          style={{
-            padding: '11px 18px',
-            borderRadius: '6px',
-            border: activeView === 'results' ? '2px solid #004b93' : '1px solid #cbd5e1',
-            backgroundColor: activeView === 'results' ? '#004b93' : '#ffffff',
-            color: activeView === 'results' ? '#ffffff' : '#334155',
-            fontWeight: '800',
-            fontSize: '13.5px',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px'
-          }}
-        >
-          <FaTrophy style={{ color: activeView === 'results' ? '#fde047' : '#f59e0b' }} />
-          Class Test Results (/30 • All 45 Students)
-        </button>
-
-        <button
-          onClick={() => setActiveView('solutions')}
-          style={{
-            padding: '11px 18px',
-            borderRadius: '6px',
-            border: activeView === 'solutions' ? '2px solid #b91c1c' : '1px solid #cbd5e1',
-            backgroundColor: activeView === 'solutions' ? '#b91c1c' : '#ffffff',
-            color: activeView === 'solutions' ? '#ffffff' : '#334155',
-            fontWeight: '800',
-            fontSize: '13.5px',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px'
-          }}
-        >
-          <FaUserGraduate />
-          Student Solutions &amp; Marks (Rohan 29/30 + All 45)
-        </button>
-
-        <button
-          onClick={() => setActiveView('algebra')}
-          style={{
-            padding: '11px 18px',
-            borderRadius: '6px',
-            border: activeView === 'algebra' ? '2px solid #059669' : '1px solid #cbd5e1',
-            backgroundColor: activeView === 'algebra' ? '#059669' : '#ffffff',
-            color: activeView === 'algebra' ? '#ffffff' : '#334155',
-            fontWeight: '800',
-            fontSize: '13.5px',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px'
-          }}
-        >
-          <FaCalculator />
-          6 Complicated Algebra Questions &amp; Official Solutions
-        </button>
+        {[
+          { key: 'results', icon: <FaTrophy />, label: 'Class Test Results (/30 • All 45 Students)' },
+          { key: 'solutions', icon: <FaUserGraduate />, label: 'Student Solutions & Marks (Rohan 29/30 + All 45)' },
+          { key: 'algebra', icon: <FaCalculator />, label: '6 Complicated Algebra Questions & Official Solutions' }
+        ].map((tab) => {
+          const isActive = activeView === tab.key;
+          return (
+            <button
+              key={tab.key}
+              onClick={() => setActiveView(tab.key)}
+              style={{
+                padding: '10px 18px',
+                borderRadius: '4px',
+                border: isActive ? '2px solid #211d70' : '1px solid #d8dbe4',
+                borderBottom: isActive ? '3px solid #fcb900' : '1px solid #d8dbe4',
+                backgroundColor: isActive ? '#211d70' : '#ffffff',
+                color: isActive ? '#ffffff' : '#333333',
+                fontWeight: '700',
+                fontSize: '13.5px',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                transition: 'all 0.2s'
+              }}
+            >
+              <span style={{ color: isActive ? '#fcb900' : '#211d70', display: 'inline-flex' }}>{tab.icon}</span>
+              {tab.label}
+            </button>
+          );
+        })}
       </div>
 
       {/* ===================================================================== */}

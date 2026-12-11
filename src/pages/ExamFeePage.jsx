@@ -19,12 +19,14 @@ export default function ExamFeePage() {
         >
           <span
             style={{
-              backgroundColor: '#dcfce7',
-              color: '#15803d',
-              padding: '5px 12px',
-              borderRadius: '14px',
+              backgroundColor: '#ffffff',
+              border: '1px solid #d8dbe4',
+              borderLeft: '4px solid #fcb900',
+              color: '#211d70',
+              padding: '6px 14px',
+              borderRadius: '4px',
               fontSize: '12px',
-              fontWeight: '800',
+              fontWeight: '700',
               display: 'inline-flex',
               alignItems: 'center',
               gap: '6px'
@@ -38,10 +40,10 @@ export default function ExamFeePage() {
               to="/class-tests"
               style={{
                 padding: '7px 14px',
-                borderRadius: '6px',
-                border: '1px solid #cbd5e1',
+                borderRadius: '4px',
+                border: '1px solid #d8dbe4',
                 backgroundColor: '#ffffff',
-                color: '#334155',
+                color: '#211d70',
                 fontSize: '12.5px',
                 fontWeight: '700',
                 textDecoration: 'none'
@@ -53,8 +55,8 @@ export default function ExamFeePage() {
               to="/dashboard"
               style={{
                 padding: '7px 14px',
-                borderRadius: '6px',
-                backgroundColor: '#004b93',
+                borderRadius: '4px',
+                backgroundColor: '#211d70',
                 color: '#ffffff',
                 fontSize: '12.5px',
                 fontWeight: '700',
