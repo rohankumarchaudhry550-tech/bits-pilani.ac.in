@@ -33,18 +33,18 @@ export const bitsNewsItems = [
     date: 'December 3, 2026',
     pinned: true,
     campus: 'Hyderabad',
-    department: 'All First & Second Semester Programmes',
+    department: 'All First & Third Semester Programmes',
     category: 'Examinations',
     image: '/news/hyd-campus-news.png',
     title:
-      'Hyderabad Campus Update: First Semester Comprehensive Exams (All B.Tech & M.Tech Courses) to be Conducted Online; Second Semester Exams Offline',
+      'Hyderabad Campus Update: First Semester Comprehensive Exams (All Courses — B.E./B.Tech, M.E./M.Tech, M.Sc., B.Pharm, MBA & WILP) Online; Third Semester Exams Offline',
     excerpt:
-      'BITS Pilani, Hyderabad Campus notifies that for ALL First Semester students across every B.Tech and M.Tech course (including Civil, Mechanical, Computer Science & AI & ML), both offline and online exams will be conducted in ONLINE mode (16–26 Dec 2026), while all Second Semester examinations will be conducted OFFLINE.',
+      'BITS Pilani, Hyderabad Campus notifies that for ALL First Semester students across every university course (all B.E./B.Tech, M.E./M.Tech including Civil, Mechanical, Computer Science & AI/ML, M.Sc., B.Pharm, MBA & WILP programmes), both offline and online exams will be conducted in ONLINE mode (16–26 Dec 2026), while ALL Third Semester examinations across courses will be conducted OFFLINE.',
     circularNo: 'BITS/HYD/ACAD/2026-27/118',
     fullBody: [
-      'BITS Pilani, Hyderabad Campus has issued an official examination notification covering all undergraduate (B.Tech / B.E.) and postgraduate (M.Tech) programmes across First Semester and Second Semester cohorts for the December 2026 Comprehensive Examinations.',
-      'As notified on December 3, 2026 by the Academic & Examination Division, Hyderabad Campus: For ALL First Semester students enrolled in any B.Tech branch or M.Tech programme (including Civil Engineering, Mechanical Engineering, Computer Science & Engineering, Artificial Intelligence & Machine Learning, and allied disciplines), both offline-registered and online-registered comprehensive examinations will be conducted strictly in ONLINE mode.',
-      'Meanwhile, for all Second Semester students across B.Tech and M.Tech courses, the Comprehensive Examinations will be conducted in OFFLINE physical mode at the designated examination halls on Hyderabad Campus.',
+      'BITS Pilani, Hyderabad Campus has issued an official examination notification covering ALL degree programmes and disciplines (B.E. / B.Tech, M.E. / M.Tech, Integrated M.Sc., B.Pharm / M.Pharm, MBA, Science, Humanities, and WILP courses) across First Semester and Third Semester cohorts for the December 2026 Comprehensive Examinations.',
+      'As notified on December 3, 2026 by the Academic & Examination Division, Hyderabad Campus: For ALL First Semester students enrolled in any programme — across all B.Tech/B.E. branches, M.Tech specialisations (Civil, Mechanical, Computer Science, Artificial Intelligence & Machine Learning, Embedded, VLSI, Chemical), M.Sc., Pharmacy, Management, and all other courses — both offline-registered and online-registered examinations will be conducted strictly in ONLINE mode.',
+      'Meanwhile, for ALL Third Semester students across all undergraduate, postgraduate, integrated, and professional courses (B.E./B.Tech, M.E./M.Tech, M.Sc., B.Pharm/M.Pharm, MBA, and allied programmes), Comprehensive Examinations will be conducted in OFFLINE physical mode at the designated examination halls on Hyderabad Campus.',
       'All Comprehensive Final Examinations follow the confirmed datesheet from 16 December 2026 to 26 December 2026 (16 Dec, 19 Dec, 22 Dec, and 26 Dec 2026) during the 06:00 PM – 09:00 PM IST slot under standard university examination guidelines.'
     ]
   },
