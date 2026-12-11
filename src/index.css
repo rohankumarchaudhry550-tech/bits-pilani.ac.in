@@ -104,7 +104,7 @@ header {
 
 /* Top Action links row - Matches exact BITS Pilani 30px flush red top bar */
 .h-links_row {
-  background-color: #e31e24;
+  background-color: #ED1C24;
   height: 30px;
   position: relative;
   z-index: 1001;
@@ -145,14 +145,21 @@ header .secondreader_nav .container {
   transition: all 0.2s ease;
 }
 
+@keyframes muticolor {
+  25% { background-color: #343a40; }
+  50% { background-color: #76c2e5; }
+  100% { background-color: #f0a413; }
+}
+
 .top_nav a.top_nav_bitsat {
-  background-color: #5f8d8b;
+  background-color: transparent;
   color: #ffffff;
   border-radius: 0;
+  animation: 5s 1s infinite forwards muticolor;
 }
 
 .top_nav a.top_nav_contact {
-  background-color: #fac92e;
+  background-color: #f0a413;
   color: #ffffff;
   border-radius: 0;
   padding: 0 16px;
@@ -431,16 +438,32 @@ header .secondreader_nav .container {
   z-index: 1060; /* Renders above dropdown top border */
 }
 
-/* Orange Scholarship Announcement Bar */
+/* Official BITS Scholarship Announcement Bar (Exact full-color-cycle animation) */
+@keyframes full-color-cycle {
+  0%, 100% { background-color: #ED1C24; }
+  25% { background-color: #1A165A; }
+  50% { background-color: #76C2E5; }
+  75% { background-color: #f0a413; }
+}
+
 .scholarship_announcement_bar {
-  background-color: #fcb900; /* Gold/Orange */
-  color: #ffffff;
+  width: 100%;
+}
+
+.scholarship_announcement_bar a {
+  display: block;
+  width: 100%;
   text-align: center;
-  padding: 10px 0;
-  font-weight: 700;
-  font-size: 13px;
   text-transform: uppercase;
+  background-color: #ED1C24;
+  color: #ffffff;
+  padding: 6px 10px;
+  font-weight: 900;
+  font-size: 13px;
   letter-spacing: 1px;
+  text-decoration: none;
+  animation: full-color-cycle 6s infinite ease-in-out;
+  transition: all 0.2s ease-in-out;
 }
 
 /* ==========================================================================
@@ -1585,8 +1608,11 @@ footer {
     display: none !important; /* Touch drawer handles mobile navigation */
   }
   .scholarship_announcement_bar {
+    padding: 0;
+  }
+  .scholarship_announcement_bar a {
     font-size: 11px;
-    padding: 6px 10px;
+    padding: 5px 10px;
     letter-spacing: 0.5px;
   }
 

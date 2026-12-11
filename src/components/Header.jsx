@@ -197,16 +197,11 @@ export default function Header() {
         </div>
       </nav>
 
-      {/* 4. Orange Scholarship Announcement Bar */}
+      {/* 4. Official Scholarship Announcement Bar (Live BITS full-color-cycle strip) */}
       <div className="scholarship_announcement_bar">
-        <div className="container">
-          <a
-            href="https://admissions.bits-pilani.ac.in/FD/scholarship.html?02122025"
-            style={{ color: '#ffffff', textDecoration: 'none', fontWeight: '700' }}
-          >
-            New Scholarships BITSAT 2027
-          </a>
-        </div>
+        <a href="https://admissions.bits-pilani.ac.in/FD/scholarship.html?02122025">
+          New Scholarships BITSAT 2027
+        </a>
       </div>
 
       {/* 5. Slide-down Explore Drawer (sidebar09 - Covers page, opens below header) */}
