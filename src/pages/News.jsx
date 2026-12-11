@@ -348,7 +348,7 @@ export default function News() {
           <Link to="/news">News</Link>
         </div>
         <div className="navfooter_link b_y">
-          <Link to="/alumni">Alumni</Link>
+          <a href="https://www.bits-pilani.ac.in/alumni/">Alumni</a>
         </div>
       </div>
 

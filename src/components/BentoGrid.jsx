@@ -43,11 +43,11 @@ export default function BentoGrid() {
             {/* Dark overlay just for this image-backed card */}
             <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', backgroundColor: 'rgba(181, 139, 42, 0.85)', zIndex: 1 }}></div>
             <div className="bento_card_content" style={{ zIndex: 2 }}>
-              <h2>BITSAT 2027</h2>
-              <p>Admissions &amp; Scholarships for First Degree Programmes</p>
-              <Link to="/bitsat" className="btn_apply">
+              <h2>BITSAT 2026</h2>
+              <p>Admissions open for First Degree Programmes</p>
+              <a href="https://www.bitsadmission.com/" className="btn_apply">
                 APPLY NOW
-              </Link>
+              </a>
             </div>
           </div>
 
@@ -73,7 +73,7 @@ export default function BentoGrid() {
             <div className="bento_events_list">
               {events.map((evt, idx) => (
                 <div key={idx} className="bento_event_item">
-                  <Link to="/events">{evt.title}</Link>
+                  <a href={`/events#${idx}`}>{evt.title}</a>
                   <span>{evt.date}</span>
                 </div>
               ))}
@@ -123,7 +123,7 @@ export default function BentoGrid() {
             <div className="bento_card_content">
               <h2>Global Placements</h2>
               <p>Top multinational corporations recruit annually from BITS campuses, with average salary packages and placement rates among the highest in the nation.</p>
-              <Link to="/placements" style={{ color: 'var(--accent-gold-light)', fontWeight: 'bold' }}>View Placement Report →</Link>
+              <a href="https://www.bits-pilani.ac.in/placements/" style={{ color: 'var(--accent-gold-light)', fontWeight: 'bold' }}>View Placement Report →</a>
             </div>
           </div>
 
