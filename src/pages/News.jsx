@@ -54,7 +54,7 @@ export default function News() {
 
   const filteredItems = useMemo(() => {
     return bitsNewsItems.filter((item) => {
-      if (appliedFilters.campus && item.campus !== appliedFilters.campus) {
+      if (appliedFilters.campus && item.campus !== appliedFilters.campus && item.campus !== 'All Campuses') {
         return false;
       }
       if (appliedFilters.department) {

@@ -1,5 +1,6 @@
 export const newsCampuses = [
   { value: '', label: 'Campus' },
+  { value: 'All Campuses', label: 'All BITS Campuses' },
   { value: 'Hyderabad', label: 'Hyderabad' },
   { value: 'Pilani', label: 'Pilani' },
   { value: 'K K Birla Goa', label: 'K K Birla Goa' },
@@ -28,6 +29,26 @@ export const newsCategories = [
 ];
 
 export const bitsNewsItems = [
+  {
+    id: 'all-bits-practicals-dec14-15-2026',
+    date: 'December 10, 2026',
+    pinned: true,
+    campus: 'All Campuses',
+    department: 'All BITS Programmes & Campuses',
+    category: 'Examinations',
+    image: '/news/bits-banner-main.png',
+    title:
+      'All-Campus Practical Examination Notification: Practical Examinations Commence on 14 & 15 December 2026 (7:00 PM IST Onwards)',
+    excerpt:
+      'BITS Pilani announces across Pilani, K K Birla Goa, Hyderabad, Dubai, and WILP campuses that Semester 1 Practical Examinations for all degree programmes will start on 14 December 2026 and 15 December 2026 from 7:00 PM IST onwards.',
+    circularNo: 'BITS/UNIV/EXAM/PRAC/2026-27/204',
+    fullBody: [
+      'The Office of the Controller of Examinations, Birla Institute of Technology & Science (BITS), Pilani has issued an all-campus examination notification applicable across ALL BITS Pilani campuses (Pilani, K K Birla Goa, Hyderabad, Dubai, Mumbai Centres, and Work Integrated Learning Programmes).',
+      'All Practical Examinations, Laboratory Assessments, Project Demonstrations, and Viva-Voce evaluations for the 2026–27 Academic Session are scheduled to commence on Monday, 14 December 2026 and Tuesday, 15 December 2026, strictly from 07:00 PM IST onwards.',
+      'This notification applies uniformly to all undergraduate, postgraduate, integrated, and doctoral practical courses across B.E./B.Tech, M.E./M.Tech (including Civil, Mechanical, Computer Science, AI & Machine Learning), M.Sc., B.Pharm/M.Pharm, MBA, and allied programmes.',
+      'All students are advised to keep their verified University ID cards, lab records, simulation codebases, and webcam/audio setups ready at least 15 minutes before 07:00 PM IST on both 14 Dec and 15 Dec 2026. Theory Comprehensive Examinations continue as scheduled from 16 December to 26 December 2026.'
+    ]
+  },
   {
     id: 'hyd-mtech-exam-notice-dec2026',
     date: 'December 3, 2026',

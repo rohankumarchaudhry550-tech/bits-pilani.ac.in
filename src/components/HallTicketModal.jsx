@@ -38,11 +38,15 @@ export default function HallTicketModal({ isOpen, onClose, studentData, defaultE
     campusAddress: 'Jawahar Nagar, Kapra Mandal, Hyderabad - 500078, Telangana',
     examTitle: isFinal ? 'COMPREHENSIVE FINAL EXAMINATION' : 'MID-SEMESTER TEST (MST)',
     examSubtitle: isFinal
-      ? 'First Semester 2026-27 • 16 Dec to 26 Dec 2026 (06:00 PM – 09:00 PM IST) • BITS Pilani, Hyderabad Campus (Offline)'
+      ? 'First Semester 2026-27 • 16 Dec to 26 Dec 2026 (06:00 PM – 09:00 PM IST) • Online Proctored Mode (All First Sem Courses)'
       : 'First Semester 2026-27 • BITS Pilani, Hyderabad Campus • Offline In-Person Examination Mode',
     hallTicketNo: isFinal ? 'WILP-2026-COMPRE-HYD-5831' : 'WILP-2026-MST-HYD-5831',
-    examCenter: 'BITS Pilani, Hyderabad Campus (Physical Examination Center, Academic Block, Hyderabad - 500078)',
-    portalId: 'Desk #42 (Row B1, LTC)',
+    examCenter: isFinal
+      ? 'BITS Pilani Online Proctored Examination Portal (Live Webcam, Microphone & Fullscreen Verification)'
+      : 'BITS Pilani, Hyderabad Campus (Physical Examination Center, Academic Block, Hyderabad - 500078)',
+    portalId: isFinal
+      ? 'ONLINE-PROCTOR-HYD-5831 (Practical: 14–15 Dec 7PM | Finals: 16–26 Dec)'
+      : 'Desk #42 (Row B1, LTC)',
     dateOfIssue: isFinal ? '21 November 2026' : '16 November 2026',
     barcodeString: isFinal ? '*WILP-2026-COMPRE-HYD-5831*' : '*WILP-2026-MST-HYD-5831*',
     verificationToken: isFinal
@@ -59,7 +63,7 @@ export default function HallTicketModal({ isOpen, onClose, studentData, defaultE
       code: 'BITS F112',
       name: 'Mathematical Foundations for Machine Learning',
       duration: '180 Mins (3.0 Hrs)',
-      hall: 'Offline Hall LTC-101 (Desk #42)',
+      hall: 'Online Mode (Live Cam & Mic)',
       invigilator: 'Dr. A. Sen',
       status: 'Admitted (Part A: Closed + Part B: Open)'
     },
@@ -69,7 +73,7 @@ export default function HallTicketModal({ isOpen, onClose, studentData, defaultE
       code: 'BITS F111',
       name: 'Introduction to Statistical Methods',
       duration: '180 Mins (3.0 Hrs)',
-      hall: 'Offline Hall LTC-102 (Desk #42)',
+      hall: 'Online Mode (Live Cam & Mic)',
       invigilator: 'Prof. R. Sharma',
       status: 'Admitted (Part A: Closed + Part B: Open)'
     },
@@ -79,7 +83,7 @@ export default function HallTicketModal({ isOpen, onClose, studentData, defaultE
       code: 'BITS F113',
       name: 'Machine Learning',
       duration: '180 Mins (3.0 Hrs)',
-      hall: 'Offline Hall LTC-101 (Desk #42)',
+      hall: 'Online Mode (Live Cam & Mic)',
       invigilator: 'Dr. K. Patel',
       status: 'Admitted (Part A: Closed + Part B: Open)'
     },
@@ -89,7 +93,7 @@ export default function HallTicketModal({ isOpen, onClose, studentData, defaultE
       code: 'BITS F114',
       name: 'Artificial and Computational Intelligence',
       duration: '180 Mins (3.0 Hrs)',
-      hall: 'Offline Hall LTC-103 (Desk #42)',
+      hall: 'Online Mode (Live Cam & Mic)',
       invigilator: 'Prof. S. Das',
       status: 'Admitted (Part A: Closed + Part B: Open)'
     }
@@ -661,7 +665,7 @@ export default function HallTicketModal({ isOpen, onClose, studentData, defaultE
                   </tr>
                   <tr>
                     <td style={{ padding: '6px 8px', backgroundColor: '#f8fafc', fontWeight: '700', color: '#334155' }}>
-                      Assigned Hall & Desk:
+                      {isFinal ? 'Online Portal / Slot ID:' : 'Assigned Hall & Desk:'}
                     </td>
                     <td style={{ padding: '6px 8px', fontFamily: 'monospace', color: '#16a34a', fontWeight: '800' }}>
                       {candidate.portalId}
@@ -795,7 +799,9 @@ export default function HallTicketModal({ isOpen, onClose, studentData, defaultE
                     <th style={{ padding: '6px 8px', width: '12%' }}>Course</th>
                     <th style={{ padding: '6px 8px', width: '24%' }}>Course Title</th>
                     <th style={{ padding: '6px 8px', width: '10%' }}>Duration</th>
-                    <th style={{ padding: '6px 8px', width: '14%' }}>Offline Exam Hall</th>
+                    <th style={{ padding: '6px 8px', width: '14%' }}>
+                      {isFinal ? 'Exam Mode' : 'Offline Exam Hall'}
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -914,14 +920,25 @@ export default function HallTicketModal({ isOpen, onClose, studentData, defaultE
               <div style={{ fontWeight: '800', color: '#004b93', marginBottom: '3px', textTransform: 'uppercase', fontSize: '10px' }}>
                 IMPORTANT INSTRUCTIONS FOR THE CANDIDATE • HYDERABAD CAMPUS
               </div>
-              <ol style={{ paddingLeft: '16px', margin: 0 }}>
-                <li>This physical Admit Card must be presented at the examination hall entrance alongside a valid photo identity card (Aadhaar Card, Passport, or L&T Employee ID Card).</li>
-                <li>Candidates must report to the designated Offline Examination Hall (Academic Block / Lecture Theatre Complex, BITS Pilani Hyderabad Campus) strictly 30 minutes prior to scheduled start (by 05:30 PM IST). Entry closes 10 minutes before commencement.</li>
-                <li>Physical answer booklets and OMR sheets will be supplied in the hall. Candidates must bring their own blue/black ballpoint pens, pencils, and erasers.</li>
-                <li>{isFinal ? 'Comprehensive Final Examinations are conducted offline in two parts: Part A (60 Mins) is strictly Closed Book. Part B (120 Mins) permits approved physical textbooks and bound printed/handwritten lecture notes.' : 'All offline examinations are conducted under strict institutional invigilation in designated lecture halls.'}</li>
-                <li>All mobile phones, smartwatches, and communication devices must be deposited at the hall entrance. Non-programmable scientific calculators (Casio fx-991 series or equivalent) are permitted.</li>
-                <li>In-person examination venue: Academic Block / Lecture Theatre Complex, BITS Pilani Hyderabad Campus, Jawahar Nagar, Kapra Mandal, Hyderabad - 500078. Emergency Contact: <strong>+91-40-6630-3999 / exams.wilp@hyderabad.bits-pilani.ac.in</strong>.</li>
-              </ol>
+              {isFinal ? (
+                <ol style={{ paddingLeft: '16px', margin: 0 }}>
+                  <li>Per official circular (03 Dec 2026), ALL First Semester Comprehensive Examinations (16 Dec – 26 Dec 2026, 06:00 PM – 09:00 PM IST) are conducted strictly in <strong>ONLINE Proctored Mode</strong>; Practical Examinations commence on <strong>14 &amp; 15 December 2026 from 7:00 PM IST onwards</strong>.</li>
+                  <li>Candidates must log in to the BITS Pilani Online Exam Portal 30 minutes prior (by 05:30 PM IST) with working <strong>Webcam, Microphone, and Stable Broadband Connection</strong>.</li>
+                  <li>Hold a valid photo identity card (Aadhaar Card, Passport, or L&amp;T Employee ID) up to the webcam during pre-examination identity verification.</li>
+                  <li>Comprehensive Final Examinations run for 180 minutes in two parts: Part A (25 Marks Closed Book) and Part B (45 Marks Open Book, approved textbooks &amp; personal notes allowed).</li>
+                  <li>Full-screen browser lockdown remains continuously active. Switching browser tabs, minimizing fullscreen, or covering the webcam triggers automated proctoring flags.</li>
+                  <li>Technical / Examination Helpline (Hyderabad Campus): <strong>+91-40-6630-3999 / exams.wilp@hyderabad.bits-pilani.ac.in</strong>.</li>
+                </ol>
+              ) : (
+                <ol style={{ paddingLeft: '16px', margin: 0 }}>
+                  <li>This physical Admit Card must be presented at the examination hall entrance alongside a valid photo identity card (Aadhaar Card, Passport, or L&amp;T Employee ID Card).</li>
+                  <li>Candidates must report to the designated Offline Examination Hall (Academic Block / Lecture Theatre Complex, BITS Pilani Hyderabad Campus) strictly 30 minutes prior to scheduled start. Entry closes 10 minutes before commencement.</li>
+                  <li>Physical answer booklets and OMR sheets will be supplied in the hall. Candidates must bring their own blue/black ballpoint pens, pencils, and erasers.</li>
+                  <li>All offline examinations are conducted under strict institutional invigilation in designated lecture halls.</li>
+                  <li>All mobile phones, smartwatches, and communication devices must be deposited at the hall entrance. Non-programmable scientific calculators are permitted.</li>
+                  <li>In-person examination venue: Academic Block / Lecture Theatre Complex, BITS Pilani Hyderabad Campus, Jawahar Nagar, Hyderabad - 500078. Emergency Contact: <strong>+91-40-6630-3999</strong>.</li>
+                </ol>
+              )}
             </div>
 
             {/* Bottom Barcode Graphic */}
