@@ -20,9 +20,17 @@ import {
   FaPaperPlane,
   FaTimes,
   FaCalendarAlt,
-  FaUserCheck
+  FaUserCheck,
+  FaLaptopCode
 } from 'react-icons/fa';
-import { finalExamPapers, examScheduleOrder } from '../data/finalExamPapersData';
+import {
+  finalExamPapers,
+  examScheduleOrder,
+  getIstDateKey,
+  isTodayPracticalDayIst,
+  getTodayPracticalSessionIst
+} from '../data/finalExamPapersData';
+import PracticalExamWorkspace from '../components/PracticalExamWorkspace';
 import { bitsLogoBase64 } from '../data/bitsLogoBase64';
 import { bitsOfficialStampBase64 } from '../data/bitsStampBase64';
 
@@ -118,6 +126,16 @@ export default function ExamPortal() {
 
   const activeExam = finalExamPapers[selectedCode] || finalExamPapers['BITS F112'];
   const activeWindow = useMemo(() => getExamWindowStatus(activeExam, nowMs), [activeExam, nowMs]);
+  const todayIstKey = useMemo(() => getIstDateKey(nowMs), [nowMs]);
+  const isPracticalDay = useMemo(() => isTodayPracticalDayIst(nowMs), [nowMs]);
+  const practicalSession = useMemo(() => getTodayPracticalSessionIst(nowMs), [nowMs]);
+  const practicalWindow = useMemo(() => getExamWindowStatus(practicalSession, nowMs), [practicalSession, nowMs]);
+
+  useEffect(() => {
+    if (searchParams.get('mode') === 'practical' && practicalWindow.state === 'LIVE_NOW') {
+      setStage('practical_exam');
+    }
+  }, [searchParams, practicalWindow.state]);
 
   const stopMediaStreams = useCallback(() => {
     if (rafRef.current) {
@@ -539,9 +557,102 @@ export default function ExamPortal() {
           >
             <FaShieldAlt style={{ fontSize: '20px', color: '#b58b2a', flexShrink: 0 }} />
             <div style={{ fontSize: '13px', color: '#333333', lineHeight: '1.5' }}>
-              <strong>Strict Examination Window Policy:</strong> Question papers unlock strictly on their respective examination date during <strong>06:00 PM – 09:00 PM IST</strong> only. Outside the active exam window, assessment entry remains locked.
+              <strong>Strict Examination Window Policy:</strong> Practical Examination Portal unlocks strictly at <strong>06:45 PM IST</strong> (14 &amp; 15 Dec 2026) and Comprehensive Question Papers unlock strictly on their respective date during <strong>06:00 PM – 09:00 PM IST</strong>. Exam Portal dashboard button activates at <strong>05:45 PM IST</strong> on each exam day.
             </div>
           </div>
+
+          {/* PRACTICAL EXAMINATION CARD (14 & 15 Dec 2026 — Unlocks strictly 06:45 PM IST) */}
+          {(() => {
+            const pLive = practicalWindow.state === 'LIVE_NOW';
+            const pEnded = practicalWindow.state === 'ENDED';
+            let pracSaved = null;
+            try {
+              const raw = localStorage.getItem(`bits_practical_submitted_${todayIstKey}`);
+              if (raw) pracSaved = JSON.parse(raw);
+            } catch {
+              pracSaved = null;
+            }
+            return (
+              <div
+                style={{
+                  backgroundColor: '#ffffff',
+                  borderRadius: '8px',
+                  border: '1px solid #d8dbe4',
+                  borderTop: `4px solid ${pracSaved ? '#16a34a' : pLive ? '#e31e24' : '#211d70'}`,
+                  padding: '20px 24px',
+                  marginBottom: '22px',
+                  boxShadow: 'var(--shadow-md)',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  flexWrap: 'wrap',
+                  gap: '18px'
+                }}
+              >
+                <div style={{ flex: '1 1 520px' }}>
+                  <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '8px', alignItems: 'center' }}>
+                    <span style={{ backgroundColor: '#211d70', color: '#fcb900', padding: '3px 10px', borderRadius: '4px', fontSize: '11.5px', fontWeight: '800', textTransform: 'uppercase' }}>
+                      Practical Exam Portal • {practicalSession.code}
+                    </span>
+                    <span style={{ backgroundColor: isPracticalDay ? '#fef2f2' : '#f1f5f9', color: isPracticalDay ? '#e31e24' : '#475569', padding: '3px 10px', borderRadius: '4px', fontSize: '11.5px', fontWeight: '700' }}>
+                      {practicalSession.examDateDisplay} • 06:45 PM – 10:30 PM IST
+                    </span>
+                  </div>
+                  <h2 style={{ margin: '0 0 6px', fontSize: '18px', fontWeight: '700', color: '#13162f' }}>
+                    {practicalSession.title} — Project Link, Presentation &amp; Report Verification + Viva Solver
+                  </h2>
+                  <p style={{ margin: 0, fontSize: '13px', color: '#475569', lineHeight: '1.5' }}>
+                    Submit your Project URL, Presentation Deck (.PPTX/.PDF), and Technical Report (.PDF/.DOCX) for automated verification, unlock tailored Project Viva questions, and generate complete verified solutions.
+                  </p>
+                </div>
+
+                <div style={{ minWidth: '260px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                  {pracSaved ? (
+                    <button
+                      onClick={() => setStage('practical_exam')}
+                      style={{ width: '100%', padding: '11px 16px', backgroundColor: '#16a34a', color: '#ffffff', border: 'none', borderRadius: '4px', fontWeight: '800', fontSize: '13px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '7px' }}
+                    >
+                      <FaCheckCircle /> Submitted • View Verified Practical Receipt →
+                    </button>
+                  ) : pLive ? (
+                    <>
+                      <div style={{ backgroundColor: '#dcfce7', color: '#15803d', padding: '5px 10px', borderRadius: '4px', fontSize: '11.5px', fontWeight: '800', textAlign: 'center' }}>
+                        PRACTICAL PORTAL LIVE • Closes in {formatCountdown(practicalWindow.remainingExamMs)}
+                      </div>
+                      <button
+                        onClick={() => setStage('practical_exam')}
+                        style={{ width: '100%', padding: '12px 18px', backgroundColor: '#211d70', borderBottom: '3px solid #fcb900', color: '#ffffff', borderTop: 'none', borderLeft: 'none', borderRight: 'none', borderRadius: '4px', fontWeight: '800', fontSize: '13.5px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
+                      >
+                        <FaLaptopCode /> Open Practical Submission &amp; Viva Portal →
+                      </button>
+                    </>
+                  ) : pEnded ? (
+                    <button
+                      disabled
+                      style={{ width: '100%', padding: '10px', backgroundColor: '#f1f5f9', color: '#64748b', border: '1px solid #cbd5e1', borderRadius: '4px', fontSize: '12.5px', fontWeight: '700', cursor: 'not-allowed' }}
+                    >
+                      Practical Window Closed (10:30 PM IST)
+                    </button>
+                  ) : (
+                    <>
+                      <div style={{ backgroundColor: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '8px 10px', textAlign: 'center' }}>
+                        <div style={{ fontSize: '11px', fontWeight: '700', color: '#475569' }}>Practical Opens Strictly at 06:45 PM IST</div>
+                        <div style={{ fontFamily: 'monospace', fontWeight: '800', fontSize: '13.5px', color: '#e31e24', marginTop: '2px' }}>
+                          Opens in {formatCountdown(practicalWindow.remainingToStartMs)}
+                        </div>
+                      </div>
+                      <button
+                        disabled
+                        style={{ width: '100%', padding: '10px', backgroundColor: '#e2e8f0', color: '#475569', border: 'none', borderRadius: '4px', fontSize: '12px', fontWeight: '700', cursor: 'not-allowed', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '7px' }}
+                      >
+                        <FaLock /> Locked Until 06:45 PM IST Today
+                      </button>
+                    </>
+                  )}
+                </div>
+              </div>
+            );
+          })()}
 
           {/* 4 Subject Examination Schedule Cards */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(270px, 1fr))', gap: '18px' }}>
@@ -775,6 +886,23 @@ export default function ExamPortal() {
           </div>
         </div>
       </div>
+    );
+  }
+
+  // =========================================================================
+  // STAGE P: PRACTICAL EXAM WORKSPACE (14 & 15 DEC • 06:45 PM IST)
+  // =========================================================================
+  if (stage === 'practical_exam') {
+    return (
+      <PracticalExamWorkspace
+        session={practicalSession}
+        remainingMs={practicalWindow.remainingExamMs}
+        studentName={studentName}
+        studentRoll={studentRoll}
+        dateKey={todayIstKey}
+        onExitLobby={() => setStage('lobby')}
+        onGoDashboard={() => navigate('/dashboard')}
+      />
     );
   }
 

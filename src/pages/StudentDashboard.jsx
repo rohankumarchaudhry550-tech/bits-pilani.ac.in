@@ -35,7 +35,7 @@ import ExamFeeReceiptModal from '../components/ExamFeeReceiptModal';
 import ClassTestAndAlgebraSection from '../components/ClassTestAndAlgebraSection';
 import PyqPapersSection from '../components/PyqPapersSection';
 import { mstScheduleData, advancedMlProjectData } from '../data/mstResultsData';
-import { isTodayAnExamDayIst } from '../data/finalExamPapersData';
+import { isTodayAnExamDayIst, isTodayPracticalDayIst } from '../data/finalExamPapersData';
 import { dailyNotes } from '../data/notesData';
 import { videoStatistics } from '../data/videoLecturesData';
 
@@ -47,6 +47,15 @@ export default function StudentDashboard() {
   const [isFeeReceiptOpen, setIsFeeReceiptOpen] = useState(false);
   const [hallTicketType, setHallTicketType] = useState('final');
   const [mstSubTab, setMstSubTab] = useState('mst2_result');
+  const [nowMs, setNowMs] = useState(() => Date.now());
+
+  useEffect(() => {
+    const id = setInterval(() => setNowMs(Date.now()), 15000);
+    return () => clearInterval(id);
+  }, []);
+
+  const showExamPortalCta = isTodayAnExamDayIst(nowMs);
+  const isPracticalDay = isTodayPracticalDayIst(nowMs);
 
   // 1. Session Auth Validation
   useEffect(() => {
@@ -208,9 +217,9 @@ export default function StudentDashboard() {
               >
                 <FaReceipt style={{ color: '#e31e24' }} /> Exam Fee Receipt (₹3,500 Paid • PDF)
               </button>
-              {isTodayAnExamDayIst() && (
+              {showExamPortalCta && (
                 <button
-                  onClick={() => navigate('/exam-portal')}
+                  onClick={() => navigate(isPracticalDay ? '/exam-portal?mode=practical' : '/exam-portal')}
                   style={{
                     backgroundColor: '#e31e24',
                     color: '#ffffff',
@@ -225,7 +234,10 @@ export default function StudentDashboard() {
                     gap: '6px'
                   }}
                 >
-                  <FaLaptopCode /> Launch Today&apos;s Online Exam (70M) →
+                  <FaLaptopCode />{' '}
+                  {isPracticalDay
+                    ? 'Launch Practical Exam Portal (6:45 PM IST) →'
+                    : "Launch Today's Online Exam (70M) →"}
                 </button>
               )}
               <button

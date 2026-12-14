@@ -28,11 +28,14 @@ import {
   FaChevronUp
 } from 'react-icons/fa';
 import { courseSyllabus, dailyNotes } from '../data/notesData';
+import { handwrittenPastYearsQa, pastYearsList } from '../data/handwrittenPastYearsQaData';
 import { videoStatistics } from '../data/videoLecturesData';
 
 export default function NotesSection({ onOpenVideoLectures }) {
-  const [viewMode, setViewMode] = useState('reader'); // 'reader' | 'syllabus' | 'cheatsheet'
-  const [isHandwritten, setIsHandwritten] = useState(true); // Authentic Handwritten Notebook Mode by default
+  const [viewMode, setViewMode] = useState('reader'); // 'reader' | 'pyq_qa' | 'syllabus' | 'cheatsheet'
+  const [isHandwritten, setIsHandwritten] = useState(true); // Authentic Handwritten Notebook Mode across ALL views
+  const [qaYearFilter, setQaYearFilter] = useState('ALL');
+  const [qaSubjectFilter, setQaSubjectFilter] = useState('ALL');
   const [showMobileSidebar, setShowMobileSidebar] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedSubject, setSelectedSubject] = useState('ALL');
@@ -461,6 +464,27 @@ export default function NotesSection({ onOpenVideoLectures }) {
           </button>
 
           <button
+            onClick={() => setViewMode('pyq_qa')}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '10px 18px',
+              borderRadius: '4px',
+              border: viewMode === 'pyq_qa' ? '2px solid #211d70' : '1px solid #d8dbe4',
+              borderBottom: viewMode === 'pyq_qa' ? '3px solid #fcb900' : '1px solid #d8dbe4',
+              backgroundColor: viewMode === 'pyq_qa' ? '#211d70' : '#ffffff',
+              color: viewMode === 'pyq_qa' ? '#ffffff' : '#333333',
+              fontWeight: '700',
+              fontSize: '13px',
+              cursor: 'pointer',
+              transition: 'all 0.2s'
+            }}
+          >
+            <FaPenFancy /> Past Years Solved Q&amp;A (2018–2025)
+          </button>
+
+          <button
             onClick={() => setIsHandwritten((h) => !h)}
             style={{
               display: 'flex',
@@ -477,7 +501,7 @@ export default function NotesSection({ onOpenVideoLectures }) {
               transition: 'all 0.2s'
             }}
           >
-            <FaPenFancy /> {isHandwritten ? 'Handwritten Mode: ON' : 'Switch to Handwritten Copy'}
+            <FaPenFancy /> {isHandwritten ? 'Handwritten Notebook: ON' : 'Enable Handwritten Copy'}
           </button>
 
           <button
@@ -1138,14 +1162,25 @@ export default function NotesSection({ onOpenVideoLectures }) {
 
             {/* SECTION 6: High-Yield MST Exam Question & Model Solution */}
             {currentNote.mstReviewQuestion && (
-              <div id="section-mst" style={{ backgroundColor: '#fef2f2', border: '1.5px solid #fecaca', borderRadius: '8px', padding: '18px 18px', minWidth: 0, maxWidth: '100%' }}>
+              <div
+                id="section-mst"
+                className={isHandwritten ? 'handwritten_font' : ''}
+                style={{
+                  backgroundColor: isHandwritten ? 'rgba(254, 242, 242, 0.72)' : '#fef2f2',
+                  border: isHandwritten ? '1.5px dashed #b91c1c' : '1.5px solid #fecaca',
+                  borderRadius: '8px',
+                  padding: '18px 18px',
+                  minWidth: 0,
+                  maxWidth: '100%'
+                }}
+              >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid #fecaca', paddingBottom: '8px', marginBottom: '14px', flexWrap: 'wrap', gap: '10px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <span style={{ backgroundColor: '#b91c1c', color: '#ffffff', padding: '3px 10px', borderRadius: '12px', fontSize: '11px', fontWeight: '800' }}>
                       MST High-Yield Question
                     </span>
-                    <h3 style={{ fontSize: '17px', color: '#991b1b', fontWeight: '800', margin: 0 }}>
-                      6. Official Examination Review Problem & Scoring Rubric
+                    <h3 className={isHandwritten ? 'handwritten_heading' : ''} style={{ fontSize: isHandwritten ? '21px' : '17px', color: '#991b1b', fontWeight: '800', margin: 0 }}>
+                      6. Official Examination Review Problem &amp; Scoring Rubric
                     </h3>
                   </div>
 
@@ -1166,27 +1201,27 @@ export default function NotesSection({ onOpenVideoLectures }) {
                   </button>
                 </div>
 
-                <div style={{ backgroundColor: '#ffffff', border: '1px solid #fecaca', padding: '14px 16px', borderRadius: '6px', marginBottom: '14px', fontSize: isHandwritten ? '16px' : '14px', color: '#7f1d1d', fontWeight: '700', lineHeight: '1.55', wordBreak: 'break-word' }}>
-                  ❓ <strong>Exam Question [{currentNote.mstSolution?.marks || '10 Marks'}]:</strong> {formatMathString(currentNote.mstReviewQuestion)}
+                <div style={{ backgroundColor: 'rgba(255,255,255,0.88)', border: '1px solid #fecaca', padding: '14px 16px', borderRadius: '6px', marginBottom: '14px', fontSize: isHandwritten ? '16.5px' : '14px', color: '#7f1d1d', fontWeight: '700', lineHeight: '1.55', wordBreak: 'break-word' }}>
+                  <strong>Exam Question [{currentNote.mstSolution?.marks || '10 Marks'}]:</strong> {formatMathString(currentNote.mstReviewQuestion)}
                 </div>
 
                 {showMstSolution && currentNote.mstSolution && (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                    <div style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', padding: '14px 16px', borderRadius: '6px' }}>
+                    <div style={{ backgroundColor: 'rgba(255,255,255,0.88)', border: isHandwritten ? '1.5px dashed rgba(30,58,138,0.35)' : '1px solid #e2e8f0', padding: '14px 16px', borderRadius: '6px' }}>
                       <span style={{ fontSize: '11px', fontWeight: '800', color: '#15803d', textTransform: 'uppercase', display: 'block', marginBottom: '6px' }}>
                         ✓ Official BITS Model Answer:
                       </span>
-                      <p style={{ fontSize: isHandwritten ? '15.5px' : '13.5px', color: '#1e293b', lineHeight: '1.7', margin: 0, whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
+                      <p style={{ fontSize: isHandwritten ? '16px' : '13.5px', color: isHandwritten ? '#1e3a8a' : '#1e293b', lineHeight: '1.7', margin: 0, whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
                         {formatMathString(currentNote.mstSolution.modelAnswer)}
                       </p>
                     </div>
 
                     {currentNote.mstSolution.rubric && (
-                      <div style={{ backgroundColor: '#f8fafc', border: '1px solid #cbd5e1', padding: '12px 18px', borderRadius: '6px' }}>
+                      <div style={{ backgroundColor: 'rgba(248,250,252,0.88)', border: '1px solid #cbd5e1', padding: '12px 18px', borderRadius: '6px' }}>
                         <span style={{ fontSize: '11px', fontWeight: '700', color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '6px' }}>
                           Examination Marking Rubric:
                         </span>
-                        <ul style={{ margin: 0, paddingLeft: '20px', fontSize: '12.5px', color: '#475569', lineHeight: '1.5' }}>
+                        <ul style={{ margin: 0, paddingLeft: '20px', fontSize: isHandwritten ? '15px' : '12.5px', color: isHandwritten ? '#1e3a8a' : '#475569', lineHeight: '1.5' }}>
                           {currentNote.mstSolution.rubric.map((r, rIdx) => (
                             <li key={rIdx}>{r}</li>
                           ))}
@@ -1198,13 +1233,76 @@ export default function NotesSection({ onOpenVideoLectures }) {
               </div>
             )}
 
+            {/* SECTION 6B: Handwritten Past-Year University Questions (2018–2025) for This Subject */}
+            {(() => {
+              const subjectPastQa = handwrittenPastYearsQa.filter(
+                (q) => q.subjectCode === currentNote.subjectCode
+              );
+              if (subjectPastQa.length === 0) return null;
+              return (
+                <div
+                  className={isHandwritten ? 'handwritten_font' : ''}
+                  style={{
+                    backgroundColor: isHandwritten ? 'rgba(255, 255, 255, 0.72)' : '#f8fafc',
+                    border: isHandwritten ? '1.5px dashed #1e3a8a' : '1px solid #cbd5e1',
+                    borderRadius: '8px',
+                    padding: '18px 20px'
+                  }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', borderBottom: '2px solid rgba(30, 58, 138, 0.25)', paddingBottom: '8px', marginBottom: '14px' }}>
+                    <h3 className={isHandwritten ? 'handwritten_heading' : ''} style={{ fontSize: isHandwritten ? '21px' : '17px', color: '#1e3a8a', fontWeight: '800', margin: 0 }}>
+                      6B. Multi-Year Past Exam Q&amp;A (2018–2025) — {currentNote.subjectCode}
+                    </h3>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setQaSubjectFilter(currentNote.subjectCode);
+                        setViewMode('pyq_qa');
+                      }}
+                      style={{ backgroundColor: '#211d70', color: '#ffffff', border: 'none', padding: '5px 12px', borderRadius: '4px', fontSize: '11.5px', fontWeight: '700', cursor: 'pointer' }}
+                    >
+                      Open Full 2018–2025 Q&amp;A Notebook →
+                    </button>
+                  </div>
+
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+                    {subjectPastQa.map((qa) => (
+                      <div key={qa.id} style={{ backgroundColor: 'rgba(255,255,255,0.85)', border: '1px dashed rgba(30,58,138,0.35)', borderRadius: '6px', padding: '14px 16px' }}>
+                        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '6px' }}>
+                          <span style={{ backgroundColor: '#211d70', color: '#fcb900', padding: '2px 9px', borderRadius: '4px', fontSize: '11px', fontWeight: '800' }}>
+                            Year {qa.year} • {qa.marks}M
+                          </span>
+                          <span style={{ backgroundColor: '#fef3c7', color: '#92400e', padding: '2px 9px', borderRadius: '4px', fontSize: '11px', fontWeight: '700' }}>
+                            {qa.frequencyTag}
+                          </span>
+                        </div>
+                        <div style={{ fontSize: isHandwritten ? '16px' : '13.5px', color: '#991b1b', fontWeight: '700', marginBottom: '8px' }}>
+                          Q: {qa.question}
+                        </div>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', marginBottom: '8px' }}>
+                          {qa.handwrittenSteps.map((st, idx) => (
+                            <div key={idx} style={{ fontSize: isHandwritten ? '15.5px' : '13px', color: '#1e3a8a', borderLeft: '2.5px solid #1e3a8a', paddingLeft: '10px', lineHeight: '1.55' }}>
+                              {st}
+                            </div>
+                          ))}
+                        </div>
+                        <div style={{ fontSize: isHandwritten ? '15.5px' : '13px', color: '#15803d', fontWeight: '700', backgroundColor: '#f0fdf4', border: '1px solid #86efac', padding: '8px 12px', borderRadius: '4px' }}>
+                          ✓ Ans: {qa.finalAnswer}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              );
+            })()}
+
             {/* SECTION 7: Reference Textbooks */}
             {currentNote.readings && (
-              <div style={{ backgroundColor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '6px', padding: '16px 20px' }}>
+              <div className={isHandwritten ? 'handwritten_font' : ''} style={{ backgroundColor: 'rgba(255,255,255,0.75)', border: isHandwritten ? '1px dashed rgba(30,58,138,0.3)' : '1px solid #e2e8f0', borderRadius: '6px', padding: '16px 20px' }}>
                 <span style={{ fontSize: '11px', fontWeight: '700', color: '#64748b', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>
-                  📚 Prescribed Textbook Reference & Recommended Reading:
+                  Prescribed Textbook Reference &amp; Recommended Reading:
                 </span>
-                <p style={{ fontSize: '13.5px', color: '#334155', margin: 0, fontWeight: '600' }}>
+                <p style={{ fontSize: isHandwritten ? '15.5px' : '13.5px', color: isHandwritten ? '#1e3a8a' : '#334155', margin: 0, fontWeight: '600' }}>
                   {currentNote.readings}
                 </p>
               </div>
@@ -1238,17 +1336,179 @@ export default function NotesSection({ onOpenVideoLectures }) {
         </div>
       )}
 
-      {/* ===================== VIEW 2: OFFICIAL COURSE SYLLABUS ===================== */}
+      {/* ===================== VIEW 1B: MULTI-YEAR HANDWRITTEN SOLVED Q&A ARCHIVE (2018–2025) ===================== */}
+      {viewMode === 'pyq_qa' && (
+        <div
+          className={`notes_reader_card ${isHandwritten ? 'handwritten_paper handwritten_font' : ''}`}
+          style={{
+            backgroundColor: isHandwritten ? undefined : '#ffffff',
+            borderRadius: '8px',
+            boxShadow: 'var(--shadow-sm)',
+            padding: isHandwritten ? undefined : '30px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '22px'
+          }}
+        >
+          {isHandwritten && (
+            <div className="handwritten_binder_holes" aria-hidden="true">
+              {Array.from({ length: 12 }).map((_, i) => (
+                <span key={i} className="handwritten_hole" />
+              ))}
+            </div>
+          )}
+
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '12px', borderBottom: '2px dashed rgba(30,58,138,0.28)', paddingBottom: '14px' }}>
+            <div>
+              <span style={{ backgroundColor: '#211d70', color: '#fcb900', padding: '3px 10px', borderRadius: '4px', fontSize: '11.5px', fontWeight: '800', textTransform: 'uppercase' }}>
+                Handwritten Multi-Year Solved Archive • 2018–2025 (8 Years)
+              </span>
+              <h3 className={isHandwritten ? 'handwritten_heading' : ''} style={{ fontSize: isHandwritten ? '26px' : '21px', color: '#1e3a8a', fontWeight: '800', margin: '8px 0 4px' }}>
+                BITS Pilani Past-Years Solved Question &amp; Answer Notebook
+              </h3>
+              <p style={{ fontSize: isHandwritten ? '16px' : '13.5px', color: isHandwritten ? '#1e3a8a' : '#475569', margin: 0 }}>
+                Complete step-by-step handwritten derivations across 2018, 2019, 2020, 2021, 2022, 2023, 2024 &amp; 2025 papers for all 4 core subjects.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => window.print()}
+              style={{ padding: '8px 16px', backgroundColor: '#211d70', color: '#ffffff', border: 'none', borderRadius: '4px', fontWeight: '700', fontSize: '12.5px', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+            >
+              <FaPrint /> Print Handwritten Q&amp;A
+            </button>
+          </div>
+
+          {/* Year & Subject Filters */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', backgroundColor: 'rgba(255,255,255,0.72)', padding: '12px 14px', borderRadius: '6px', border: '1px dashed rgba(30,58,138,0.28)' }}>
+            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', alignItems: 'center' }}>
+              <strong style={{ fontSize: '12px', color: '#991b1b', marginRight: '4px' }}>Exam Year:</strong>
+              {pastYearsList.map((yr) => (
+                <button
+                  key={yr}
+                  type="button"
+                  onClick={() => setQaYearFilter(yr)}
+                  style={{
+                    padding: '4px 10px',
+                    borderRadius: '4px',
+                    border: qaYearFilter === yr ? '1.5px solid #211d70' : '1px solid #cbd5e1',
+                    backgroundColor: qaYearFilter === yr ? '#211d70' : '#ffffff',
+                    color: qaYearFilter === yr ? '#ffffff' : '#333333',
+                    fontSize: '12px',
+                    fontWeight: '700',
+                    cursor: 'pointer'
+                  }}
+                >
+                  {yr === 'ALL' ? 'All Years (2018–2025)' : yr}
+                </button>
+              ))}
+            </div>
+
+            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', alignItems: 'center' }}>
+              <strong style={{ fontSize: '12px', color: '#991b1b', marginRight: '4px' }}>Subject:</strong>
+              {['ALL', 'BITS F112', 'BITS F111', 'BITS F113', 'BITS F114'].map((subj) => (
+                <button
+                  key={subj}
+                  type="button"
+                  onClick={() => setQaSubjectFilter(subj)}
+                  style={{
+                    padding: '4px 10px',
+                    borderRadius: '4px',
+                    border: qaSubjectFilter === subj ? '1.5px solid #211d70' : '1px solid #cbd5e1',
+                    backgroundColor: qaSubjectFilter === subj ? '#211d70' : '#ffffff',
+                    color: qaSubjectFilter === subj ? '#ffffff' : '#333333',
+                    fontSize: '12px',
+                    fontWeight: '700',
+                    cursor: 'pointer'
+                  }}
+                >
+                  {subj === 'ALL' ? 'All 4 Subjects' : subj}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Solved Q&A Cards on Handwritten Ruled Paper */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+            {handwrittenPastYearsQa
+              .filter((q) => (qaYearFilter === 'ALL' || q.year === qaYearFilter) && (qaSubjectFilter === 'ALL' || q.subjectCode === qaSubjectFilter))
+              .map((qa, idx) => (
+                <div
+                  key={qa.id}
+                  style={{
+                    backgroundColor: 'rgba(255, 255, 255, 0.78)',
+                    border: '1.5px dashed rgba(30, 58, 138, 0.35)',
+                    borderRadius: '8px',
+                    padding: '18px 20px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '10px'
+                  }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+                    <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
+                      <span style={{ backgroundColor: '#211d70', color: '#fcb900', padding: '3px 10px', borderRadius: '4px', fontSize: '11.5px', fontWeight: '800' }}>
+                        #{idx + 1} • Year {qa.year} ({qa.semester})
+                      </span>
+                      <span style={{ backgroundColor: '#f4f6fb', color: '#211d70', border: '1px solid #d8dbe4', padding: '3px 10px', borderRadius: '4px', fontSize: '11.5px', fontWeight: '700' }}>
+                        {qa.subjectCode} • {qa.topic}
+                      </span>
+                      <span style={{ backgroundColor: '#fef3c7', color: '#92400e', padding: '3px 9px', borderRadius: '4px', fontSize: '11px', fontWeight: '700' }}>
+                        {qa.frequencyTag}
+                      </span>
+                    </div>
+                    <span style={{ fontSize: '12px', fontWeight: '800', color: '#991b1b' }}>
+                      [{qa.marks} Marks]
+                    </span>
+                  </div>
+
+                  <div style={{ fontSize: isHandwritten ? '16.5px' : '14px', color: '#991b1b', fontWeight: '700', lineHeight: '1.55', backgroundColor: 'rgba(254, 242, 242, 0.65)', padding: '10px 14px', borderRadius: '6px', borderLeft: '3.5px solid #991b1b' }}>
+                    Q: {qa.question}
+                  </div>
+
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                    {qa.handwrittenSteps.map((st, sIdx) => (
+                      <div key={sIdx} style={{ fontSize: isHandwritten ? '16px' : '13.5px', color: '#1e3a8a', borderLeft: '3px solid #1e3a8a', padding: '6px 12px', backgroundColor: 'rgba(255,255,255,0.75)', borderRadius: '4px', lineHeight: '1.55' }}>
+                        {st}
+                      </div>
+                    ))}
+                  </div>
+
+                  <div style={{ backgroundColor: '#f0fdf4', border: '1.5px solid #86efac', padding: '10px 14px', borderRadius: '6px', fontSize: isHandwritten ? '16px' : '13.5px', color: '#15803d', fontWeight: '700' }}>
+                    ✓ Final Answer: {qa.finalAnswer}
+                  </div>
+
+                  <div style={{ fontSize: isHandwritten ? '14.5px' : '12px', color: '#78350f', backgroundColor: 'rgba(253, 224, 71, 0.25)', padding: '7px 12px', borderRadius: '4px', borderLeft: '3px solid #fcb900' }}>
+                    <strong>Exam Trick:</strong> {qa.keyTrick}
+                  </div>
+                </div>
+              ))}
+          </div>
+        </div>
+      )}
+
+      {/* ===================== VIEW 2: OFFICIAL COURSE SYLLABUS (HANDWRITTEN NOTEBOOK) ===================== */}
       {viewMode === 'syllabus' && (
-        <div style={{
-          backgroundColor: '#ffffff',
-          borderRadius: '8px',
-          boxShadow: 'var(--shadow-sm)',
-          padding: '30px',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '25px'
-        }}>
+        <div
+          className={`notes_reader_card ${isHandwritten ? 'handwritten_paper handwritten_font' : ''}`}
+          style={{
+            backgroundColor: isHandwritten ? undefined : '#ffffff',
+            borderRadius: '8px',
+            boxShadow: 'var(--shadow-sm)',
+            padding: isHandwritten ? undefined : '30px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '25px'
+          }}
+        >
+          {isHandwritten && (
+            <div className="handwritten_binder_holes" aria-hidden="true">
+              {Array.from({ length: 10 }).map((_, i) => (
+                <span key={i} className="handwritten_hole" />
+              ))}
+            </div>
+          )}
           <div>
             <span style={{ backgroundColor: '#eff6ff', color: 'var(--secondary-blue)', padding: '4px 12px', borderRadius: '12px', fontSize: '12px', fontWeight: '800' }}>
               Academic Year 2026-27 • First Semester
@@ -1352,17 +1612,27 @@ export default function NotesSection({ onOpenVideoLectures }) {
         </div>
       )}
 
-      {/* ===================== VIEW 3: MST QUICK REVISION CHEAT SHEET ===================== */}
+      {/* ===================== VIEW 3: MST QUICK REVISION CHEAT SHEET (HANDWRITTEN NOTEBOOK) ===================== */}
       {viewMode === 'cheatsheet' && (
-        <div style={{
-          backgroundColor: '#ffffff',
-          borderRadius: '8px',
-          boxShadow: 'var(--shadow-sm)',
-          padding: '30px',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '25px'
-        }}>
+        <div
+          className={`notes_reader_card ${isHandwritten ? 'handwritten_paper handwritten_font' : ''}`}
+          style={{
+            backgroundColor: isHandwritten ? undefined : '#ffffff',
+            borderRadius: '8px',
+            boxShadow: 'var(--shadow-sm)',
+            padding: isHandwritten ? undefined : '30px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '25px'
+          }}
+        >
+          {isHandwritten && (
+            <div className="handwritten_binder_holes" aria-hidden="true">
+              {Array.from({ length: 10 }).map((_, i) => (
+                <span key={i} className="handwritten_hole" />
+              ))}
+            </div>
+          )}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '15px', borderBottom: '2px solid #e2e8f0', paddingBottom: '14px' }}>
             <div>
               <span style={{ backgroundColor: '#fef2f2', color: '#b91c1c', padding: '3px 10px', borderRadius: '12px', fontSize: '11px', fontWeight: '800' }}>

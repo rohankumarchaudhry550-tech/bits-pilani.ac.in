@@ -21,7 +21,8 @@ function App() {
   const location = useLocation();
   const isExamFullscreenRoute =
     location.pathname.startsWith('/exam-portal') ||
-    location.pathname.startsWith('/final-exam');
+    location.pathname.startsWith('/final-exam') ||
+    location.pathname.startsWith('/practical-exam');
 
   return (
     <>
@@ -49,6 +50,7 @@ function App() {
         <Route path="/fee-receipt" element={<ExamFeePage />} />
         <Route path="/exam-portal" element={<ExamPortal />} />
         <Route path="/final-exam" element={<ExamPortal />} />
+        <Route path="/practical-exam" element={<ExamPortal />} />
         <Route path="/news" element={<News />} />
         <Route path="/question-papers" element={<PyqPapersPage />} />
         <Route path="/pyq-papers" element={<PyqPapersPage />} />

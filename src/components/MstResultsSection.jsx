@@ -54,11 +54,18 @@ import {
 import HallTicketModal from './HallTicketModal';
 import OfficialGradeCardModal from './OfficialGradeCardModal';
 import ExamFeeReceiptModal from './ExamFeeReceiptModal';
-import { isTodayAnExamDayIst } from '../data/finalExamPapersData';
+import { isTodayAnExamDayIst, isTodayPracticalDayIst } from '../data/finalExamPapersData';
 import ClassTestAndAlgebraSection from './ClassTestAndAlgebraSection';
 import { bitsOfficialStampBase64 } from '../data/bitsStampBase64';
 
 export default function MstResultsSection({ initialSubTab = 'mst2_result' }) {
+  const [nowMs, setNowMs] = React.useState(() => Date.now());
+  React.useEffect(() => {
+    const id = setInterval(() => setNowMs(Date.now()), 15000);
+    return () => clearInterval(id);
+  }, []);
+  const showExamPortalCta = isTodayAnExamDayIst(nowMs);
+  const isPracticalDay = isTodayPracticalDayIst(nowMs);
   const [activeSubTab, setActiveSubTab] = useState(initialSubTab || 'mst2_result');
   const [hallTicketType, setHallTicketType] = useState('final');
   const [resultEvaluationType, setResultEvaluationType] = useState('mst1'); // 'mst1' | 'mst2' | 'assignments'
@@ -608,25 +615,27 @@ export default function MstResultsSection({ initialSubTab = 'mst2_result' }) {
                 >
                   <FaReceipt /> Exam Fee Receipt (₹3,500 Paid)
                 </button>
-                {isTodayAnExamDayIst() && (
+                {showExamPortalCta && (
                   <Link
-                    to="/exam-portal"
+                    to={isPracticalDay ? '/exam-portal?mode=practical' : '/exam-portal'}
                     style={{
-                      backgroundColor: '#004b93',
+                      backgroundColor: '#211d70',
                       color: '#ffffff',
                       border: 'none',
                       padding: '7px 16px',
-                      borderRadius: '20px',
+                      borderRadius: '4px',
                       fontSize: '12.5px',
-                      fontWeight: '800',
+                      fontWeight: '700',
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: '6px',
-                      textDecoration: 'none',
-                      boxShadow: '0 2px 6px rgba(0, 75, 147, 0.3)'
+                      textDecoration: 'none'
                     }}
                   >
-                    <FaLaptopCode /> Launch Today&apos;s Online Exam →
+                    <FaLaptopCode />{' '}
+                    {isPracticalDay
+                      ? 'Launch Practical Exam Portal (6:45 PM IST) →'
+                      : "Launch Today's Online Exam →"}
                   </Link>
                 )}
               </div>

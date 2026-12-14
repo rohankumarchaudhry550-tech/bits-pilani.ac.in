@@ -618,6 +618,31 @@ export const finalExamPapers = {
   }
 };
 
+export const practicalExamSessions = {
+  '2026-12-14': {
+    code: 'BITS F113-PR (Day 1)',
+    title: 'Advanced Machine Learning & AI Practical Capstone Evaluation',
+    instructor: 'Dr. K. Patel & Prof. S. Das',
+    examDateDisplay: '14 December 2026 (Monday)',
+    timeDisplay: '06:45 PM – 10:30 PM IST',
+    visibleFromLabel: '05:45 PM IST',
+    startIso: '2026-12-14T18:45:00+05:30',
+    endIso: '2026-12-14T22:30:00+05:30',
+    totalMarks: 100
+  },
+  '2026-12-15': {
+    code: 'BITS F113-PR (Day 2)',
+    title: 'Applied Deep Learning & Project Viva Practical Evaluation',
+    instructor: 'Dr. K. Patel & Dr. A. Sen',
+    examDateDisplay: '15 December 2026 (Tuesday)',
+    timeDisplay: '06:45 PM – 10:30 PM IST',
+    visibleFromLabel: '05:45 PM IST',
+    startIso: '2026-12-15T18:45:00+05:30',
+    endIso: '2026-12-15T22:30:00+05:30',
+    totalMarks: 100
+  }
+};
+
 export const examScheduleOrder = ['BITS F112', 'BITS F111', 'BITS F113', 'BITS F114'];
 
 /** Returns YYYY-MM-DD in Asia/Kolkata IST for a given epoch ms */
@@ -630,11 +655,49 @@ export function getIstDateKey(ms = Date.now()) {
   }).format(new Date(ms));
 }
 
-/** Returns true strictly when today's IST date matches one of the 4 scheduled exam dates */
+/** Returns current IST hour, minute, and total minutes since midnight */
+export function getIstMinutesSinceMidnight(ms = Date.now()) {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Kolkata',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false
+  }).formatToParts(new Date(ms));
+  const hour = Number(parts.find((p) => p.type === 'hour')?.value ?? 0) % 24;
+  const minute = Number(parts.find((p) => p.type === 'minute')?.value ?? 0);
+  return hour * 60 + minute;
+}
+
+/** Returns true when today (IST) is one of the 2 scheduled Practical Exam days (14 or 15 Dec 2026) */
+export function isTodayPracticalDayIst(ms = Date.now()) {
+  const todayKey = getIstDateKey(ms);
+  return Boolean(practicalExamSessions[todayKey]);
+}
+
+/** Returns today's Practical session metadata if today is 14 or 15 Dec 2026 */
+export function getTodayPracticalSessionIst(ms = Date.now()) {
+  const todayKey = getIstDateKey(ms);
+  return practicalExamSessions[todayKey] || practicalExamSessions['2026-12-14'];
+}
+
+/**
+ * Returns true strictly on scheduled Exam Days (Practical: 14–15 Dec | Finals: 16, 19, 22, 26 Dec)
+ * ONLY starting at 05:45 PM IST (17:45 = 1065 mins) so the portal button appears at 5:45 PM on exam day.
+ */
 export function isTodayAnExamDayIst(ms = Date.now()) {
   const todayKey = getIstDateKey(ms);
-  return examScheduleOrder.some((code) => {
+  const isPracticalDay = Boolean(practicalExamSessions[todayKey]);
+  const isFinalTheoryDay = examScheduleOrder.some((code) => {
     const startKey = finalExamPapers[code]?.startIso?.slice(0, 10);
     return startKey === todayKey;
   });
+
+  if (!isPracticalDay && !isFinalTheoryDay) {
+    return false;
+  }
+
+  const minsIst = getIstMinutesSinceMidnight(ms);
+  const visibilityStartMins = 17 * 60 + 45; // 05:45 PM IST
+  const visibilityEndMins = isPracticalDay ? 22 * 60 + 30 : 21 * 60 + 15; // 10:30 PM Practical / 09:15 PM Theory
+  return minsIst >= visibilityStartMins && minsIst <= visibilityEndMins;
 }
