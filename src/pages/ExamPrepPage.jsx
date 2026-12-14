@@ -23,7 +23,7 @@ export default function ExamPrepPage() {
             <FaArrowLeft /> Back to Student Dashboard
           </Link>
           <span style={{ fontSize: '12.5px', color: '#211d70', fontWeight: '700', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-            <FaClipboardCheck style={{ color: '#e31e24' }} /> Open Exam Preparation Hub • 14 &amp; 15 Dec MCQ &amp; Mock Tests
+            <FaClipboardCheck style={{ color: '#e31e24' }} /> Practical Viva Mocks + Final Exam Mock Tests (5 Per Subject)
           </span>
         </div>
 

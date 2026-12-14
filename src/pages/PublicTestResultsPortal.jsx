@@ -99,7 +99,7 @@ export default function PublicTestResultsPortal() {
         <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginBottom: '22px', borderBottom: '2px solid #e2e8f0', paddingBottom: '12px' }}>
           {[
             { key: 'classtests', icon: <FaCalculator />, label: 'Class Tests (/30) & All 45 Algebra Solutions' },
-            { key: 'examprep', icon: <FaClipboardCheck />, label: 'MCQ & Mock Tests (14–15 Dec Prep)' },
+            { key: 'examprep', icon: <FaClipboardCheck />, label: 'Practical & Exam Mock Tests (5/Subject)' },
             { key: 'notes', icon: <FaBookOpen />, label: `Lecture Notes (17 Aug – 04 Dec • ${dailyNotes.length} Days)` },
             { key: 'videos', icon: <FaVideo />, label: `Video Lectures (${videoStatistics.totalLectures} HD Sessions)` },
             { key: 'fees', icon: <FaReceipt />, label: 'Exam Fee Receipt (₹3,500 Paid • PDF)' }

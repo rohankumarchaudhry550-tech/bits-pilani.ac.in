@@ -276,7 +276,7 @@ export default function StudentDashboard() {
                   gap: '6px'
                 }}
               >
-                <FaClipboardCheck /> 14–15 Dec MCQ &amp; Mock Test Prep →
+                <FaClipboardCheck /> Practical &amp; Final Exam Mock Tests (5/Subject) →
               </button>
               <button
                 onClick={() => {
@@ -321,7 +321,7 @@ export default function StudentDashboard() {
             { id: 'classtests', icon: <FaCalculator />, label: 'Class Tests (/30) & Algebra Solutions', badge: '29/30 • Rank 1' },
             { id: 'videos', icon: <FaVideo />, label: 'Topic Video Lectures', badge: `${videoStatistics.totalLectures} Classes` },
             { id: 'notes', icon: <FaBookOpen />, label: 'Handwritten Notes (17 Aug – 04 Dec)', badge: `${dailyNotes.length} Sessions` },
-            { id: 'examprep', icon: <FaClipboardCheck />, label: 'MCQ & Mock Tests (14–15 Dec Prep)', badge: '40 MCQs • 7 Mocks' },
+            { id: 'examprep', icon: <FaClipboardCheck />, label: 'Practical & Exam Mock Tests', badge: '5 Mocks/Subj • 220 MCQs' },
             { id: 'pyqs', icon: <FaClipboardList />, label: 'Last 5-Year PYQ Papers (70M)', badge: '2021–2025' },
             { id: 'overview', icon: <FaChartLine />, label: 'Academic Overview & Timetable', badge: null }
           ].map((tab) => {
