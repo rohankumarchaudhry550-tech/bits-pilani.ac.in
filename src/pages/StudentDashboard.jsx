@@ -25,7 +25,8 @@ import {
   FaIdCard,
   FaUniversity,
   FaCalculator,
-  FaReceipt
+  FaReceipt,
+  FaClipboardCheck
 } from 'react-icons/fa';
 import NotesSection from '../components/NotesSection';
 import MstResultsSection from '../components/MstResultsSection';
@@ -34,6 +35,7 @@ import HallTicketModal from '../components/HallTicketModal';
 import ExamFeeReceiptModal from '../components/ExamFeeReceiptModal';
 import ClassTestAndAlgebraSection from '../components/ClassTestAndAlgebraSection';
 import PyqPapersSection from '../components/PyqPapersSection';
+import ExamPrepMockTestSection from '../components/ExamPrepMockTestSection';
 import { mstScheduleData, advancedMlProjectData } from '../data/mstResultsData';
 import { isTodayAnExamDayIst, isTodayPracticalDayIst } from '../data/finalExamPapersData';
 import { dailyNotes } from '../data/notesData';
@@ -259,6 +261,24 @@ export default function StudentDashboard() {
                 5-Year PYQ Papers (70M)
               </button>
               <button
+                onClick={() => setActiveTab('examprep')}
+                style={{
+                  backgroundColor: '#fcb900',
+                  color: '#13162f',
+                  border: 'none',
+                  padding: '8px 16px',
+                  borderRadius: '4px',
+                  fontWeight: '800',
+                  fontSize: '12.5px',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '6px'
+                }}
+              >
+                <FaClipboardCheck /> 14–15 Dec MCQ &amp; Mock Test Prep →
+              </button>
+              <button
                 onClick={() => {
                   setMstSubTab('scorecard');
                   setActiveTab('mst');
@@ -301,6 +321,7 @@ export default function StudentDashboard() {
             { id: 'classtests', icon: <FaCalculator />, label: 'Class Tests (/30) & Algebra Solutions', badge: '29/30 • Rank 1' },
             { id: 'videos', icon: <FaVideo />, label: 'Topic Video Lectures', badge: `${videoStatistics.totalLectures} Classes` },
             { id: 'notes', icon: <FaBookOpen />, label: 'Handwritten Notes (17 Aug – 04 Dec)', badge: `${dailyNotes.length} Sessions` },
+            { id: 'examprep', icon: <FaClipboardCheck />, label: 'MCQ & Mock Tests (14–15 Dec Prep)', badge: '40 MCQs • 7 Mocks' },
             { id: 'pyqs', icon: <FaClipboardList />, label: 'Last 5-Year PYQ Papers (70M)', badge: '2021–2025' },
             { id: 'overview', icon: <FaChartLine />, label: 'Academic Overview & Timetable', badge: null }
           ].map((tab) => {
@@ -357,6 +378,8 @@ export default function StudentDashboard() {
           <VideoLecturesSection onOpenNotes={(noteId) => setActiveTab('notes')} />
         ) : activeTab === 'notes' ? (
           <NotesSection onOpenVideoLectures={() => setActiveTab('videos')} />
+        ) : activeTab === 'examprep' ? (
+          <ExamPrepMockTestSection />
         ) : activeTab === 'pyqs' ? (
           <PyqPapersSection compactHeader />
         ) : (

@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FaCalculator, FaBookOpen, FaVideo, FaLockOpen, FaArrowLeft, FaReceipt } from 'react-icons/fa';
+import { FaCalculator, FaBookOpen, FaVideo, FaLockOpen, FaArrowLeft, FaReceipt, FaClipboardCheck } from 'react-icons/fa';
 import ClassTestAndAlgebraSection from '../components/ClassTestAndAlgebraSection';
 import NotesSection from '../components/NotesSection';
 import VideoLecturesSection from '../components/VideoLecturesSection';
 import ExamFeeReceiptModal from '../components/ExamFeeReceiptModal';
+import ExamPrepMockTestSection from '../components/ExamPrepMockTestSection';
 import { dailyNotes } from '../data/notesData';
 import { videoStatistics } from '../data/videoLecturesData';
 
@@ -98,6 +99,7 @@ export default function PublicTestResultsPortal() {
         <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginBottom: '22px', borderBottom: '2px solid #e2e8f0', paddingBottom: '12px' }}>
           {[
             { key: 'classtests', icon: <FaCalculator />, label: 'Class Tests (/30) & All 45 Algebra Solutions' },
+            { key: 'examprep', icon: <FaClipboardCheck />, label: 'MCQ & Mock Tests (14–15 Dec Prep)' },
             { key: 'notes', icon: <FaBookOpen />, label: `Lecture Notes (17 Aug – 04 Dec • ${dailyNotes.length} Days)` },
             { key: 'videos', icon: <FaVideo />, label: `Video Lectures (${videoStatistics.totalLectures} HD Sessions)` },
             { key: 'fees', icon: <FaReceipt />, label: 'Exam Fee Receipt (₹3,500 Paid • PDF)' }
@@ -132,6 +134,8 @@ export default function PublicTestResultsPortal() {
 
         {publicTab === 'classtests' ? (
           <ClassTestAndAlgebraSection />
+        ) : publicTab === 'examprep' ? (
+          <ExamPrepMockTestSection />
         ) : publicTab === 'notes' ? (
           <NotesSection onOpenVideoLectures={() => setPublicTab('videos')} />
         ) : publicTab === 'videos' ? (

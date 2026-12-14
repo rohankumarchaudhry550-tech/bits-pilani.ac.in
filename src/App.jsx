@@ -15,6 +15,7 @@ import ExamFeePage from './pages/ExamFeePage';
 import ExamPortal from './pages/ExamPortal';
 import News from './pages/News';
 import PyqPapersPage from './pages/PyqPapersPage';
+import ExamPrepPage from './pages/ExamPrepPage';
 import PageNotFound from './pages/PageNotFound';
 
 function App() {
@@ -54,6 +55,8 @@ function App() {
         <Route path="/news" element={<News />} />
         <Route path="/question-papers" element={<PyqPapersPage />} />
         <Route path="/pyq-papers" element={<PyqPapersPage />} />
+        <Route path="/exam-prep" element={<ExamPrepPage />} />
+        <Route path="/mock-test" element={<ExamPrepPage />} />
         <Route path="*" element={<PageNotFound />} />
       </Routes>
 
