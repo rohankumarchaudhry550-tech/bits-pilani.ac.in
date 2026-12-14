@@ -624,22 +624,24 @@ export const practicalExamSessions = {
     title: 'Advanced Machine Learning & AI Practical Capstone Evaluation',
     instructor: 'Dr. K. Patel & Prof. S. Das',
     examDateDisplay: '14 December 2026 (Monday)',
-    timeDisplay: '06:45 PM – 10:30 PM IST',
+    timeDisplay: '07:00 PM – 09:00 PM IST (2 Hours • Opens 06:45 PM)',
     visibleFromLabel: '05:45 PM IST',
     startIso: '2026-12-14T18:45:00+05:30',
-    endIso: '2026-12-14T22:30:00+05:30',
-    totalMarks: 100
+    endIso: '2026-12-14T21:00:00+05:30',
+    totalMarks: 100,
+    durationMinutes: 120
   },
   '2026-12-15': {
     code: 'BITS F113-PR (Day 2)',
     title: 'Applied Deep Learning & Project Viva Practical Evaluation',
     instructor: 'Dr. K. Patel & Dr. A. Sen',
     examDateDisplay: '15 December 2026 (Tuesday)',
-    timeDisplay: '06:45 PM – 10:30 PM IST',
+    timeDisplay: '07:00 PM – 09:00 PM IST (2 Hours • Opens 06:45 PM)',
     visibleFromLabel: '05:45 PM IST',
     startIso: '2026-12-15T18:45:00+05:30',
-    endIso: '2026-12-15T22:30:00+05:30',
-    totalMarks: 100
+    endIso: '2026-12-15T21:00:00+05:30',
+    totalMarks: 100,
+    durationMinutes: 120
   }
 };
 
@@ -698,6 +700,6 @@ export function isTodayAnExamDayIst(ms = Date.now()) {
 
   const minsIst = getIstMinutesSinceMidnight(ms);
   const visibilityStartMins = 17 * 60 + 45; // 05:45 PM IST
-  const visibilityEndMins = isPracticalDay ? 22 * 60 + 30 : 21 * 60 + 15; // 10:30 PM Practical / 09:15 PM Theory
+  const visibilityEndMins = 21 * 60 + 15; // Closes right after 09:00 PM IST end
   return minsIst >= visibilityStartMins && minsIst <= visibilityEndMins;
 }

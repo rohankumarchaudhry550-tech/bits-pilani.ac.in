@@ -19,6 +19,7 @@ import {
   FaAward
 } from 'react-icons/fa';
 import { validateProjectLink, generateProjectVivaQuestions } from '../data/practicalExamData';
+import { acquireCameraAndMic, attachStreamToVideo, startMicLevelMonitor } from '../utils/mediaProctorHelper';
 import { bitsLogoBase64 } from '../data/bitsLogoBase64';
 import { bitsOfficialStampBase64 } from '../data/bitsStampBase64';
 
@@ -56,9 +57,12 @@ export default function PracticalExamWorkspace({
   // Camera & Mic Verification
   const [camActive, setCamActive] = useState(false);
   const [micActive, setMicActive] = useState(false);
+  const [micLevel, setMicLevel] = useState(0);
   const [camError, setCamError] = useState('');
+  const [isStartingMedia, setIsStartingMedia] = useState(false);
   const videoRef = useRef(null);
   const streamRef = useRef(null);
+  const stopMicMonitorRef = useRef(null);
 
   // Verification Steps & Generated Viva Questions
   const [verifyStageIdx, setVerifyStageIdx] = useState(0);
@@ -77,12 +81,15 @@ export default function PracticalExamWorkspace({
 
   useEffect(() => {
     if (camActive && videoRef.current && streamRef.current) {
-      videoRef.current.srcObject = streamRef.current;
+      attachStreamToVideo(videoRef.current, streamRef.current);
     }
   }, [camActive, step]);
 
   useEffect(() => {
     return () => {
+      if (stopMicMonitorRef.current) {
+        stopMicMonitorRef.current();
+      }
       if (streamRef.current) {
         streamRef.current.getTracks().forEach((t) => t.stop());
       }
@@ -91,16 +98,34 @@ export default function PracticalExamWorkspace({
 
   const handleEnableProctorMedia = async () => {
     setCamError('');
+    setIsStartingMedia(true);
     try {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        throw new Error('Browser media API requires HTTPS or localhost.');
+      if (stopMicMonitorRef.current) {
+        stopMicMonitorRef.current();
+        stopMicMonitorRef.current = null;
       }
-      const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-      streamRef.current = stream;
-      setCamActive(true);
-      setMicActive(stream.getAudioTracks().length > 0);
+      if (streamRef.current) {
+        streamRef.current.getTracks().forEach((t) => t.stop());
+        streamRef.current = null;
+      }
+
+      const res = await acquireCameraAndMic();
+      streamRef.current = res.stream;
+      setCamActive(res.cameraOk);
+      setMicActive(res.micOk);
+      if (res.warning) setCamError(res.warning);
+
+      if (videoRef.current) {
+        attachStreamToVideo(videoRef.current, res.stream);
+      }
+      stopMicMonitorRef.current = startMicLevelMonitor(res.stream, setMicLevel);
     } catch (err) {
+      setCamActive(false);
+      setMicActive(false);
+      setMicLevel(0);
       setCamError(err?.message || 'Unable to access webcam/microphone.');
+    } finally {
+      setIsStartingMedia(false);
     }
   };
 
@@ -483,25 +508,65 @@ export default function PracticalExamWorkspace({
             {/* Right Sidebar: Optional Proctoring Cam & Checklist */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
               <div style={{ backgroundColor: '#ffffff', borderRadius: '6px', border: '1px solid #e5e5e7', borderTop: '4px solid #fcb900', padding: '18px', boxShadow: 'var(--shadow-sm)' }}>
-                <strong style={{ fontSize: '13.5px', color: '#211d70', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '10px' }}>
-                  <FaVideo /> Live Proctoring Camera &amp; Mic
-                </strong>
-                <div style={{ width: '100%', aspectRatio: '16 / 10', backgroundColor: '#f1f5f9', borderRadius: '4px', overflow: 'hidden', border: camActive ? '2px solid #16a34a' : '1px dashed #94a3b8', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '10px' }}>
-                  {camActive ? (
-                    <video ref={videoRef} autoPlay muted playsInline style={{ width: '100%', height: '100%', objectFit: 'cover', transform: 'scaleX(-1)' }} />
-                  ) : (
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+                  <strong style={{ fontSize: '13.5px', color: '#211d70', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <FaVideo /> Live Proctoring Camera &amp; Mic
+                  </strong>
+                  <span style={{ fontSize: '11px', fontWeight: '800', color: camActive || micActive ? '#15803d' : '#64748b' }}>
+                    {camActive && micActive ? 'CAM + MIC LIVE' : camActive ? 'CAM LIVE' : micActive ? 'MIC LIVE' : 'IDLE'}
+                  </span>
+                </div>
+
+                <div style={{ width: '100%', aspectRatio: '16 / 10', backgroundColor: '#f1f5f9', borderRadius: '4px', overflow: 'hidden', border: camActive ? '2px solid #16a34a' : '1px dashed #94a3b8', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '10px', position: 'relative' }}>
+                  <video
+                    ref={videoRef}
+                    autoPlay
+                    muted
+                    playsInline
+                    onLoadedMetadata={(e) => e.currentTarget.play().catch(() => {})}
+                    style={{
+                      display: camActive ? 'block' : 'none',
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      transform: 'scaleX(-1)'
+                    }}
+                  />
+                  {!camActive && (
                     <span style={{ fontSize: '12px', color: '#64748b', textAlign: 'center', padding: '12px' }}>
-                      Webcam ready when enabled below
+                      Click &ldquo;Enable Webcam &amp; Mic&rdquo; below to start live preview
                     </span>
                   )}
                 </div>
-                {camError && <div style={{ fontSize: '11.5px', color: '#b91c1c', marginBottom: '8px' }}>{camError}</div>}
+
+                {/* Live Mic VU Meter */}
+                <div style={{ backgroundColor: '#f8fafc', padding: '8px 10px', borderRadius: '4px', border: '1px solid #e2e8f0', marginBottom: '10px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', marginBottom: '4px', fontWeight: '700', color: '#334155' }}>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                      <FaMicrophone style={{ color: micActive ? '#16a34a' : '#64748b' }} /> Mic Input
+                    </span>
+                    <span style={{ fontFamily: 'monospace', color: micActive ? '#15803d' : '#64748b' }}>
+                      {micActive ? `${micLevel}% ACTIVE` : 'OFF'}
+                    </span>
+                  </div>
+                  <div style={{ width: '100%', height: '6px', backgroundColor: '#e2e8f0', borderRadius: '3px', overflow: 'hidden' }}>
+                    <div style={{ width: `${micActive ? Math.max(5, micLevel) : 0}%`, height: '100%', background: 'linear-gradient(90deg, #16a34a, #fcb900, #e31e24)', transition: 'width 80ms linear' }} />
+                  </div>
+                </div>
+
+                {camError && (
+                  <div style={{ backgroundColor: '#fef2f2', border: '1px solid #fecaca', borderRadius: '4px', padding: '8px 10px', fontSize: '11.5px', color: '#b91c1c', marginBottom: '8px', lineHeight: '1.45' }}>
+                    {camError}
+                  </div>
+                )}
+
                 <button
                   type="button"
+                  disabled={isStartingMedia}
                   onClick={handleEnableProctorMedia}
-                  style={{ width: '100%', padding: '9px', backgroundColor: camActive ? '#15803d' : '#13162f', color: '#ffffff', border: 'none', borderRadius: '4px', fontSize: '12.5px', fontWeight: '700', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}
+                  style={{ width: '100%', padding: '9px', backgroundColor: camActive && micActive ? '#15803d' : '#211d70', color: '#ffffff', border: 'none', borderRadius: '4px', fontSize: '12.5px', fontWeight: '700', cursor: isStartingMedia ? 'wait' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}
                 >
-                  <FaMicrophone /> {camActive ? 'Webcam & Mic Verified ✓' : 'Enable Webcam & Mic'}
+                  <FaMicrophone /> {isStartingMedia ? 'Opening Camera & Mic...' : camActive || micActive ? 'Re-Test Camera & Microphone ✓' : 'Enable Webcam & Mic'}
                 </button>
               </div>
 

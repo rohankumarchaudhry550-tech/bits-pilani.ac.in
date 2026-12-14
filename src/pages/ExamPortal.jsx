@@ -31,6 +31,7 @@ import {
   getTodayPracticalSessionIst
 } from '../data/finalExamPapersData';
 import PracticalExamWorkspace from '../components/PracticalExamWorkspace';
+import { acquireCameraAndMic, attachStreamToVideo, startMicLevelMonitor } from '../utils/mediaProctorHelper';
 import { bitsLogoBase64 } from '../data/bitsLogoBase64';
 import { bitsOfficialStampBase64 } from '../data/bitsStampBase64';
 
@@ -111,8 +112,7 @@ export default function ExamPortal() {
 
   const setupVideoRef = useRef(null);
   const examVideoRef = useRef(null);
-  const audioCtxRef = useRef(null);
-  const rafRef = useRef(null);
+  const stopMicMonitorRef = useRef(null);
   const textareaRef = useRef(null);
   const streamRef = useRef(null);
 
@@ -138,13 +138,9 @@ export default function ExamPortal() {
   }, [searchParams, practicalWindow.state]);
 
   const stopMediaStreams = useCallback(() => {
-    if (rafRef.current) {
-      cancelAnimationFrame(rafRef.current);
-      rafRef.current = null;
-    }
-    if (audioCtxRef.current) {
-      audioCtxRef.current.close().catch(() => {});
-      audioCtxRef.current = null;
+    if (stopMicMonitorRef.current) {
+      stopMicMonitorRef.current();
+      stopMicMonitorRef.current = null;
     }
     if (streamRef.current) {
       streamRef.current.getTracks().forEach((t) => t.stop());
@@ -164,10 +160,10 @@ export default function ExamPortal() {
 
   useEffect(() => {
     if (stage === 'proctor_setup' && setupVideoRef.current && mediaStream) {
-      setupVideoRef.current.srcObject = mediaStream;
+      attachStreamToVideo(setupVideoRef.current, mediaStream);
     }
     if (stage === 'active_exam' && examVideoRef.current && mediaStream) {
-      examVideoRef.current.srcObject = mediaStream;
+      attachStreamToVideo(examVideoRef.current, mediaStream);
     }
   }, [stage, mediaStream]);
 
@@ -175,53 +171,20 @@ export default function ExamPortal() {
     setMediaError('');
     stopMediaStreams();
     try {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        throw new Error('Browser mediaDevices API is unavailable in this context (requires HTTPS or localhost).');
+      const res = await acquireCameraAndMic();
+      streamRef.current = res.stream;
+      setMediaStream(res.stream);
+      setCameraOk(res.cameraOk);
+      setMicOk(res.micOk);
+      if (res.warning) setMediaError(res.warning);
+
+      if (setupVideoRef.current) {
+        attachStreamToVideo(setupVideoRef.current, res.stream);
       }
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: 'user' },
-        audio: { echoCancellation: true, noiseSuppression: true }
-      });
-
-      streamRef.current = stream;
-      setMediaStream(stream);
-
-      const vTracks = stream.getVideoTracks();
-      const aTracks = stream.getAudioTracks();
-      setCameraOk(vTracks.length > 0 && vTracks[0].readyState === 'live');
-      setMicOk(aTracks.length > 0 && aTracks[0].readyState === 'live');
-
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (AudioCtx && aTracks.length > 0) {
-        const ctx = new AudioCtx();
-        audioCtxRef.current = ctx;
-        const source = ctx.createMediaStreamSource(stream);
-        const analyser = ctx.createAnalyser();
-        analyser.fftSize = 256;
-        source.connect(analyser);
-        const dataArray = new Uint8Array(analyser.frequencyBinCount);
-
-        const updateLevel = () => {
-          if (!audioCtxRef.current) return;
-          analyser.getByteFrequencyData(dataArray);
-          let sum = 0;
-          for (let i = 0; i < dataArray.length; i++) sum += dataArray[i];
-          const avg = sum / dataArray.length;
-          const pct = Math.min(100, Math.round((avg / 75) * 100));
-          setMicLevel(pct);
-          rafRef.current = requestAnimationFrame(updateLevel);
-        };
-        updateLevel();
-      }
+      stopMicMonitorRef.current = startMicLevelMonitor(res.stream, setMicLevel);
     } catch (err) {
       console.error('Camera/Mic Error:', err);
-      setMediaError(
-        err.name === 'NotAllowedError'
-          ? 'Camera & Microphone permission denied. Allow Camera & Microphone in browser site settings and retry.'
-          : err.name === 'NotFoundError'
-          ? 'No webcam or microphone detected. Connect a working camera & microphone to enter.'
-          : `Media hardware verification failed: ${err.message || 'Unknown error'}`
-      );
+      setMediaError(err?.message || 'Media hardware verification failed.');
     }
   };
 
@@ -557,7 +520,7 @@ export default function ExamPortal() {
           >
             <FaShieldAlt style={{ fontSize: '20px', color: '#b58b2a', flexShrink: 0 }} />
             <div style={{ fontSize: '13px', color: '#333333', lineHeight: '1.5' }}>
-              <strong>Strict Examination Window Policy:</strong> Practical Examination Portal unlocks strictly at <strong>06:45 PM IST</strong> (14 &amp; 15 Dec 2026) and Comprehensive Question Papers unlock strictly on their respective date during <strong>06:00 PM – 09:00 PM IST</strong>. Exam Portal dashboard button activates at <strong>05:45 PM IST</strong> on each exam day.
+              <strong>Strict Examination Window Policy:</strong> Practical Examination (2 Hours: <strong>07:00 PM – 09:00 PM IST</strong>) portal unlocks at <strong>06:45 PM IST</strong> and closes at <strong>09:00 PM IST</strong> (14 &amp; 15 Dec 2026); Comprehensive Theory Papers unlock during <strong>06:00 PM – 09:00 PM IST</strong>. Exam Portal dashboard button activates at <strong>05:45 PM IST</strong> on each exam day.
             </div>
           </div>
 
@@ -595,7 +558,7 @@ export default function ExamPortal() {
                       Practical Exam Portal • {practicalSession.code}
                     </span>
                     <span style={{ backgroundColor: isPracticalDay ? '#fef2f2' : '#f1f5f9', color: isPracticalDay ? '#e31e24' : '#475569', padding: '3px 10px', borderRadius: '4px', fontSize: '11.5px', fontWeight: '700' }}>
-                      {practicalSession.examDateDisplay} • 06:45 PM – 10:30 PM IST
+                      {practicalSession.examDateDisplay} • 07:00 PM – 09:00 PM IST (2 Hours • Opens 06:45 PM)
                     </span>
                   </div>
                   <h2 style={{ margin: '0 0 6px', fontSize: '18px', fontWeight: '700', color: '#13162f' }}>
@@ -631,7 +594,7 @@ export default function ExamPortal() {
                       disabled
                       style={{ width: '100%', padding: '10px', backgroundColor: '#f1f5f9', color: '#64748b', border: '1px solid #cbd5e1', borderRadius: '4px', fontSize: '12.5px', fontWeight: '700', cursor: 'not-allowed' }}
                     >
-                      Practical Window Closed (10:30 PM IST)
+                      Practical Window Closed (09:00 PM IST)
                     </button>
                   ) : (
                     <>
@@ -999,6 +962,7 @@ export default function ExamPortal() {
                     autoPlay
                     muted
                     playsInline
+                    onLoadedMetadata={(e) => e.currentTarget.play().catch(() => {})}
                     style={{ width: '100%', height: '100%', objectFit: 'cover', transform: 'scaleX(-1)' }}
                   />
                 ) : (
@@ -1505,6 +1469,7 @@ export default function ExamPortal() {
                 autoPlay
                 muted
                 playsInline
+                onLoadedMetadata={(e) => e.currentTarget.play().catch(() => {})}
                 style={{ width: '100%', height: '100%', objectFit: 'cover', transform: 'scaleX(-1)' }}
               />
             </div>
