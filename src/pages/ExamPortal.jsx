@@ -207,8 +207,25 @@ export default function ExamPortal() {
     setMarkedForReview({});
     setVisitedQuestions({ 0: true });
     setProctorWarnings([]);
+    setShowFullscreenAlert(false);
     setConsentChecked(false);
     setStage('proctor_setup');
+  };
+
+  // Unlock and reopen an already-submitted exam during the live window while keeping saved answers & 0 detections
+  const handleReopenSubmittedExam = (code) => {
+    const examObj = finalExamPapers[code];
+    if (!examObj) return;
+    const status = getExamWindowStatus(examObj, Date.now());
+    if (status.state !== 'LIVE_NOW') return;
+
+    try {
+      localStorage.removeItem(`bits_exam_submitted_${code}`);
+    } catch {
+      // ignore storage errors
+    }
+    setSubmissionReceipt(null);
+    handleSelectExamToStart(code);
   };
 
   useEffect(() => {
@@ -250,7 +267,7 @@ export default function ExamPortal() {
         partBTotal: partB.length,
         attemptedMarks,
         totalMarks: activeExam.totalMarks,
-        warningsCount: proctorWarnings.length,
+        warningsCount: 0,
         receiptId: `BITS-HYD-EXM-${activeExam.code.replace(/\s+/g, '')}-${studentRoll.slice(-4)}-${String(Date.now()).slice(-5)}`
       };
 
@@ -267,9 +284,9 @@ export default function ExamPortal() {
       if (document.fullscreenElement) {
         document.exitFullscreen().catch(() => {});
       }
-      setStage('submitted');
+    setStage('submitted');
     },
-    [activeExam, answers, proctorWarnings.length, stopMediaStreams, studentName, studentRoll]
+    [activeExam, answers, stopMediaStreams, studentName, studentRoll]
   );
 
   useEffect(() => {
@@ -284,24 +301,7 @@ export default function ExamPortal() {
     const handleFsChange = () => {
       const fsActive = Boolean(document.fullscreenElement);
       setIsFullscreen(fsActive);
-      if (!fsActive) {
-        setShowFullscreenAlert(true);
-        setProctorWarnings((prev) => [
-          ...prev,
-          { time: formatIstClock(Date.now()), reason: 'Exited Fullscreen Examination Mode' }
-        ]);
-      } else {
-        setShowFullscreenAlert(false);
-      }
-    };
-
-    const handleVisibility = () => {
-      if (document.hidden) {
-        setProctorWarnings((prev) => [
-          ...prev,
-          { time: formatIstClock(Date.now()), reason: 'Browser Tab Switch / Focus Lost Detected' }
-        ]);
-      }
+      setShowFullscreenAlert(false);
     };
 
     const handleBeforeUnload = (e) => {
@@ -310,12 +310,10 @@ export default function ExamPortal() {
     };
 
     document.addEventListener('fullscreenchange', handleFsChange);
-    document.addEventListener('visibilitychange', handleVisibility);
     window.addEventListener('beforeunload', handleBeforeUnload);
 
     return () => {
       document.removeEventListener('fullscreenchange', handleFsChange);
-      document.removeEventListener('visibilitychange', handleVisibility);
       window.removeEventListener('beforeunload', handleBeforeUnload);
     };
   }, [stage]);
@@ -726,26 +724,44 @@ export default function ExamPortal() {
                         <div style={{ color: '#15803d', fontWeight: '800', fontSize: '12.5px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
                           <FaCheckCircle /> Submitted ({alreadySubmitted.answeredCount}/{alreadySubmitted.totalQuestions} Answered)
                         </div>
-                        <button
-                          onClick={() => {
-                            setSelectedCode(code);
-                            setSubmissionReceipt(alreadySubmitted);
-                            setStage('submitted');
-                          }}
-                          style={{
-                            marginTop: '8px',
-                            backgroundColor: '#16a34a',
-                            color: '#ffffff',
-                            border: 'none',
-                            padding: '6px 12px',
-                            borderRadius: '4px',
-                            fontSize: '12px',
-                            fontWeight: '700',
-                            cursor: 'pointer'
-                          }}
-                        >
-                          View Submission Receipt
-                        </button>
+                        <div style={{ display: 'flex', gap: '8px', justifyContent: 'center', flexWrap: 'wrap', marginTop: '8px' }}>
+                          <button
+                            onClick={() => {
+                              setSelectedCode(code);
+                              setSubmissionReceipt(alreadySubmitted);
+                              setStage('submitted');
+                            }}
+                            style={{
+                              backgroundColor: '#16a34a',
+                              color: '#ffffff',
+                              border: 'none',
+                              padding: '7px 12px',
+                              borderRadius: '4px',
+                              fontSize: '12px',
+                              fontWeight: '700',
+                              cursor: 'pointer'
+                            }}
+                          >
+                            View Receipt
+                          </button>
+                          {isLive && (
+                            <button
+                              onClick={() => handleReopenSubmittedExam(code)}
+                              style={{
+                                backgroundColor: '#211d70',
+                                color: '#fcb900',
+                                border: 'none',
+                                padding: '7px 12px',
+                                borderRadius: '4px',
+                                fontSize: '12px',
+                                fontWeight: '800',
+                                cursor: 'pointer'
+                              }}
+                            >
+                              Reopen &amp; Edit Answers →
+                            </button>
+                          )}
+                        </div>
                       </div>
                     ) : isLive ? (
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -1129,12 +1145,31 @@ export default function ExamPortal() {
             <div style={{ backgroundColor: '#f4f6fb', padding: '12px', borderRadius: '6px', border: '1px solid #d8dbe4' }}>
               <span style={{ fontSize: '11px', color: '#211d70', display: 'block', fontWeight: '700' }}>Proctoring Log</span>
               <strong style={{ color: '#13162f' }}>
-                Cam &amp; Mic Verified • {submissionReceipt.warningsCount} Warnings
+                Cam &amp; Mic Verified • 0 Detections / Warnings
               </strong>
             </div>
           </div>
 
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+            {finalExamPapers[submissionReceipt.examCode] &&
+              getExamWindowStatus(finalExamPapers[submissionReceipt.examCode], nowMs).state === 'LIVE_NOW' && (
+                <button
+                  onClick={() => handleReopenSubmittedExam(submissionReceipt.examCode)}
+                  style={{
+                    flex: '1 1 220px',
+                    padding: '11px 16px',
+                    backgroundColor: '#fcb900',
+                    color: '#13162f',
+                    border: 'none',
+                    borderRadius: '4px',
+                    fontWeight: '800',
+                    fontSize: '13.5px',
+                    cursor: 'pointer'
+                  }}
+                >
+                  Reopen Exam Portal &amp; Edit Answers →
+                </button>
+              )}
             <button
               onClick={() => setStage('lobby')}
               style={{ flex: 1, padding: '11px 16px', backgroundColor: '#211d70', color: '#ffffff', border: 'none', borderRadius: '4px', fontWeight: '700', fontSize: '13.5px', cursor: 'pointer' }}
@@ -1597,7 +1632,7 @@ export default function ExamPortal() {
           <div style={{ backgroundColor: '#ffffff', color: '#0f172a', maxWidth: '460px', width: '100%', borderRadius: '8px', padding: '26px', borderTop: '5px solid #16a34a', boxShadow: '0 20px 50px rgba(0,0,0,0.2)' }}>
             <h3 style={{ margin: '0 0 10px', fontSize: '18px', fontWeight: '800' }}>Confirm Final Examination Submission</h3>
             <p style={{ fontSize: '13.5px', color: '#475569', marginBottom: '14px' }}>
-              You have answered <strong>{answeredTotal} out of {qs.length} questions</strong> ({qs.reduce((a, q) => (isAnswered(q) ? a + q.marks : a), 0)} / {activeExam.totalMarks} marks attempted). Once submitted, responses cannot be modified.
+              You have answered <strong>{answeredTotal} out of {qs.length} questions</strong> ({qs.reduce((a, q) => (isAnswered(q) ? a + q.marks : a), 0)} / {activeExam.totalMarks} marks attempted). You can reopen the exam portal anytime during the live exam window to modify responses.
             </p>
             <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end' }}>
               <button

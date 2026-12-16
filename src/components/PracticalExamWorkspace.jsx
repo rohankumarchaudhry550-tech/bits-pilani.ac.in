@@ -280,6 +280,36 @@ export default function PracticalExamWorkspace({
     setStep('receipt');
   };
 
+  const handleReopenPractical = () => {
+    try {
+      localStorage.removeItem(`bits_practical_submitted_${dateKey}`);
+    } catch {
+      // ignore storage errors
+    }
+    if (finalReceipt) {
+      if (finalReceipt.projectTitle) setProjectTitle(finalReceipt.projectTitle);
+      if (finalReceipt.projectLink) setProjectLink(finalReceipt.projectLink);
+      if (vivaQuestions.length === 0) {
+        const restoredQuestions = generateProjectVivaQuestions(
+          finalReceipt.projectTitle || projectTitle,
+          finalReceipt.projectLink || projectLink,
+          session.code
+        );
+        setVivaQuestions(restoredQuestions);
+        const restoredAnswers = {};
+        restoredQuestions.forEach((q, idx) => {
+          const prev = (finalReceipt.qnaSummary || [])[idx];
+          if (prev && prev.answer) restoredAnswers[q.id] = prev.answer;
+        });
+        setVivaAnswers(restoredAnswers);
+      }
+      setFinalReceipt(null);
+      setStep('viva_questions');
+    } else {
+      setStep('submit_project');
+    }
+  };
+
   return (
     <div style={{ minHeight: '100vh', backgroundColor: '#f4f5f8', color: '#13162f', paddingBottom: '50px' }}>
       {/* Top Official BITS Practical Bar */}
@@ -849,6 +879,15 @@ export default function PracticalExamWorkspace({
             </div>
 
             <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+              {remainingMs > 0 && (
+                <button
+                  type="button"
+                  onClick={handleReopenPractical}
+                  style={{ padding: '10px 18px', backgroundColor: '#fcb900', color: '#13162f', border: 'none', borderRadius: '4px', fontWeight: '800', fontSize: '13px', cursor: 'pointer' }}
+                >
+                  Reopen &amp; Edit Solutions →
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => window.print()}
