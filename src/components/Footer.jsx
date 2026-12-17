@@ -56,7 +56,6 @@ export default function Footer() {
         
         <div className="footer_bottom">
           <p>© {new Date().getFullYear()} Birla Institute of Technology & Science, Pilani. All Rights Reserved.</p>
-          <p style={{ marginTop: '5px', opacity: 0.5 }}>Cloned for representation and development demonstration purposes.</p>
         </div>
       </div>
     </footer>
